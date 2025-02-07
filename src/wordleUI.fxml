@@ -44,7 +44,7 @@
       <HBox prefHeight="44.0" prefWidth="395.0" />
       <HBox fx:id="firstWord" prefHeight="100.0" prefWidth="395.0" spacing="7.0">
          <children>
-            <TextField fx:id="firstOne" prefHeight="44.0" prefWidth="43.0">
+            <TextField fx:id="firstOne" alignment="CENTER" prefHeight="44.0" prefWidth="43.0">
                <HBox.margin>
                   <Insets />
                </HBox.margin>
@@ -52,10 +52,26 @@
                   <Font name="Arial Bold" size="14.0" />
                </font>
             </TextField>
-            <TextField fx:id="firstTwo" prefHeight="44.0" prefWidth="43.0" />
-            <TextField fx:id="firstThree" prefHeight="44.0" prefWidth="43.0" />
-            <TextField fx:id="firstFour" prefHeight="44.0" prefWidth="43.0" />
-            <TextField fx:id="firstFive" prefHeight="44.0" prefWidth="43.0" />
+            <TextField fx:id="firstTwo" alignment="CENTER" prefHeight="44.0" prefWidth="43.0">
+               <font>
+                  <Font name="Arial Bold" size="14.0" />
+               </font>
+            </TextField>
+            <TextField fx:id="firstThree" alignment="CENTER" prefHeight="44.0" prefWidth="43.0">
+               <font>
+                  <Font name="Arial Bold" size="14.0" />
+               </font>
+            </TextField>
+            <TextField fx:id="firstFour" alignment="CENTER" prefHeight="44.0" prefWidth="43.0">
+               <font>
+                  <Font name="Arial Bold" size="14.0" />
+               </font>
+            </TextField>
+            <TextField fx:id="firstFive" alignment="CENTER" prefHeight="44.0" prefWidth="43.0">
+               <font>
+                  <Font name="Arial Bold" size="14.0" />
+               </font>
+            </TextField>
          </children>
          <padding>
             <Insets left="182.0" />
@@ -63,15 +79,34 @@
       </HBox>
       <HBox fx:id="secondWord" prefHeight="100.0" prefWidth="395.0" spacing="7.0">
          <children>
-            <TextField fx:id="secondOne" prefHeight="44.0" prefWidth="43.0">
+            <TextField fx:id="secondOne" alignment="CENTER" prefHeight="44.0" prefWidth="43.0">
                <HBox.margin>
                   <Insets />
                </HBox.margin>
+               <font>
+                  <Font name="Arial Bold" size="14.0" />
+               </font>
             </TextField>
-            <TextField fx:id="secondTwo" prefHeight="44.0" prefWidth="43.0" />
-            <TextField fx:id="secondThree" prefHeight="44.0" prefWidth="43.0" />
-            <TextField fx:id="secondFour" prefHeight="44.0" prefWidth="43.0" />
-            <TextField fx:id="secondFive" prefHeight="44.0" prefWidth="43.0" />
+            <TextField fx:id="secondTwo" alignment="CENTER" prefHeight="44.0" prefWidth="43.0">
+               <font>
+                  <Font name="Arial Bold" size="14.0" />
+               </font>
+            </TextField>
+            <TextField fx:id="secondThree" alignment="CENTER" prefHeight="44.0" prefWidth="43.0">
+               <font>
+                  <Font name="Arial Bold" size="14.0" />
+               </font>
+            </TextField>
+            <TextField fx:id="secondFour" alignment="CENTER" prefHeight="44.0" prefWidth="43.0">
+               <font>
+                  <Font name="Arial Bold" size="14.0" />
+               </font>
+            </TextField>
+            <TextField fx:id="secondFive" alignment="CENTER" prefHeight="44.0" prefWidth="43.0">
+               <font>
+                  <Font name="Arial Bold" size="14.0" />
+               </font>
+            </TextField>
          </children>
          <padding>
             <Insets left="182.0" />
@@ -79,15 +114,34 @@
       </HBox>
       <HBox fx:id="thirdWord" prefHeight="100.0" prefWidth="395.0" spacing="7.0">
          <children>
-            <TextField fx:id="thirdOne" prefHeight="44.0" prefWidth="43.0">
+            <TextField fx:id="thirdOne" alignment="CENTER" prefHeight="44.0" prefWidth="43.0">
                <HBox.margin>
                   <Insets />
                </HBox.margin>
+               <font>
+                  <Font name="Arial Bold" size="14.0" />
+               </font>
             </TextField>
-            <TextField fx:id="thirdTwo" prefHeight="44.0" prefWidth="43.0" />
-            <TextField fx:id="thirdThree" prefHeight="44.0" prefWidth="43.0" />
-            <TextField fx:id="thirdFour" prefHeight="44.0" prefWidth="43.0" />
-            <TextField fx:id="thirdFive" prefHeight="44.0" prefWidth="43.0" />
+            <TextField fx:id="thirdTwo" alignment="CENTER" prefHeight="44.0" prefWidth="43.0">
+               <font>
+                  <Font name="Arial Bold" size="14.0" />
+               </font>
+            </TextField>
+            <TextField fx:id="thirdThree" alignment="CENTER" prefHeight="44.0" prefWidth="43.0">
+               <font>
+                  <Font name="Arial Bold" size="14.0" />
+               </font>
+            </TextField>
+            <TextField fx:id="thirdFour" alignment="CENTER" prefHeight="44.0" prefWidth="43.0">
+               <font>
+                  <Font name="Arial Bold" size="14.0" />
+               </font>
+            </TextField>
+            <TextField fx:id="thirdFive" alignment="CENTER" prefHeight="44.0" prefWidth="43.0">
+               <font>
+                  <Font name="Arial Bold" size="14.0" />
+               </font>
+            </TextField>
          </children>
          <padding>
             <Insets left="182.0" />
@@ -95,15 +149,34 @@
       </HBox>
       <HBox fx:id="fourthWord" prefHeight="100.0" prefWidth="395.0" spacing="7.0">
          <children>
-            <TextField fx:id="fourthOne" prefHeight="44.0" prefWidth="43.0">
+            <TextField fx:id="fourthOne" alignment="CENTER" prefHeight="44.0" prefWidth="43.0">
                <HBox.margin>
                   <Insets />
                </HBox.margin>
+               <font>
+                  <Font name="Arial Bold" size="14.0" />
+               </font>
             </TextField>
-            <TextField fx:id="fourthTwo" prefHeight="44.0" prefWidth="43.0" />
-            <TextField fx:id="fourthThree" prefHeight="44.0" prefWidth="43.0" />
-            <TextField fx:id="fourthFour" prefHeight="44.0" prefWidth="43.0" />
-            <TextField fx:id="fourthFive" prefHeight="44.0" prefWidth="43.0" />
+            <TextField fx:id="fourthTwo" alignment="CENTER" prefHeight="44.0" prefWidth="43.0">
+               <font>
+                  <Font name="Arial Bold" size="14.0" />
+               </font>
+            </TextField>
+            <TextField fx:id="fourthThree" alignment="CENTER" prefHeight="44.0" prefWidth="43.0">
+               <font>
+                  <Font name="Arial Bold" size="14.0" />
+               </font>
+            </TextField>
+            <TextField fx:id="fourthFour" alignment="CENTER" prefHeight="44.0" prefWidth="43.0">
+               <font>
+                  <Font name="Arial Bold" size="14.0" />
+               </font>
+            </TextField>
+            <TextField fx:id="fourthFive" alignment="CENTER" prefHeight="44.0" prefWidth="43.0">
+               <font>
+                  <Font name="Arial Bold" size="14.0" />
+               </font>
+            </TextField>
          </children>
          <padding>
             <Insets left="182.0" />
@@ -111,15 +184,34 @@
       </HBox>
       <HBox fx:id="fifthWord" prefHeight="100.0" prefWidth="395.0" spacing="7.0">
          <children>
-            <TextField fx:id="fifthOne" prefHeight="44.0" prefWidth="43.0">
+            <TextField fx:id="fifthOne" alignment="CENTER" prefHeight="44.0" prefWidth="43.0">
                <HBox.margin>
                   <Insets />
                </HBox.margin>
+               <font>
+                  <Font name="Arial Bold" size="14.0" />
+               </font>
             </TextField>
-            <TextField fx:id="fifthTwo" prefHeight="44.0" prefWidth="43.0" />
-            <TextField fx:id="fifthThree" prefHeight="44.0" prefWidth="43.0" />
-            <TextField fx:id="fifthFour" prefHeight="44.0" prefWidth="43.0" />
-            <TextField fx:id="fifthFive" prefHeight="44.0" prefWidth="43.0" />
+            <TextField fx:id="fifthTwo" alignment="CENTER" prefHeight="44.0" prefWidth="43.0">
+               <font>
+                  <Font name="Arial Bold" size="14.0" />
+               </font>
+            </TextField>
+            <TextField fx:id="fifthThree" alignment="CENTER" prefHeight="44.0" prefWidth="43.0">
+               <font>
+                  <Font name="Arial Bold" size="14.0" />
+               </font>
+            </TextField>
+            <TextField fx:id="fifthFour" alignment="CENTER" prefHeight="44.0" prefWidth="43.0">
+               <font>
+                  <Font name="Arial Bold" size="14.0" />
+               </font>
+            </TextField>
+            <TextField fx:id="fifthFive" alignment="CENTER" prefHeight="44.0" prefWidth="43.0">
+               <font>
+                  <Font name="Arial Bold" size="14.0" />
+               </font>
+            </TextField>
          </children>
          <padding>
             <Insets left="182.0" />
@@ -127,15 +219,34 @@
       </HBox>
       <HBox fx:id="sixthWord" prefHeight="100.0" prefWidth="395.0" spacing="7.0">
          <children>
-            <TextField fx:id="sixthOne" prefHeight="44.0" prefWidth="43.0">
+            <TextField fx:id="sixthOne" alignment="CENTER" prefHeight="44.0" prefWidth="43.0">
                <HBox.margin>
                   <Insets />
                </HBox.margin>
+               <font>
+                  <Font name="Arial Bold" size="14.0" />
+               </font>
             </TextField>
-            <TextField fx:id="sixthTwo" prefHeight="44.0" prefWidth="43.0" />
-            <TextField fx:id="sixthThree" prefHeight="44.0" prefWidth="43.0" />
-            <TextField fx:id="sixthFour" prefHeight="44.0" prefWidth="43.0" />
-            <TextField fx:id="sixthFive" prefHeight="44.0" prefWidth="43.0" />
+            <TextField fx:id="sixthTwo" alignment="CENTER" prefHeight="44.0" prefWidth="43.0">
+               <font>
+                  <Font name="Arial Bold" size="14.0" />
+               </font>
+            </TextField>
+            <TextField fx:id="sixthThree" alignment="CENTER" prefHeight="44.0" prefWidth="43.0">
+               <font>
+                  <Font name="Arial Bold" size="14.0" />
+               </font>
+            </TextField>
+            <TextField fx:id="sixthFour" alignment="CENTER" prefHeight="44.0" prefWidth="43.0">
+               <font>
+                  <Font name="Arial Bold" size="14.0" />
+               </font>
+            </TextField>
+            <TextField fx:id="sixthFive" alignment="CENTER" prefHeight="44.0" prefWidth="43.0">
+               <font>
+                  <Font name="Arial Bold" size="14.0" />
+               </font>
+            </TextField>
          </children>
          <padding>
             <Insets left="182.0" />
