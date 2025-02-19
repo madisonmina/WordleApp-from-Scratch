@@ -2,6 +2,8 @@
 # Compiled class file
 *.class
 
+.idea/
+
 # Log file
 *.log
 
@@ -62,7 +64,7 @@ Android Studio, WebStorm and Rider
 # .idea/modules.xml
 # .idea/*.iml
 # .idea/modules
-# *.iml
+*.iml
 # *.ipr
 
 # CMake
