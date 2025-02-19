@@ -1,8 +1,0 @@
-<component name="ArtifactManager">
-  <artifact type="jar" name="s25-flynn-group5:jar">
-    <output-path>$PROJECT_DIR$/out/artifacts/s25_flynn_group5_jar</output-path>
-    <root id="archive" name="s25-flynn-group5.jar">
-      <element id="module-output" name="s25-flynn-group5" />
-    </root>
-  </artifact>
-</component>
