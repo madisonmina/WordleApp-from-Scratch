@@ -80,28 +80,26 @@ public class WordleApp {
     }
 
     private void addLetterToTextField(String letter) {
-        textFields[currentRow][currentPosition].setText(letter);
-        currentPosition++;
-        if (currentPosition > 4) {
-            currentPosition = 0;
-            currentRow++;
-
-            if (currentRow > 5) {
-                currentRow = 0;
-            }
+        if (currentPosition < wordLength) {
+            textFields[currentRow][currentPosition].setText(letter);
+            currentPosition++;
         }
-
     }
     @FXML
     private void handleEnterButtonClick() {
         String guess = getWord();
-        System.out.println(validateWord(guess));
-        if(validateWord(guess)) {
-            setWord(guess);
+        if (guess.length() == wordLength) {
+            if (validateWord(guess)) {
+                guessCounter++;
+                displayGuesses();
+                currentRow++;
+                currentPosition = 0;
+            } else {
+                showInvalidWordPopup();
+            }
         } else {
             showInvalidWordPopup();
         }
-        wordGuessCounter++;
     }
 
     private void handleKeyBoard(KeyEvent event) {
@@ -130,7 +128,10 @@ public class WordleApp {
 
     @FXML
     private void handleBackButtonClick() {
-        //TODO
+        if (currentPosition > 0) {
+            currentPosition--;
+            textFields[currentRow][currentPosition].setText("");
+        }
     }
 
     public String getWord() {
