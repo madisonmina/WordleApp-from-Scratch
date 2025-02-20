@@ -8,19 +8,11 @@
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.TextField;
-import javafx.scene.input.KeyCode;
-import javafx.scene.input.KeyEvent;
-import javafx.scene.layout.HBox;
-import javafx.scene.layout.VBox;
 
 import java.io.File;
-import java.util.Arrays;
 import java.util.List;
 
 public class WordleApp {
@@ -29,7 +21,6 @@ public class WordleApp {
     private int wordGuessCounter;
     private int wordLength = 5;
     private File vocabList;
-
     // Create a 2D array to hold all the TextField references
     @FXML private TextField firstOne, firstTwo, firstThree, firstFour, firstFive;
     @FXML private TextField secondOne, secondTwo, secondThree, secondFour, secondFive;
@@ -43,17 +34,8 @@ public class WordleApp {
     private int currentRow = 0;
     private int currentPosition = 0;
 
-    @FXML private VBox window;
-
     @FXML
     private void initialize() {
-        // Add a listener to the scene property
-        window.sceneProperty().addListener((observable, oldScene, newScene) -> {
-            if (newScene != null) {
-                newScene.setOnKeyPressed(this::handleKeyBoardClick);
-            }
-        });
-
         textFields[0] = new TextField[] {firstOne, firstTwo, firstThree, firstFour, firstFive};
         textFields[1] = new TextField[] {secondOne, secondTwo, secondThree, secondFour, secondFive};
         textFields[2] = new TextField[] {thirdOne, thirdTwo, thirdThree, thirdFour, thirdFive};
@@ -87,26 +69,10 @@ public class WordleApp {
                 currentRow = 0;
             }
         }
+
     }
-
-    private void handleKeyBoardClick(KeyEvent event) {
-        KeyCode keyCode = event.getCode();
-
-        switch (keyCode) {
-            case ENTER -> handleEnterButtonClick();
-            case BACK_SPACE -> handleBackButtonClick();
-            default -> {
-                String letter = event.getCode().getChar();
-                if (letter.matches("[a-zA-Z]")) {
-                    System.out.println(letter);
-                    addLetterToTextField(letter);
-                }
-            }
-        }
-    }
-
     @FXML
-    private void handleEnterButtonClick() {
+    private void handleEnterButtonClick(ActionEvent event) {
         String guess = getWord();
         if(validateWord(guess)) {
             setWord(guess);
@@ -123,8 +89,8 @@ public class WordleApp {
         alert.showAndWait();
     }
     @FXML
-    private void handleBackButtonClick() {
-
+    private void handleBackButtonClick(ActionEvent event) {
+        //TODO
     }
 
     public String getWord() {
