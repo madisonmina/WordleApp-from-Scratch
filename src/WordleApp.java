@@ -10,6 +10,7 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 
 import java.io.File;
@@ -18,6 +19,7 @@ import java.util.List;
 import java.util.Scanner;
 
 public class WordleApp {
+    static int guessCounter = 0;
     private String referenceWord;
     private User user;
     private int wordGuessCounter;
@@ -31,6 +33,8 @@ public class WordleApp {
     @FXML private TextField fourthOne, fourthTwo, fourthThree, fourthFour, fourthFive;
     @FXML private TextField fifthOne, fifthTwo, fifthThree, fifthFour, fifthFive;
     @FXML private TextField sixthOne, sixthTwo, sixthThree, sixthFour, sixthFive;
+
+    @FXML private Label guessLabel, guessDisplay;
 
     private TextField[][] textFields = new TextField[6][5];
 
@@ -121,9 +125,15 @@ public class WordleApp {
 
     public boolean validateWord(String word) {
         if(isInList(word, vocabList)) {
+            guessCounter++;
+            displayGuesses();
             return true;
         }
         return false;
+    }
+
+    public void displayGuesses() {
+       guessDisplay.setText(String.valueOf(guessCounter));
     }
 
     public boolean isInList(String word, File vocabList) {
