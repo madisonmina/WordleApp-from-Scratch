@@ -12,6 +12,9 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
+import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyEvent;
+import javafx.scene.layout.VBox;
 
 import java.io.File;
 import java.io.FileNotFoundException;
@@ -26,6 +29,8 @@ public class WordleApp {
     private int wordLength = 5;
     private Database database;
     private File vocabList;
+
+    @FXML private VBox window;
     // Create a 2D array to hold all the TextField references
     @FXML private TextField firstOne, firstTwo, firstThree, firstFour, firstFive;
     @FXML private TextField secondOne, secondTwo, secondThree, secondFour, secondFive;
@@ -43,6 +48,12 @@ public class WordleApp {
 
     @FXML
     private void initialize() {
+        window.sceneProperty().addListener((observable, oldScene, newScene) -> {
+            if (newScene != null) {
+                newScene.setOnKeyPressed(this::handleKeyBoard);
+            }
+        });
+
         textFields[0] = new TextField[] {firstOne, firstTwo, firstThree, firstFour, firstFive};
         textFields[1] = new TextField[] {secondOne, secondTwo, secondThree, secondFour, secondFive};
         textFields[2] = new TextField[] {thirdOne, thirdTwo, thirdThree, thirdFour, thirdFive};
@@ -82,14 +93,31 @@ public class WordleApp {
 
     }
     @FXML
-    private void handleEnterButtonClick(ActionEvent event) {
+    private void handleEnterButtonClick() {
         String guess = getWord();
+        System.out.println(validateWord(guess));
         if(validateWord(guess)) {
             setWord(guess);
         } else {
             showInvalidWordPopup();
         }
         wordGuessCounter++;
+    }
+
+    private void handleKeyBoard(KeyEvent event) {
+        KeyCode keyCode = event.getCode();
+
+        switch (keyCode) {
+            case ENTER -> handleEnterButtonClick();
+            case BACK_SPACE -> handleBackButtonClick();
+            default -> {
+                String letter = event.getCode().getChar();
+                if (letter.matches("[a-zA-Z]")) {
+                    System.out.println(letter);
+                    addLetterToTextField(letter);
+                }
+            }
+        }
     }
 
     private void showInvalidWordPopup() {
@@ -101,7 +129,7 @@ public class WordleApp {
     }
 
     @FXML
-    private void handleBackButtonClick(ActionEvent event) {
+    private void handleBackButtonClick() {
         //TODO
     }
 
