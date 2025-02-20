@@ -7,14 +7,14 @@ import java.io.File;
  */
 public class Database {
 
-	private File vocabFile;
+	private File vocabFile = new File("wordle-official-1 (1).txt");
 
 	public Database(){
 		//TODO
 	}
 
 
-	public File getFile(){
+	public File getFile() {
 		//TODO
 		return null;
 	}

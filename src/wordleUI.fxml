@@ -13,8 +13,6 @@
    <children>
       <HBox fx:id="SettingsBox" alignment="CENTER_RIGHT" prefHeight="100.0" prefWidth="200.0">
          <children>
-            <Label fx:id="guessLabel" text="Guess Counter:"/>
-            <Label fx:id="guessCounter" text=" "/>
             <Button fx:id="hintButton" mnemonicParsing="false" style="-fx-background-color: white;" text="💡" textOverrun="CLIP">
                <effect>
                   <Glow />

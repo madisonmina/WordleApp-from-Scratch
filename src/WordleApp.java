@@ -13,13 +13,16 @@ import javafx.scene.control.Button;
 import javafx.scene.control.TextField;
 
 import java.io.File;
+import java.io.FileNotFoundException;
 import java.util.List;
+import java.util.Scanner;
 
 public class WordleApp {
     private String referenceWord;
     private User user;
     private int wordGuessCounter;
     private int wordLength = 5;
+    private Database database;
     private File vocabList;
     // Create a 2D array to hold all the TextField references
     @FXML private TextField firstOne, firstTwo, firstThree, firstFour, firstFive;
@@ -42,6 +45,9 @@ public class WordleApp {
         textFields[3] = new TextField[] {fourthOne, fourthTwo, fourthThree, fourthFour, fourthFive};
         textFields[4] = new TextField[] {fifthOne, fifthTwo, fifthThree, fifthFour, fifthFive};
         textFields[5] = new TextField[] {sixthOne, sixthTwo, sixthThree, sixthFour, sixthFive};
+
+        vocabList = new File("src", "wordle-official-1 (1).txt");
+        wordGuessCounter = 0;
     }
 
     public String displayStats() {
@@ -79,8 +85,9 @@ public class WordleApp {
         } else {
             showInvalidWordPopup();
         }
-
+        wordGuessCounter++;
     }
+
     private void showInvalidWordPopup() {
         Alert alert = new Alert(Alert.AlertType.ERROR);
         alert.setTitle("Invalid Word");
@@ -88,27 +95,24 @@ public class WordleApp {
         alert.setContentText("The word you entered is not valid. Please try again.");
         alert.showAndWait();
     }
+
     @FXML
     private void handleBackButtonClick(ActionEvent event) {
         //TODO
     }
 
     public String getWord() {
-        String textOne = firstOne.getText();
-        String textTwo = firstTwo.getText();
-        String textThree = firstThree.getText();
-        String textFour = firstFour.getText();
-        String textFive = firstFive.getText();
-        String guess = textOne + textTwo + textThree + textFour + textFive;
+        String guess = "";
+        for(int i = 0; i < wordLength; i++) {
+            guess += textFields[wordGuessCounter][i].getText();
+        }
         return guess;
     }
 
     public void setWord(String word) {
-        firstOne.setText(word.substring(0, 1));
-        firstTwo.setText(word.substring(1, 2));
-        firstThree.setText(word.substring(2, 3));
-        firstFour.setText(word.substring(3, 4));
-        firstFive.setText(word.substring(4, 5));
+        for(int i = 0; i < wordLength; i++) {
+            textFields[wordGuessCounter][i].setText(word.substring(i, i+1));
+        }
     }
 
     public void usedLetter(String letter) {
@@ -123,7 +127,19 @@ public class WordleApp {
     }
 
     public boolean isInList(String word, File vocabList) {
-        //TODO
+        try(Scanner reader = new Scanner(vocabList)) {
+            while(reader.hasNextLine()) {
+                String line = reader.nextLine();
+                if(line.equals(word.toLowerCase())) {
+                    return true;
+                }
+            }
+        } catch (FileNotFoundException e) {
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("Error");
+            alert.setHeaderText("File Not Found");
+            alert.setContentText("The Word File was Not Found. Please try again.");
+        }
         return false;
     }
 }
