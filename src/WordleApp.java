@@ -12,6 +12,8 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
+import javafx.scene.layout.Background;
+import javafx.scene.paint.Color;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.VBox;
@@ -63,6 +65,8 @@ public class WordleApp {
 
         vocabList = new File("src", "wordle-official-1 (1).txt");
         wordGuessCounter = 0;
+
+        referenceWord = "hello";
     }
 
     public String displayStats() {
@@ -80,28 +84,50 @@ public class WordleApp {
     }
 
     private void addLetterToTextField(String letter) {
-        textFields[currentRow][currentPosition].setText(letter);
-        currentPosition++;
-        if (currentPosition > 4) {
-            currentPosition = 0;
-            currentRow++;
-
-            if (currentRow > 5) {
-                currentRow = 0;
-            }
+        if (currentPosition < wordLength) {
+            textFields[currentRow][currentPosition].setText(letter);
+            currentPosition++;
         }
-
     }
+
     @FXML
     private void handleEnterButtonClick() {
-        String guess = getWord();
-        System.out.println(validateWord(guess));
-        if(validateWord(guess)) {
-            setWord(guess);
+        String guess = getWord().toLowerCase();
+        boolean validGuess = validateWord(guess);
+
+        if (guess.length() == wordLength && guessCounter < 6) {
+            if (validateWord(guess)) {
+                currentRow++;
+                currentPosition = 0;
+            } else {
+                showInvalidWordPopup();
+            }
         } else {
             showInvalidWordPopup();
         }
-        wordGuessCounter++;
+
+        if(validGuess) {
+            int[] colors = new int[]{0, 0, 0, 0, 0};
+            for (int i = 0; i < wordLength; i++) {
+                String letter = guess.substring(i, i + 1);
+                if (letter.equals(referenceWord.substring(i, i + 1))) {
+                    colors[i] = 2;
+                } else if (referenceWord.contains(letter)) {
+                    colors[i] = 1;
+                }
+            }
+
+            for (int i = 0; i < wordLength; i++) {
+                if (colors[i] == 0) {
+                    textFields[wordGuessCounter][i].setBackground(Background.fill(Color.GRAY));
+                } else if (colors[i] == 1) {
+                    textFields[wordGuessCounter][i].setBackground(Background.fill(Color.YELLOW));
+                } else {
+                    textFields[wordGuessCounter][i].setBackground(Background.fill(Color.GREEN));
+                }
+            }
+            wordGuessCounter++;
+        }
     }
 
     private void handleKeyBoard(KeyEvent event) {
@@ -130,7 +156,10 @@ public class WordleApp {
 
     @FXML
     private void handleBackButtonClick() {
-        //TODO
+        if (currentPosition > 0) {
+            currentPosition--;
+            textFields[currentRow][currentPosition].setText("");
+        }
     }
 
     public String getWord() {
@@ -165,6 +194,7 @@ public class WordleApp {
     }
 
     public boolean isInList(String word, File vocabList) {
+
         try(Scanner reader = new Scanner(vocabList)) {
             while(reader.hasNextLine()) {
                 String line = reader.nextLine();
@@ -172,6 +202,7 @@ public class WordleApp {
                     return true;
                 }
             }
+
         } catch (FileNotFoundException e) {
             Alert alert = new Alert(Alert.AlertType.ERROR);
             alert.setTitle("Error");
