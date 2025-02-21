@@ -12,15 +12,16 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
-import javafx.scene.layout.Background;
-import javafx.scene.paint.Color;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.VBox;
 
+import javax.swing.*;
 import java.io.File;
 import java.io.FileNotFoundException;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 import java.util.Scanner;
 
 public class WordleApp {
@@ -31,6 +32,8 @@ public class WordleApp {
     private int wordLength = 5;
     private Database database;
     private File vocabList;
+    private List<String> wordList;
+
 
     @FXML private VBox window;
     // Create a 2D array to hold all the TextField references
@@ -65,8 +68,10 @@ public class WordleApp {
 
         vocabList = new File("src", "wordle-official-1 (1).txt");
         wordGuessCounter = 0;
+        wordList = new ArrayList<>();
 
-        referenceWord = "hello";
+        generateList(vocabList);
+        generateReferenceWord();
     }
 
     public String displayStats() {
@@ -84,50 +89,31 @@ public class WordleApp {
     }
 
     private void addLetterToTextField(String letter) {
-        if (currentPosition < wordLength) {
-            textFields[currentRow][currentPosition].setText(letter);
-            currentPosition++;
-        }
-    }
+        textFields[currentRow][currentPosition].setText(letter);
+        currentPosition++;
+        if (currentPosition > 4) {
+            currentPosition = 0;
+            currentRow++;
 
+            if (currentRow > 5) {
+                currentRow = 0;
+            }
+        }
+
+    }
     @FXML
     private void handleEnterButtonClick() {
-        String guess = getWord().toLowerCase();
-        boolean validGuess = validateWord(guess);
-
-        if (guess.length() == wordLength && guessCounter < 6) {
-            if (validateWord(guess)) {
-                currentRow++;
-                currentPosition = 0;
-            } else {
-                showInvalidWordPopup();
-            }
+        String guess = getWord();
+        System.out.println(validateWord(guess));
+        if(guess.equals(referenceWord)) {
+            winAndReset();
+        }
+        if(validateWord(guess)) {
+            setWord(guess);
         } else {
             showInvalidWordPopup();
         }
-
-        if(validGuess) {
-            int[] colors = new int[]{0, 0, 0, 0, 0};
-            for (int i = 0; i < wordLength; i++) {
-                String letter = guess.substring(i, i + 1);
-                if (letter.equals(referenceWord.substring(i, i + 1))) {
-                    colors[i] = 2;
-                } else if (referenceWord.contains(letter)) {
-                    colors[i] = 1;
-                }
-            }
-
-            for (int i = 0; i < wordLength; i++) {
-                if (colors[i] == 0) {
-                    textFields[wordGuessCounter][i].setBackground(Background.fill(Color.GRAY));
-                } else if (colors[i] == 1) {
-                    textFields[wordGuessCounter][i].setBackground(Background.fill(Color.YELLOW));
-                } else {
-                    textFields[wordGuessCounter][i].setBackground(Background.fill(Color.GREEN));
-                }
-            }
-            wordGuessCounter++;
-        }
+        wordGuessCounter++;
     }
 
     private void handleKeyBoard(KeyEvent event) {
@@ -156,11 +142,30 @@ public class WordleApp {
 
     @FXML
     private void handleBackButtonClick() {
-        if (currentPosition > 0) {
-            currentPosition--;
-            textFields[currentRow][currentPosition].setText("");
+        //TODO
+    }
+
+    public void generateList(File vocabList) {
+        try(Scanner reader = new Scanner(vocabList)) {
+            while (reader.hasNextLine()) {
+                String line = reader.nextLine();
+                line = line.toUpperCase();
+                if(!line.isEmpty()) {
+                    wordList.add(line);
+                }
+            }
+        } catch (Exception e) {
+            throw new RuntimeException(e);
         }
     }
+
+    public void generateReferenceWord() {
+        Random random = new Random();
+        int randomNumber = random.nextInt(wordList.size());
+        referenceWord = wordList.get(randomNumber);
+        System.out.println(referenceWord);
+    }
+
 
     public String getWord() {
         String guess = "";
@@ -181,7 +186,7 @@ public class WordleApp {
     }
 
     public boolean validateWord(String word) {
-        if(isInList(word, vocabList)) {
+        if(isInList(word)) {
             guessCounter++;
             displayGuesses();
             return true;
@@ -193,22 +198,25 @@ public class WordleApp {
        guessDisplay.setText(String.valueOf(guessCounter));
     }
 
-    public boolean isInList(String word, File vocabList) {
 
-        try(Scanner reader = new Scanner(vocabList)) {
-            while(reader.hasNextLine()) {
-                String line = reader.nextLine();
-                if(line.equals(word.toLowerCase())) {
-                    return true;
-                }
+    public boolean isInList(String guessedWord) {
+        for (String word : wordList) {
+            if(word.equals(guessedWord)) {
+                return true;
             }
-
-        } catch (FileNotFoundException e) {
-            Alert alert = new Alert(Alert.AlertType.ERROR);
-            alert.setTitle("Error");
-            alert.setHeaderText("File Not Found");
-            alert.setContentText("The Word File was Not Found. Please try again.");
         }
         return false;
+    }
+
+    public void winAndReset() {
+        JOptionPane.showMessageDialog(null, "Congratulations! 🎉 " +
+                "You did guessed the word correctly!");
+        // TODO - Reset the board, this below does not work, weirdly enough
+        for (TextField[] row : textFields) {
+            for (TextField field : row) {
+                field.setText("");
+            }
+        }
+        initialize();
     }
 }
