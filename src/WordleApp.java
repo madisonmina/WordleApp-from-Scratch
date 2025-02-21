@@ -11,6 +11,8 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.TextField;
+import javafx.scene.layout.Background;
+import javafx.scene.paint.Color;
 
 import java.io.File;
 import java.io.FileNotFoundException;
@@ -48,6 +50,8 @@ public class WordleApp {
 
         vocabList = new File("src", "wordle-official-1 (1).txt");
         wordGuessCounter = 0;
+
+        referenceWord = "hello";
     }
 
     public String displayStats() {
@@ -77,15 +81,42 @@ public class WordleApp {
         }
 
     }
+
     @FXML
     private void handleEnterButtonClick(ActionEvent event) {
-        String guess = getWord();
-        if(validateWord(guess)) {
-            setWord(guess);
+        String guess = getWord().toLowerCase();
+        boolean validGuess = validateWord(guess);
+        if(validGuess) {
+            setWord(guess.toUpperCase());
         } else {
             showInvalidWordPopup();
+            for(int i = 0; i < wordLength; i++) {
+                textFields[wordGuessCounter][i].setText("");
+            }
         }
-        wordGuessCounter++;
+
+        if(validGuess) {
+            int[] colors = new int[]{0, 0, 0, 0, 0};
+            for (int i = 0; i < wordLength; i++) {
+                String letter = guess.substring(i, i + 1);
+                if (letter.equals(referenceWord.substring(i, i + 1))) {
+                    colors[i] = 2;
+                } else if (referenceWord.contains(letter)) {
+                    colors[i] = 1;
+                }
+            }
+
+            for (int i = 0; i < wordLength; i++) {
+                if (colors[i] == 0) {
+                    textFields[wordGuessCounter][i].setBackground(Background.fill(Color.GRAY));
+                } else if (colors[i] == 1) {
+                    textFields[wordGuessCounter][i].setBackground(Background.fill(Color.YELLOW));
+                } else {
+                    textFields[wordGuessCounter][i].setBackground(Background.fill(Color.GREEN));
+                }
+            }
+            wordGuessCounter++;
+        }
     }
 
     private void showInvalidWordPopup() {
@@ -127,6 +158,7 @@ public class WordleApp {
     }
 
     public boolean isInList(String word, File vocabList) {
+
         try(Scanner reader = new Scanner(vocabList)) {
             while(reader.hasNextLine()) {
                 String line = reader.nextLine();
@@ -134,6 +166,7 @@ public class WordleApp {
                     return true;
                 }
             }
+
         } catch (FileNotFoundException e) {
             Alert alert = new Alert(Alert.AlertType.ERROR);
             alert.setTitle("Error");
