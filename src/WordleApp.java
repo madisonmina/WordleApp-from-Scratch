@@ -18,7 +18,8 @@ import javafx.scene.layout.VBox;
 
 import javax.swing.*;
 import java.io.File;
-import java.io.FileNotFoundException;
+import javafx.scene.layout.Background;
+import javafx.scene.paint.Color;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
@@ -103,17 +104,38 @@ public class WordleApp {
     }
     @FXML
     private void handleEnterButtonClick() {
-        String guess = getWord();
-        System.out.println(validateWord(guess));
+        String guess = getWord().toUpperCase();
         if(guess.equals(referenceWord)) {
             winAndReset();
         }
+
         if(validateWord(guess)) {
+            int[] colors = new int[]{0, 0, 0, 0, 0};
+            for (int i = 0; i < wordLength; i++) {
+                String letter = guess.substring(i, i + 1);
+                if (letter.equals(referenceWord.substring(i, i + 1))) {
+                    colors[i] = 2;
+                } else if (referenceWord.contains(letter)) {
+                    colors[i] = 1;
+                }
+            }
+            for (int i = 0; i < wordLength; i++) {
+                if (colors[i] == 0) {
+                    textFields[wordGuessCounter][i].setBackground(Background.fill(Color.GRAY));
+                } else if (colors[i] == 1) {
+                    textFields[wordGuessCounter][i].setBackground(Background.fill(Color.YELLOW));
+                } else {
+                    textFields[wordGuessCounter][i].setBackground(Background.fill(Color.GREEN));
+                }
+            }
             setWord(guess);
+            wordGuessCounter++;
+            currentRow++;
+            currentPosition = 0;
+
         } else {
             showInvalidWordPopup();
         }
-        wordGuessCounter++;
     }
 
     private void handleKeyBoard(KeyEvent event) {
@@ -142,7 +164,10 @@ public class WordleApp {
 
     @FXML
     private void handleBackButtonClick() {
-        //TODO
+        if (currentPosition > 0) {
+            currentPosition--;
+            textFields[currentRow][currentPosition].setText("");
+        }
     }
 
     public void generateList(File vocabList) {
@@ -209,7 +234,7 @@ public class WordleApp {
     }
 
     public void winAndReset() {
-        JOptionPane.showMessageDialog(null, "Congratulations! 🎉 " +
+        JOptionPane.showMessageDialog(null, "Congratulations! " +
                 "You did guessed the word correctly!");
         // TODO - Reset the board, this below does not work, weirdly enough
         for (TextField[] row : textFields) {
