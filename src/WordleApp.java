@@ -88,10 +88,8 @@ public class WordleApp {
     @FXML
     private void handleEnterButtonClick() {
         String guess = getWord();
-        if (guess.length() == wordLength) {
+        if (guess.length() == wordLength && guessCounter < 6) {
             if (validateWord(guess)) {
-                guessCounter++;
-                displayGuesses();
                 currentRow++;
                 currentPosition = 0;
             } else {
