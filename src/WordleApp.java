@@ -73,7 +73,7 @@ public class WordleApp {
 
             }
         }
-        vocabList = new File("src", "wordle-official-1 (1).txt");
+        vocabList = new File("src", "wordle-official-1.txt");
         wordGuessCounter = 0;
         wordList = new ArrayList<>();
 
@@ -109,7 +109,7 @@ public class WordleApp {
     @FXML
     private void handleEnterButtonClick() {
         String guess = getWord().toUpperCase();
-        if(guess.length() < 5) {
+        if(guess.length() != wordLength) {
             showInvalidLengthPopup();
         }
         if(validateWord(guess)) {
