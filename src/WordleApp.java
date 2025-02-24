@@ -8,15 +8,20 @@
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
+import javafx.stage.Stage;
 
 import java.io.File;
 import java.io.FileNotFoundException;
-import java.util.List;
+import java.io.IOException;
 import java.util.Scanner;
+import java.util.concurrent.atomic.AtomicReference;
 
 public class WordleApp {
     static int guessCounter = 0;
@@ -26,6 +31,7 @@ public class WordleApp {
     private int wordLength = 5;
     private Database database;
     private File vocabList;
+    private Stage statStage;
     // Create a 2D array to hold all the TextField references
     @FXML private TextField firstOne, firstTwo, firstThree, firstFour, firstFive;
     @FXML private TextField secondOne, secondTwo, secondThree, secondFour, secondFive;
@@ -34,12 +40,16 @@ public class WordleApp {
     @FXML private TextField fifthOne, fifthTwo, fifthThree, fifthFour, fifthFive;
     @FXML private TextField sixthOne, sixthTwo, sixthThree, sixthFour, sixthFive;
 
+    @FXML private Label avgGuesses, mostLetters, mostWords, leastLetters, leastWords;
     @FXML private Label guessLabel, guessDisplay;
+
+    @FXML private Button returns, hintButton, tripleBarButton;
 
     private TextField[][] textFields = new TextField[6][5];
 
     private int currentRow = 0;
     private int currentPosition = 0;
+
 
     @FXML
     private void initialize() {
@@ -103,6 +113,23 @@ public class WordleApp {
     @FXML
     private void handleBackButtonClick(ActionEvent event) {
         //TODO
+    }
+    @FXML
+    private void openWindow () {
+            try {
+                if (statStage == null) {
+                    Parent stat = FXMLLoader.load(this.getClass().getResource("User States.fxml"));
+                    statStage = new Stage();
+                    statStage.setTitle("Stats");
+                    statStage.setScene(new Scene(stat));
+                    statStage.setOnCloseRequest(e -> statStage = null );
+                }
+                statStage.show();;
+                statStage.toFront();
+
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
     }
 
     public String getWord() {
