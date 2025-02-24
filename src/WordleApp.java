@@ -14,7 +14,6 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
-import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 
 import javax.swing.*;
@@ -46,12 +45,9 @@ public class WordleApp {
     @FXML private TextField fifthOne, fifthTwo, fifthThree, fifthFour, fifthFive;
     @FXML private TextField sixthOne, sixthTwo, sixthThree, sixthFour, sixthFive;
 
-    @FXML private Button Q,W,E,R,T,Y,U,I,O,P,A,S,D,F,G,H,J,K,L,Z,X,C,V,B,N,M;
-
     @FXML private Label guessLabel, guessDisplay;
 
     private TextField[][] textFields = new TextField[6][5];
-    private Button[] keyboard;
 
     private int currentRow = 0;
     private int currentPosition = 0;
@@ -70,16 +66,12 @@ public class WordleApp {
         textFields[3] = new TextField[] {fourthOne, fourthTwo, fourthThree, fourthFour, fourthFive};
         textFields[4] = new TextField[] {fifthOne, fifthTwo, fifthThree, fifthFour, fifthFive};
         textFields[5] = new TextField[] {sixthOne, sixthTwo, sixthThree, sixthFour, sixthFive};
-        keyboard = new Button[] {Q,W,E,R,T,Y,U,I,O,P,A,S,D,F,G,H,J,K,L,Z,X,C,V,B,N,M};
 
         for (TextField[] row : textFields) {
             for (TextField field : row) {
                 field.setBackground(Background.fill(Color.LIGHTGRAY));
 
             }
-        }
-        for (Button letter : keyboard) {
-            letter.setBackground(Background.fill(Color.LIGHTGRAY));
         }
         vocabList = new File("src", "wordle-official-1 (1).txt");
         wordGuessCounter = 0;
