@@ -36,7 +36,6 @@ public class WordleApp {
     private static int guessCounter = 0;
 
     @FXML private Button Q, W, E, R, T, Y, U, I, O, P, A, S, D, F, G, H, J, K, L, Z, X, C, V, B, N, M;
-    static int guessCounter = 0;
     private String referenceWord;
     private User user;
     private int wordGuessCounter;
@@ -55,20 +54,12 @@ public class WordleApp {
     @FXML private TextField fourthOne, fourthTwo, fourthThree, fourthFour, fourthFive;
     @FXML private TextField fifthOne, fifthTwo, fifthThree, fifthFour, fifthFive;
     @FXML private TextField sixthOne, sixthTwo, sixthThree, sixthFour, sixthFive;
+    @FXML private Button enterButton, backButton;
 
     @FXML private Label guessLabel, guessDisplay;
 
-    private final int wordLength = 5;
     private final int numCol = 5;
     private final int numRow = 6;
-
-    private int wordGuessCounter;
-
-    private String referenceWord;
-    private User user;
-    private Database database;
-    private File vocabList;
-    private List<String> wordList;
     private List<Button> buttons;
     private final TextField[][] textFields = new TextField[numRow][numCol];
 
@@ -102,10 +93,15 @@ public class WordleApp {
         for (TextField[] row : textFields) {
             for (TextField field : row) {
                 field.setBackground(Background.fill(Color.LIGHTGRAY));
-
             }
         }
-        vocabList = new File("src", "wordle-official-1 (1).txt");
+        for (Button button : buttons) {
+            button.setBackground(Background.fill(Color.LIGHTGRAY));
+        }
+        enterButton.setBackground(Background.fill(Color.LIGHTGRAY));
+        backButton.setBackground(Background.fill(Color.LIGHTGRAY));
+
+        vocabList = new File("src", "wordle-official-1.txt");
         wordGuessCounter = 0;
         wordList = new ArrayList<>();
 
@@ -163,6 +159,7 @@ public class WordleApp {
                 }
             }
             setWord(guess);
+            usedLetters(guess);
             wordGuessCounter++;
             currentRow++;
             currentPosition = 0;
@@ -370,7 +367,7 @@ public class WordleApp {
         }
 
         for (Button button : buttons) {
-            button.setBackground(Background.EMPTY);
+            button.setBackground(Background.fill(Color.LIGHTGRAY));
         }
 
         currentPosition = 0;
