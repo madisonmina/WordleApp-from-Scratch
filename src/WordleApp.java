@@ -35,7 +35,6 @@ public class WordleApp {
     private File vocabList;
     private List<String> wordList;
 
-
     @FXML private VBox window;
     // Create a 2D array to hold all the TextField references
     @FXML private TextField firstOne, firstTwo, firstThree, firstFour, firstFive;
@@ -73,7 +72,7 @@ public class WordleApp {
 
             }
         }
-        vocabList = new File("src", "wordle-official-1 (1).txt");
+        vocabList = new File("src", "wordle-official-1.txt");
         wordGuessCounter = 0;
         wordList = new ArrayList<>();
 
@@ -117,21 +116,35 @@ public class WordleApp {
                     colors[i] = 1;
                 }
             }
-            for (int i = 0; i < wordLength; i++) {
-                if (colors[i] == 0) {
-                    textFields[wordGuessCounter][i].setBackground(Background.fill(Color.GRAY));
-                } else if (colors[i] == 1) {
-                    textFields[wordGuessCounter][i].setBackground(Background.fill(Color.YELLOW));
-                } else {
-                    textFields[wordGuessCounter][i].setBackground(Background.fill(Color.GREEN));
+            if (validateWord(guess)) {
+                int[] colors = new int[]{0, 0, 0, 0, 0};
+                for (int i = 0; i < wordLength; i++) {
+                    String letter = guess.substring(i, i + 1);
+                    if (letter.equals(referenceWord.substring(i, i + 1))) {
+                        colors[i] = 2;
+                    } else if (referenceWord.contains(letter)) {
+                        colors[i] = 1;
+                    }
                 }
-            }
-            setWord(guess);
-            wordGuessCounter++;
-            currentRow++;
-            currentPosition = 0;
-            if(guess.equals(referenceWord)) {
-                winAndReset();
+                for (int i = 0; i < wordLength; i++) {
+                    if (colors[i] == 0) {
+                        textFields[wordGuessCounter][i].setBackground(Background.fill(Color.GRAY));
+                    } else if (colors[i] == 1) {
+                        textFields[wordGuessCounter][i].setBackground(Background.fill(Color.YELLOW));
+                    } else {
+                        textFields[wordGuessCounter][i].setBackground(Background.fill(Color.GREEN));
+                    }
+                }
+                setWord(guess);
+                wordGuessCounter++;
+                currentRow++;
+                currentPosition = 0;
+                if (guess.equals(referenceWord)) {
+                    resetGame(true);
+                }
+            } else {
+                showInvalidWordPopup();
+                resetLine();
             }
             if(currentRow == 6) {
                 loseAndReset();
@@ -140,8 +153,7 @@ public class WordleApp {
             showInvalidLengthPopup();
             resetLine();
         } else {
-            showInvalidWordPopup();
-            resetLine();
+            resetGame(false);
         }
     }
 
