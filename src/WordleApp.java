@@ -87,15 +87,17 @@ public class WordleApp {
 
     @FXML
     private void handleButtonClick(ActionEvent event) {
+        if(currentPosition < 5) {
+            Button clickedButton = (Button) event.getSource();
+            String letter = clickedButton.getText();
 
-        Button clickedButton = (Button) event.getSource();
-        String letter = clickedButton.getText();
+            addLetterToTextField(letter);
+        }
 
-        addLetterToTextField(letter);
     }
 
     private void addLetterToTextField(String letter) {
-        if(currentPosition < wordLength) {
+        if (currentPosition < 5) {
             textFields[currentRow][currentPosition].setText(letter);
             currentPosition++;
         }
@@ -103,9 +105,16 @@ public class WordleApp {
     @FXML
     private void handleEnterButtonClick() {
         String guess = getWord().toUpperCase();
-        if(wordGuessCounter < 5) { //can't guess more than 6 times
-            if (guess.length() != wordLength) {
-                showInvalidLengthPopup();
+
+        if(validateWord(guess)) {
+            int[] colors = new int[]{0, 0, 0, 0, 0};
+            for (int i = 0; i < wordLength; i++) {
+                String letter = guess.substring(i, i + 1);
+                if (letter.equals(referenceWord.substring(i, i + 1))) {
+                    colors[i] = 2;
+                } else if (referenceWord.contains(letter)) {
+                    colors[i] = 1;
+                }
             }
             if (validateWord(guess)) {
                 int[] colors = new int[]{0, 0, 0, 0, 0};
@@ -137,6 +146,12 @@ public class WordleApp {
                 showInvalidWordPopup();
                 resetLine();
             }
+            if(currentRow == 6) {
+                loseAndReset();
+            }
+        } else if(guess.length() < 5) {
+            showInvalidLengthPopup();
+            resetLine();
         } else {
             resetGame(false);
         }
@@ -150,7 +165,7 @@ public class WordleApp {
             case BACK_SPACE -> handleBackButtonClick();
             default -> {
                 String letter = event.getCode().getChar();
-                if (letter.matches("[a-zA-Z]")) {
+                if (letter.matches("[a-zA-Z]") && currentPosition < 5) {
                     System.out.println(letter);
                     addLetterToTextField(letter);
                 }
@@ -169,7 +184,7 @@ public class WordleApp {
         Alert alert = new Alert(Alert.AlertType.ERROR);
         alert.setTitle("Invalid Word");
         alert.setHeaderText(null);
-        alert.setContentText("The word you entered is not valid. Please try again.");
+        alert.setContentText("The word you entered is not in the selected dictionary. Please try again.");
         alert.showAndWait();
     }
     private void showInvalidLengthPopup() {
@@ -252,14 +267,30 @@ public class WordleApp {
         return false;
     }
 
-    public void resetGame(boolean wordFound) {
-        if (wordFound) {
-            JOptionPane.showMessageDialog(null, "Congratulations! " +
-                    "You did guessed the word correctly!");
-        } else {
-            JOptionPane.showMessageDialog(null, referenceWord);
+    public void winAndReset() {
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle("Congratulations!");
+        alert.setHeaderText(null);
+        alert.setContentText("You guessed the word correctly!");
+        alert.showAndWait();
+        for (TextField[] row : textFields) {
+            for (TextField field : row) {
+                field.setText("");
+
+            }
         }
-        // TODO - Reset the board, this below does not work, weirdly enough
+        currentPosition = 0;
+        currentRow = 0;
+        guessCounter = 0;
+        displayGuesses();
+        initialize();
+    }
+    public void loseAndReset() {
+        Alert alert = new Alert(Alert.AlertType.WARNING);
+        alert.setTitle(null);
+        alert.setHeaderText(null);
+        alert.setContentText("You Lost! Want to play again?");
+        alert.showAndWait();
         for (TextField[] row : textFields) {
             for (TextField field : row) {
                 field.setText("");
