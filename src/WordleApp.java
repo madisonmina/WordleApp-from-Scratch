@@ -15,13 +15,26 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
+<<<<<<< src/WordleApp.java
 import javafx.stage.Stage;
+=======
+import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyEvent;
+import javafx.scene.layout.VBox;
 
+
+import javax.swing.*;
 import java.io.File;
+
 import java.io.FileNotFoundException;
 import java.io.IOException;
+
+import javafx.scene.layout.Background;
+import javafx.scene.paint.Color;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Random;
 import java.util.Scanner;
-import java.util.concurrent.atomic.AtomicReference;
 
 public class WordleApp {
     static int guessCounter = 0;
@@ -32,6 +45,11 @@ public class WordleApp {
     private Database database;
     private File vocabList;
     private Stage statStage;
+    private List<String> wordList;
+
+
+    @FXML private VBox window;
+>>>>>>> src/WordleApp.java
     // Create a 2D array to hold all the TextField references
     @FXML private TextField firstOne, firstTwo, firstThree, firstFour, firstFive;
     @FXML private TextField secondOne, secondTwo, secondThree, secondFour, secondFive;
@@ -53,6 +71,12 @@ public class WordleApp {
 
     @FXML
     private void initialize() {
+        window.sceneProperty().addListener((observable, oldScene, newScene) -> {
+            if (newScene != null) {
+                newScene.setOnKeyPressed(this::handleKeyBoard);
+            }
+        });
+
         textFields[0] = new TextField[] {firstOne, firstTwo, firstThree, firstFour, firstFive};
         textFields[1] = new TextField[] {secondOne, secondTwo, secondThree, secondFour, secondFive};
         textFields[2] = new TextField[] {thirdOne, thirdTwo, thirdThree, thirdFour, thirdFive};
@@ -60,8 +84,18 @@ public class WordleApp {
         textFields[4] = new TextField[] {fifthOne, fifthTwo, fifthThree, fifthFour, fifthFive};
         textFields[5] = new TextField[] {sixthOne, sixthTwo, sixthThree, sixthFour, sixthFive};
 
+        for (TextField[] row : textFields) {
+            for (TextField field : row) {
+                field.setBackground(Background.fill(Color.LIGHTGRAY));
+
+            }
+        }
         vocabList = new File("src", "wordle-official-1 (1).txt");
         wordGuessCounter = 0;
+        wordList = new ArrayList<>();
+
+        generateList(vocabList);
+        generateReferenceWord();
     }
 
     public String displayStats() {
@@ -71,48 +105,108 @@ public class WordleApp {
 
     @FXML
     private void handleButtonClick(ActionEvent event) {
+        if(currentPosition < 5) {
+            Button clickedButton = (Button) event.getSource();
+            String letter = clickedButton.getText();
 
-        Button clickedButton = (Button) event.getSource();
-        String letter = clickedButton.getText();
+            addLetterToTextField(letter);
+        }
 
-        addLetterToTextField(letter);
     }
 
     private void addLetterToTextField(String letter) {
-        textFields[currentRow][currentPosition].setText(letter);
-        currentPosition++;
-        if (currentPosition > 4) {
-            currentPosition = 0;
-            currentRow++;
-
-            if (currentRow > 5) {
-                currentRow = 0;
-            }
+        if (currentPosition < 5) {
+            textFields[currentRow][currentPosition].setText(letter);
+            currentPosition++;
         }
-
     }
     @FXML
-    private void handleEnterButtonClick(ActionEvent event) {
-        String guess = getWord();
+    private void handleEnterButtonClick() {
+        String guess = getWord().toUpperCase();
+
         if(validateWord(guess)) {
+            int[] colors = new int[]{0, 0, 0, 0, 0};
+            for (int i = 0; i < wordLength; i++) {
+                String letter = guess.substring(i, i + 1);
+                if (letter.equals(referenceWord.substring(i, i + 1))) {
+                    colors[i] = 2;
+                } else if (referenceWord.contains(letter)) {
+                    colors[i] = 1;
+                }
+            }
+            for (int i = 0; i < wordLength; i++) {
+                if (colors[i] == 0) {
+                    textFields[wordGuessCounter][i].setBackground(Background.fill(Color.GRAY));
+                } else if (colors[i] == 1) {
+                    textFields[wordGuessCounter][i].setBackground(Background.fill(Color.YELLOW));
+                } else {
+                    textFields[wordGuessCounter][i].setBackground(Background.fill(Color.GREEN));
+                }
+            }
             setWord(guess);
+            wordGuessCounter++;
+            currentRow++;
+            currentPosition = 0;
+            if(guess.equals(referenceWord)) {
+                winAndReset();
+            }
+            if(currentRow == 6) {
+                loseAndReset();
+            }
+        } else if(guess.length() < 5) {
+            showInvalidLengthPopup();
+            resetLine();
         } else {
             showInvalidWordPopup();
+            resetLine();
         }
-        wordGuessCounter++;
+    }
+
+    private void handleKeyBoard(KeyEvent event) {
+        KeyCode keyCode = event.getCode();
+
+        switch (keyCode) {
+            case ENTER -> handleEnterButtonClick();
+            case BACK_SPACE -> handleBackButtonClick();
+            default -> {
+                String letter = event.getCode().getChar();
+                if (letter.matches("[a-zA-Z]") && currentPosition < 5) {
+                    System.out.println(letter);
+                    addLetterToTextField(letter);
+                }
+            }
+        }
+    }
+
+    private void resetLine() {
+        for (TextField textField : textFields[currentRow]) {
+            textField.setText("");
+        }
+        currentPosition = 0;
     }
 
     private void showInvalidWordPopup() {
         Alert alert = new Alert(Alert.AlertType.ERROR);
         alert.setTitle("Invalid Word");
         alert.setHeaderText(null);
-        alert.setContentText("The word you entered is not valid. Please try again.");
+        alert.setContentText("The word you entered is not in the selected dictionary. Please try again.");
+        alert.showAndWait();
+    }
+    private void showInvalidLengthPopup() {
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.setTitle("Invalid Word Length");
+        alert.setHeaderText(null);
+        alert.setContentText("The word you entered is not a valid length. Please enter a 5-letter word.");
         alert.showAndWait();
     }
 
+
     @FXML
-    private void handleBackButtonClick(ActionEvent event) {
-        //TODO
+    private void handleBackButtonClick() {
+        if (currentPosition > 0) {
+            currentPosition--;
+            textFields[currentRow][currentPosition].setText("");
+        }
     }
     @FXML
     private void openWindow () {
@@ -131,6 +225,28 @@ public class WordleApp {
                 e.printStackTrace();
             }
     }
+
+    public void generateList(File vocabList) {
+        try(Scanner reader = new Scanner(vocabList)) {
+            while (reader.hasNextLine()) {
+                String line = reader.nextLine();
+                line = line.toUpperCase();
+                if(!line.isEmpty()) {
+                    wordList.add(line);
+                }
+            }
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public void generateReferenceWord() {
+        Random random = new Random();
+        int randomNumber = random.nextInt(wordList.size());
+        referenceWord = wordList.get(randomNumber);
+        System.out.println(referenceWord);
+    }
+
 
     public String getWord() {
         String guess = "";
@@ -151,7 +267,7 @@ public class WordleApp {
     }
 
     public boolean validateWord(String word) {
-        if(isInList(word, vocabList)) {
+        if(isInList(word)) {
             guessCounter++;
             displayGuesses();
             return true;
@@ -160,23 +276,53 @@ public class WordleApp {
     }
 
     public void displayGuesses() {
-       guessDisplay.setText(String.valueOf(guessCounter));
+        guessDisplay.setText(String.valueOf(guessCounter));
     }
 
-    public boolean isInList(String word, File vocabList) {
-        try(Scanner reader = new Scanner(vocabList)) {
-            while(reader.hasNextLine()) {
-                String line = reader.nextLine();
-                if(line.equals(word.toLowerCase())) {
-                    return true;
-                }
+
+    public boolean isInList(String guessedWord) {
+        for (String word : wordList) {
+            if(word.equals(guessedWord)) {
+                return true;
             }
-        } catch (FileNotFoundException e) {
-            Alert alert = new Alert(Alert.AlertType.ERROR);
-            alert.setTitle("Error");
-            alert.setHeaderText("File Not Found");
-            alert.setContentText("The Word File was Not Found. Please try again.");
         }
         return false;
+    }
+
+    public void winAndReset() {
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle("Congratulations!");
+        alert.setHeaderText(null);
+        alert.setContentText("You guessed the word correctly!");
+        alert.showAndWait();
+        for (TextField[] row : textFields) {
+            for (TextField field : row) {
+                field.setText("");
+
+            }
+        }
+        currentPosition = 0;
+        currentRow = 0;
+        guessCounter = 0;
+        displayGuesses();
+        initialize();
+    }
+    public void loseAndReset() {
+        Alert alert = new Alert(Alert.AlertType.WARNING);
+        alert.setTitle(null);
+        alert.setHeaderText(null);
+        alert.setContentText("You Lost! Want to play again?");
+        alert.showAndWait();
+        for (TextField[] row : textFields) {
+            for (TextField field : row) {
+                field.setText("");
+
+            }
+        }
+        currentPosition = 0;
+        currentRow = 0;
+        guessCounter = 0;
+        displayGuesses();
+        initialize();
     }
 }
