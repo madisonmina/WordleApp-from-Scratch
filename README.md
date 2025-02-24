@@ -17,7 +17,9 @@ https://www.wordle.name/
 
 ## Installation
 Java Development Kit (JDK) Version : Java23
+
 JavaFX Version: 23.0.2
+
 VM Option: "--module-path "C:\Program Files\Java\javafx-sdk-23.0.2\lib" --add-modules=javafx.controls,javafx.fxml"
 
 These Versions must be downloaded and set up in the project structure for this project to run. 
@@ -35,21 +37,25 @@ lost. Simply closing the pop-up window will reset the game and a new word will b
 
 ## Team
 Madison Mina: minam@msoe.edu
+
 Miles Trompeter: trompeterm@msoe.edu
+
 Josiah Reinholz: reinholzj@msoe.edu
+
 Juan Otapa-Melgar: otapa-melgarj@msoe.edu
+
 Eli Vang: vanget@msoe.edu
 
 ## Authors and acknowledgment
 Project Guide:
-Dr. Jonathon Flynn
+- Dr. Jonathon Flynn
 
 Project Members:
-Madison Mina
-Miles Trompeter
-Josiah Reinholz
-Juan Otapa-Melgar
-Eli Vang
+- Madison Mina
+- Miles Trompeter
+- Josiah Reinholz
+- Juan Otapa-Melgar
+- Eli Vang
 
 ## Project status
 Currently in Development
