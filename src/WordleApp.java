@@ -67,6 +67,12 @@ public class WordleApp {
         textFields[4] = new TextField[] {fifthOne, fifthTwo, fifthThree, fifthFour, fifthFive};
         textFields[5] = new TextField[] {sixthOne, sixthTwo, sixthThree, sixthFour, sixthFive};
 
+        for (TextField[] row : textFields) {
+            for (TextField field : row) {
+                field.setBackground(Background.fill(Color.LIGHTGRAY));
+
+            }
+        }
         vocabList = new File("src", "wordle-official-1 (1).txt");
         wordGuessCounter = 0;
         wordList = new ArrayList<>();
@@ -82,32 +88,24 @@ public class WordleApp {
 
     @FXML
     private void handleButtonClick(ActionEvent event) {
+        if(currentPosition < 5) {
+            Button clickedButton = (Button) event.getSource();
+            String letter = clickedButton.getText();
 
-        Button clickedButton = (Button) event.getSource();
-        String letter = clickedButton.getText();
+            addLetterToTextField(letter);
+        }
 
-        addLetterToTextField(letter);
     }
 
     private void addLetterToTextField(String letter) {
-        textFields[currentRow][currentPosition].setText(letter);
-        currentPosition++;
-        if (currentPosition > 4) {
-            currentPosition = 0;
-            currentRow++;
-
-            if (currentRow > 5) {
-                currentRow = 0;
-            }
+        if (currentPosition < 5) {
+            textFields[currentRow][currentPosition].setText(letter);
+            currentPosition++;
         }
-
     }
     @FXML
     private void handleEnterButtonClick() {
         String guess = getWord().toUpperCase();
-        if(guess.equals(referenceWord)) {
-            winAndReset();
-        }
 
         if(validateWord(guess)) {
             int[] colors = new int[]{0, 0, 0, 0, 0};
@@ -132,9 +130,18 @@ public class WordleApp {
             wordGuessCounter++;
             currentRow++;
             currentPosition = 0;
-
+            if(guess.equals(referenceWord)) {
+                winAndReset();
+            }
+            if(currentRow == 6) {
+                loseAndReset();
+            }
+        } else if(guess.length() < 5) {
+            showInvalidLengthPopup();
+            resetLine();
         } else {
             showInvalidWordPopup();
+            resetLine();
         }
     }
 
@@ -146,7 +153,7 @@ public class WordleApp {
             case BACK_SPACE -> handleBackButtonClick();
             default -> {
                 String letter = event.getCode().getChar();
-                if (letter.matches("[a-zA-Z]")) {
+                if (letter.matches("[a-zA-Z]") && currentPosition < 5) {
                     System.out.println(letter);
                     addLetterToTextField(letter);
                 }
@@ -154,13 +161,28 @@ public class WordleApp {
         }
     }
 
+    private void resetLine() {
+        for (TextField textField : textFields[currentRow]) {
+            textField.setText("");
+        }
+        currentPosition = 0;
+    }
+
     private void showInvalidWordPopup() {
         Alert alert = new Alert(Alert.AlertType.ERROR);
         alert.setTitle("Invalid Word");
         alert.setHeaderText(null);
-        alert.setContentText("The word you entered is not valid. Please try again.");
+        alert.setContentText("The word you entered is not in the selected dictionary. Please try again.");
         alert.showAndWait();
     }
+    private void showInvalidLengthPopup() {
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.setTitle("Invalid Word Length");
+        alert.setHeaderText(null);
+        alert.setContentText("The word you entered is not a valid length. Please enter a 5-letter word.");
+        alert.showAndWait();
+    }
+
 
     @FXML
     private void handleBackButtonClick() {
@@ -220,7 +242,7 @@ public class WordleApp {
     }
 
     public void displayGuesses() {
-       guessDisplay.setText(String.valueOf(guessCounter));
+        guessDisplay.setText(String.valueOf(guessCounter));
     }
 
 
@@ -234,14 +256,39 @@ public class WordleApp {
     }
 
     public void winAndReset() {
-        JOptionPane.showMessageDialog(null, "Congratulations! " +
-                "You did guessed the word correctly!");
-        // TODO - Reset the board, this below does not work, weirdly enough
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle("Congratulations!");
+        alert.setHeaderText(null);
+        alert.setContentText("You guessed the word correctly!");
+        alert.showAndWait();
         for (TextField[] row : textFields) {
             for (TextField field : row) {
                 field.setText("");
+
             }
         }
+        currentPosition = 0;
+        currentRow = 0;
+        guessCounter = 0;
+        displayGuesses();
+        initialize();
+    }
+    public void loseAndReset() {
+        Alert alert = new Alert(Alert.AlertType.WARNING);
+        alert.setTitle(null);
+        alert.setHeaderText(null);
+        alert.setContentText("You Lost! Want to play again?");
+        alert.showAndWait();
+        for (TextField[] row : textFields) {
+            for (TextField field : row) {
+                field.setText("");
+
+            }
+        }
+        currentPosition = 0;
+        currentRow = 0;
+        guessCounter = 0;
+        displayGuesses();
         initialize();
     }
 }
