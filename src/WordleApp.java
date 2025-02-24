@@ -20,12 +20,22 @@ import javax.swing.*;
 import java.io.File;
 import javafx.scene.layout.Background;
 import javafx.scene.paint.Color;
+
+import java.io.FileNotFoundException;
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Random;
 import java.util.Scanner;
 
+/**
+ * Wordle App
+ */
 public class WordleApp {
+    private static int guessCounter = 0;
+
+    @FXML private Button Q, W, E, R, T, Y, U, I, O, P, A, S, D, F, G, H, J, K, L, Z, X, C, V, B, N, M;
     static int guessCounter = 0;
     private String referenceWord;
     private User user;
@@ -37,6 +47,7 @@ public class WordleApp {
 
 
     @FXML private VBox window;
+
     // Create a 2D array to hold all the TextField references
     @FXML private TextField firstOne, firstTwo, firstThree, firstFour, firstFive;
     @FXML private TextField secondOne, secondTwo, secondThree, secondFour, secondFive;
@@ -47,18 +58,39 @@ public class WordleApp {
 
     @FXML private Label guessLabel, guessDisplay;
 
-    private TextField[][] textFields = new TextField[6][5];
+    private final int wordLength = 5;
+    private final int numCol = 5;
+    private final int numRow = 6;
+
+    private int wordGuessCounter;
+
+    private String referenceWord;
+    private User user;
+    private Database database;
+    private File vocabList;
+    private List<String> wordList;
+    private List<Button> buttons;
+    private final TextField[][] textFields = new TextField[numRow][numCol];
+
+    private final HashMap<Character, Button> letterMap = new HashMap<>();
 
     private int currentRow = 0;
     private int currentPosition = 0;
 
     @FXML
     private void initialize() {
-        window.sceneProperty().addListener((observable, oldScene, newScene) -> {
-            if (newScene != null) {
-                newScene.setOnKeyPressed(this::handleKeyBoard);
-            }
-        });
+        window.setOnKeyReleased(this::handleKeyBoard);
+
+        buttons = new ArrayList<>(Arrays.asList(Q, W, E, R, T, Y, U, I, O, P, A,
+                S, D, F, G, H, J, K, L, Z, X, C, V, B, N, M));
+
+        List<Character> letters = new ArrayList<>(Arrays.asList('Q', 'W', 'E', 'R', 'T', 'Y',
+                'U', 'I', 'O', 'P', 'A', 'S', 'D', 'F', 'G', 'H', 'J', 'K', 'L', 'Z', 'X', 'C',
+                'V', 'B', 'N', 'M'));
+
+        for (int i = 0; i < letters.size(); i++) {
+            letterMap.put(letters.get(i), buttons.get(i));
+        }
 
         textFields[0] = new TextField[] {firstOne, firstTwo, firstThree, firstFour, firstFive};
         textFields[1] = new TextField[] {secondOne, secondTwo, secondThree, secondFour, secondFive};
@@ -81,6 +113,10 @@ public class WordleApp {
         generateReferenceWord();
     }
 
+    /**
+     * Displays Stats
+     * @return Stats of the User
+     */
     public String displayStats() {
         //TODO
         return null;
@@ -88,7 +124,7 @@ public class WordleApp {
 
     @FXML
     private void handleButtonClick(ActionEvent event) {
-        if(currentPosition < 5) {
+        if(currentPosition < numCol) {
             Button clickedButton = (Button) event.getSource();
             String letter = clickedButton.getText();
 
@@ -98,11 +134,10 @@ public class WordleApp {
     }
 
     private void addLetterToTextField(String letter) {
-        if(currentPosition < wordLength) {
+        if (currentPosition < numCol) {
             textFields[currentRow][currentPosition].setText(letter);
             currentPosition++;
         }
-
     }
     @FXML
     private void handleEnterButtonClick() {
@@ -193,7 +228,11 @@ public class WordleApp {
         }
     }
 
-    public void generateList(File vocabList) {
+    /**
+     * Generates the List of possible words in the provided Dictionary
+     * @param vocabList File path of the Dictionary
+     */
+    private void generateList(File vocabList) {
         try(Scanner reader = new Scanner(vocabList)) {
             while (reader.hasNextLine()) {
                 String line = reader.nextLine();
@@ -202,19 +241,25 @@ public class WordleApp {
                     wordList.add(line);
                 }
             }
-        } catch (Exception e) {
-            throw new RuntimeException(e);
+        } catch (FileNotFoundException e) {
+            System.out.println("File Not Found");
         }
     }
 
-    public void generateReferenceWord() {
+    /**
+     * Generates a word for the Wordle round
+     */
+    private void generateReferenceWord() {
         Random random = new Random();
         int randomNumber = random.nextInt(wordList.size());
         referenceWord = wordList.get(randomNumber);
         System.out.println(referenceWord);
     }
 
-
+    /**
+     * Gets the letters from the Guess and turns it into a word
+     * @return the word from the User's guess
+     */
     public String getWord() {
         String guess = "";
         for(int i = 0; i < wordLength; i++) {
@@ -223,16 +268,41 @@ public class WordleApp {
         return guess;
     }
 
+    /**
+     * Sets the word
+     * @param word word to be set
+     */
     public void setWord(String word) {
         for(int i = 0; i < wordLength; i++) {
             textFields[wordGuessCounter][i].setText(word.substring(i, i+1));
         }
     }
 
-    public void usedLetter(String letter) {
-        //TODO
+    /**
+     * Shows the letters associated to the reference word
+     * @param word word guessed by the User
+     */
+    public void usedLetters(String word) {
+        for (int i = 0; i < wordLength; i++) {
+            String letter = word.substring(i, i + 1);
+            if (letter.equals(referenceWord.substring(i, i + 1))) {
+                textFields[wordGuessCounter][i].setBackground(Background.fill(Color.GREEN));
+                letterMap.get(letter.charAt(0)).setBackground(Background.fill(Color.GREEN));
+            } else if (referenceWord.contains(letter)) {
+                textFields[wordGuessCounter][i].setBackground(Background.fill(Color.YELLOW));
+                letterMap.get(letter.charAt(0)).setBackground(Background.fill(Color.YELLOW));
+            } else {
+                textFields[wordGuessCounter][i].setBackground(Background.fill(Color.GRAY));
+                letterMap.get(letter.charAt(0)).setBackground(Background.fill(Color.GRAY));
+            }
+        }
     }
 
+    /**
+     * Validates that the word exists
+     * @param word Word guessed by User
+     * @return true if the word exists
+     */
     public boolean validateWord(String word) {
         if(isInList(word)) {
             guessCounter++;
@@ -242,50 +312,67 @@ public class WordleApp {
         return false;
     }
 
+    /**
+     * Displays the number of Guesses
+     */
     public void displayGuesses() {
         guessDisplay.setText(String.valueOf(guessCounter));
     }
 
-
+    /**
+     * Verifies that the word exists
+     * @param guessedWord word guessed by user
+     * @return true if word exists in the list
+     */
     public boolean isInList(String guessedWord) {
-        for (String word : wordList) {
-            if(word.equals(guessedWord)) {
-                return true;
-            }
-        }
-        return false;
+        return wordList.contains(guessedWord);
     }
 
+    /**
+     * Winner Method
+     * Called when correct guess has been made
+     * Displays A Winner Window
+     * Resets the Game
+     */
     public void winAndReset() {
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
         alert.setTitle("Congratulations!");
         alert.setHeaderText(null);
         alert.setContentText("You guessed the word correctly!");
         alert.showAndWait();
-        for (TextField[] row : textFields) {
-            for (TextField field : row) {
-                field.setText("");
-
-            }
-        }
-        currentPosition = 0;
-        currentRow = 0;
-        guessCounter = 0;
-        displayGuesses();
-        initialize();
+        reset();
     }
+
+    /**
+     * Lose Method
+     * Called when all 6 guesses have been made
+     * Displays A Loser Window
+     * Resets the Game
+     */
     public void loseAndReset() {
         Alert alert = new Alert(Alert.AlertType.WARNING);
         alert.setTitle(null);
         alert.setHeaderText(null);
         alert.setContentText("You Lost! Want to play again?");
         alert.showAndWait();
+        reset();
+    }
+
+    /**
+     * Resets the Wordle Game
+     */
+    public void reset() {
         for (TextField[] row : textFields) {
             for (TextField field : row) {
                 field.setText("");
 
             }
         }
+
+        for (Button button : buttons) {
+            button.setBackground(Background.EMPTY);
+        }
+
         currentPosition = 0;
         currentRow = 0;
         guessCounter = 0;
