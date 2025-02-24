@@ -35,7 +35,6 @@ public class WordleApp {
     private File vocabList;
     private List<String> wordList;
 
-
     @FXML private VBox window;
     // Create a 2D array to hold all the TextField references
     @FXML private TextField firstOne, firstTwo, firstThree, firstFour, firstFive;
@@ -96,51 +95,50 @@ public class WordleApp {
     }
 
     private void addLetterToTextField(String letter) {
-        textFields[currentRow][currentPosition].setText(letter);
-        currentPosition++;
-        if (currentPosition > 4) {
-            currentPosition = 0;
-            if (currentRow > 5) {
-                currentRow = 0;
-            }
+        if(currentPosition < wordLength) {
+            textFields[currentRow][currentPosition].setText(letter);
+            currentPosition++;
         }
-
     }
     @FXML
     private void handleEnterButtonClick() {
         String guess = getWord().toUpperCase();
-        if(guess.length() != wordLength) {
-            showInvalidLengthPopup();
-        }
-        if(validateWord(guess)) {
-            int[] colors = new int[]{0, 0, 0, 0, 0};
-            for (int i = 0; i < wordLength; i++) {
-                String letter = guess.substring(i, i + 1);
-                if (letter.equals(referenceWord.substring(i, i + 1))) {
-                    colors[i] = 2;
-                } else if (referenceWord.contains(letter)) {
-                    colors[i] = 1;
-                }
+        if(wordGuessCounter < 5) { //can't guess more than 6 times
+            if (guess.length() != wordLength) {
+                showInvalidLengthPopup();
             }
-            for (int i = 0; i < wordLength; i++) {
-                if (colors[i] == 0) {
-                    textFields[wordGuessCounter][i].setBackground(Background.fill(Color.GRAY));
-                } else if (colors[i] == 1) {
-                    textFields[wordGuessCounter][i].setBackground(Background.fill(Color.YELLOW));
-                } else {
-                    textFields[wordGuessCounter][i].setBackground(Background.fill(Color.GREEN));
+            if (validateWord(guess)) {
+                int[] colors = new int[]{0, 0, 0, 0, 0};
+                for (int i = 0; i < wordLength; i++) {
+                    String letter = guess.substring(i, i + 1);
+                    if (letter.equals(referenceWord.substring(i, i + 1))) {
+                        colors[i] = 2;
+                    } else if (referenceWord.contains(letter)) {
+                        colors[i] = 1;
+                    }
                 }
-            }
-            setWord(guess);
-            wordGuessCounter++;
-            currentRow++;
-            currentPosition = 0;
-            if(guess.equals(referenceWord)) {
-                winAndReset();
+                for (int i = 0; i < wordLength; i++) {
+                    if (colors[i] == 0) {
+                        textFields[wordGuessCounter][i].setBackground(Background.fill(Color.GRAY));
+                    } else if (colors[i] == 1) {
+                        textFields[wordGuessCounter][i].setBackground(Background.fill(Color.YELLOW));
+                    } else {
+                        textFields[wordGuessCounter][i].setBackground(Background.fill(Color.GREEN));
+                    }
+                }
+                setWord(guess);
+                wordGuessCounter++;
+                currentRow++;
+                currentPosition = 0;
+                if (guess.equals(referenceWord)) {
+                    resetGame(true);
+                }
+            } else {
+                showInvalidWordPopup();
+                resetLine();
             }
         } else {
-            showInvalidWordPopup();
-            resetLine();
+            resetGame(false);
         }
     }
 
@@ -254,9 +252,13 @@ public class WordleApp {
         return false;
     }
 
-    public void winAndReset() {
-        JOptionPane.showMessageDialog(null, "Congratulations! " +
-                "You did guessed the word correctly!");
+    public void resetGame(boolean wordFound) {
+        if (wordFound) {
+            JOptionPane.showMessageDialog(null, "Congratulations! " +
+                    "You did guessed the word correctly!");
+        } else {
+            JOptionPane.showMessageDialog(null, referenceWord);
+        }
         // TODO - Reset the board, this below does not work, weirdly enough
         for (TextField[] row : textFields) {
             for (TextField field : row) {
