@@ -98,10 +98,11 @@ public class WordleApp {
     }
 
     private void addLetterToTextField(String letter) {
-        if (currentPosition < 5) {
+        if(currentPosition < wordLength) {
             textFields[currentRow][currentPosition].setText(letter);
             currentPosition++;
         }
+
     }
     @FXML
     private void handleEnterButtonClick() {
