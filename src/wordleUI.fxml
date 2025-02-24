@@ -13,8 +13,8 @@
    <children>
       <HBox fx:id="SettingsBox" alignment="CENTER_RIGHT" prefHeight="100.0" prefWidth="200.0">
          <children>
-            <Label fx:id="guessLabel" text="Guess Counter:"/>
-            <Label fx:id="guessDisplay" text=" "/>
+            <Label fx:id="guessLabel" text="Guess Counter:" style="-fx-font-family: 'Arial'; -fx-font-size: 16px; -fx-font-weight: bold;"/>
+            <Label fx:id="guessDisplay" text=" " style="-fx-font-family: 'Arial'; -fx-font-size: 16px; -fx-font-weight: bold;"/>
             <Button fx:id="hintButton" mnemonicParsing="false" style="-fx-background-color: white;" text="💡" textOverrun="CLIP">
                <effect>
                   <Glow />
@@ -23,7 +23,7 @@
                   <Font size="18.0" />
                </font>
             </Button>
-            <Button fx:id="tripleBarButton" mnemonicParsing="false" style="-fx-background-color: white;" text="≡">
+            <Button fx:id="tripleBarButton" onAction="#openWindow" mnemonicParsing="false" style="-fx-background-color: white;" text="≡">
                <font>
                   <Font size="21.0" />
                </font>
