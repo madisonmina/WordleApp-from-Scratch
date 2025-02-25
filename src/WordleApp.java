@@ -2,7 +2,7 @@
  * Course: SWE2710 - 121
  * Spring 2025
  * Wordle Project
- * Name: Madison Mina
+ * Name: Group 5
  * Created: 2/5/2025
  */
 
@@ -12,6 +12,8 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
+import javafx.scene.layout.Background;
+import javafx.scene.paint.Color;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.VBox;
@@ -282,7 +284,6 @@ public class WordleApp {
         for (TextField[] row : textFields) {
             for (TextField field : row) {
                 field.setText("");
-
             }
         }
         currentPosition = 0;
