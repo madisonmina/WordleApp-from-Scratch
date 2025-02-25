@@ -18,7 +18,12 @@ import javafx.scene.control.TextField;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.VBox;
+<<<<<<< src/WordleApp.java
 import javafx.stage.Stage;
+=======
+import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyEvent;
+import javafx.scene.layout.VBox;
 
 import javax.swing.*;
 import java.io.File;
@@ -30,6 +35,12 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
+import java.util.List;
+import java.util.Random;
+
+import javafx.scene.layout.Background;
+import javafx.scene.paint.Color;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 import java.util.Scanner;
@@ -77,8 +88,15 @@ public class WordleApp {
     private int currentRow = 0;
     private int currentPosition = 0;
 
+
     @FXML
     private void initialize() {
+        window.sceneProperty().addListener((observable, oldScene, newScene) -> {
+            if (newScene != null) {
+                newScene.setOnKeyPressed(this::handleKeyBoard);
+            }
+        });
+
         window.setOnKeyReleased(this::handleKeyBoard);
 
         buttons = new ArrayList<>(Arrays.asList(Q, W, E, R, T, Y, U, I, O, P, A,
@@ -142,6 +160,7 @@ public class WordleApp {
             textFields[currentRow][currentPosition].setText(letter);
             currentPosition++;
         }
+
     }
     @FXML
     private void handleEnterButtonClick() {
@@ -202,6 +221,29 @@ public class WordleApp {
         }
     }
 
+
+    private void resetLine() {
+        for (TextField textField : textFields[currentRow]) {
+            textField.setText("");
+        }
+        currentPosition = 0;
+    }
+
+    private void handleKeyBoard(KeyEvent event) {
+        KeyCode keyCode = event.getCode();
+
+        switch (keyCode) {
+            case ENTER -> handleEnterButtonClick();
+            case BACK_SPACE -> handleBackButtonClick();
+            default -> {
+                String letter = event.getCode().getChar();
+                if (letter.matches("[a-zA-Z]") && currentPosition < 5) {
+                    System.out.println(letter);
+                    addLetterToTextField(letter);
+                }
+            }
+        }
+    }
 
     private void resetLine() {
         for (TextField textField : textFields[currentRow]) {
@@ -411,6 +453,43 @@ public class WordleApp {
             button.setBackground(Background.fill(Color.LIGHTGRAY));
         }
 
+        currentPosition = 0;
+        currentRow = 0;
+        guessCounter = 0;
+        displayGuesses();
+        initialize();
+    }
+
+    public void winAndReset() {
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle("Congratulations!");
+        alert.setHeaderText(null);
+        alert.setContentText("You guessed the word correctly!");
+        alert.showAndWait();
+        for (TextField[] row : textFields) {
+            for (TextField field : row) {
+                field.setText("");
+
+            }
+        }
+        currentPosition = 0;
+        currentRow = 0;
+        guessCounter = 0;
+        displayGuesses();
+        initialize();
+    }
+    public void loseAndReset() {
+        Alert alert = new Alert(Alert.AlertType.WARNING);
+        alert.setTitle(null);
+        alert.setHeaderText(null);
+        alert.setContentText("You Lost! Want to play again?");
+        alert.showAndWait();
+        for (TextField[] row : textFields) {
+            for (TextField field : row) {
+                field.setText("");
+
+            }
+        }
         currentPosition = 0;
         currentRow = 0;
         guessCounter = 0;
