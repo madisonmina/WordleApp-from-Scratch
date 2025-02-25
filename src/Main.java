@@ -17,9 +17,10 @@ import javafx.stage.Stage;
 public class Main extends Application {
     @Override
     public void start(Stage stage) throws Exception {
-        Parent root = FXMLLoader.load(this.getClass().getResource("wordleUI.fxml"));
+        Parent root = FXMLLoader.load(this.getClass().getResource("wordleStartScreen.fxml"));
         stage.setTitle("Wordle Game");
         stage.setScene(new Scene(root));
         stage.show();
+
     }
 }
