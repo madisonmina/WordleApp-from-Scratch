@@ -43,7 +43,7 @@ public class WordleApp {
     private Database database;
     private File vocabList;
     private List<String> wordList;
-
+    private List<String> prevGuesses;
 
     @FXML private VBox window;
 
@@ -67,6 +67,7 @@ public class WordleApp {
 
     private int currentRow = 0;
     private int currentPosition = 0;
+    private boolean isGuessed;
 
     @FXML
     private void initialize() {
@@ -100,11 +101,12 @@ public class WordleApp {
         }
         enterButton.setBackground(Background.fill(Color.LIGHTGRAY));
         backButton.setBackground(Background.fill(Color.LIGHTGRAY));
-
         vocabList = new File("src", "wordle-official-1.txt");
         wordGuessCounter = 0;
+        isGuessed = false;
         wordList = new ArrayList<>();
-
+        prevGuesses = new ArrayList<>();
+        displayGuesses();
         generateList(vocabList);
         generateReferenceWord();
     }
@@ -138,6 +140,8 @@ public class WordleApp {
     @FXML
     private void handleEnterButtonClick() {
         String guess = getWord().toUpperCase();
+        addGuesses(guess);
+        System.out.println(prevGuesses);
 
         if(validateWord(guess)) {
             int[] colors = new int[]{0, 0, 0, 0, 0};
@@ -169,8 +173,11 @@ public class WordleApp {
             if(currentRow == 6) {
                 loseAndReset();
             }
-        } else if(guess.length() < 5) {
+        } else if (guess.length() < 5) {
             showInvalidLengthPopup();
+            resetLine();
+        } else if (isGuessed) {
+            showRepeatedGuess();
             resetLine();
         } else {
             showInvalidWordPopup();
@@ -194,6 +201,21 @@ public class WordleApp {
         }
     }
 
+    private void addGuesses(String guess) {
+        for (String prev : prevGuesses) {
+            if (prev.equals(guess)) {
+                isGuessed = true;
+            } else {
+                prevGuesses.add(guess);
+                isGuessed = false;
+            }
+        }
+        if (prevGuesses.isEmpty()) {
+            prevGuesses.add(guess);
+            isGuessed = false;
+        }
+    }
+
     private void resetLine() {
         for (TextField textField : textFields[currentRow]) {
             textField.setText("");
@@ -205,17 +227,35 @@ public class WordleApp {
         Alert alert = new Alert(Alert.AlertType.ERROR);
         alert.setTitle("Invalid Word");
         alert.setHeaderText(null);
-        alert.setContentText("The word you entered is not in the selected dictionary. Please try again.");
+        String message = "The word you entered is not in the selected dictionary. \n" +
+                "Please try again.";
+        Label content = new Label(message);
+        content.setStyle("-fx-font-family: 'Arial'; -fx-font-size: 12px; -fx-font-weight: bold;");
+        alert.getDialogPane().setContent(content);
         alert.showAndWait();
     }
     private void showInvalidLengthPopup() {
         Alert alert = new Alert(Alert.AlertType.ERROR);
         alert.setTitle("Invalid Word Length");
         alert.setHeaderText(null);
-        alert.setContentText("The word you entered is not a valid length. Please enter a 5-letter word.");
+        String message = "The word you entered is not a valid length. \n" +
+                "Please enter a " + wordLength + "-letter word.";
+        Label content = new Label(message);
+        content.setStyle("-fx-font-family: 'Arial'; -fx-font-size: 12px; -fx-font-weight: bold;");
+        alert.getDialogPane().setContent(content);
         alert.showAndWait();
     }
-
+    private void showRepeatedGuess() {
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.setTitle("Repeated Guess");
+        alert.setHeaderText(null);
+        String message = "You already entered this word. \n" +
+                "Please enter a different word.";
+        Label content = new Label(message);
+        content.setStyle("-fx-font-family: 'Arial'; -fx-font-size: 12px; -fx-font-weight: bold;");
+        alert.getDialogPane().setContent(content);
+        alert.showAndWait();
+    }
 
     @FXML
     private void handleBackButtonClick() {
@@ -301,7 +341,7 @@ public class WordleApp {
      * @return true if the word exists
      */
     public boolean validateWord(String word) {
-        if(isInList(word)) {
+        if(isInList(word) && !isGuessed) {
             guessCounter++;
             displayGuesses();
             return true;
@@ -335,7 +375,11 @@ public class WordleApp {
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
         alert.setTitle("Congratulations!");
         alert.setHeaderText(null);
-        alert.setContentText("You guessed the word correctly!");
+        String message = "You guessed the word correctly!\n" +
+                "Play again?";
+        Label content = new Label(message);
+        content.setStyle("-fx-font-family: 'Arial'; -fx-font-size: 12px; -fx-font-weight: bold;");
+        alert.getDialogPane().setContent(content);
         alert.showAndWait();
         reset();
     }
@@ -348,9 +392,14 @@ public class WordleApp {
      */
     public void loseAndReset() {
         Alert alert = new Alert(Alert.AlertType.WARNING);
-        alert.setTitle(null);
+        alert.setTitle("You Lost!");
         alert.setHeaderText(null);
-        alert.setContentText("You Lost! Want to play again?");
+        String message = "The world was " + referenceWord + ". \n" +
+                "Play again?";
+        Label content = new Label(message);
+        content.setStyle("-fx-font-family: 'Arial'; -fx-font-size: 12px; -fx-font-weight: bold;");
+        alert.getDialogPane().setContent(content);
+
         alert.showAndWait();
         reset();
     }
@@ -365,7 +414,6 @@ public class WordleApp {
 
             }
         }
-
         for (Button button : buttons) {
             button.setBackground(Background.fill(Color.LIGHTGRAY));
         }
