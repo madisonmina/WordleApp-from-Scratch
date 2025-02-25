@@ -34,7 +34,7 @@
                   <Font size="18.0" />
                </font>
             </Button>
-            <Button fx:id="tripleBarButton" mnemonicParsing="false" style="-fx-background-color: white;" text="≡">
+            <Button fx:id="tripleBarButton" onAction="#openWindow" mnemonicParsing="false" style="-fx-background-color: white;" text="≡">
                <font>
                   <Font size="21.0" />
                </font>

@@ -8,6 +8,9 @@
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -15,6 +18,7 @@ import javafx.scene.control.TextField;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.VBox;
+import javafx.stage.Stage;
 
 import javax.swing.*;
 import java.io.File;
@@ -22,12 +26,14 @@ import javafx.scene.layout.Background;
 import javafx.scene.paint.Color;
 
 import java.io.FileNotFoundException;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Random;
 import java.util.Scanner;
+import java.util.concurrent.atomic.AtomicReference;
 
 /**
  * Wordle App
@@ -42,6 +48,7 @@ public class WordleApp {
     private int wordLength = 5;
     private Database database;
     private File vocabList;
+    private Stage statStage;
     private List<String> wordList;
     private List<String> prevGuesses;
 
@@ -56,8 +63,12 @@ public class WordleApp {
     @FXML private TextField sixthOne, sixthTwo, sixthThree, sixthFour, sixthFive;
     @FXML private Button enterButton, backButton;
 
+    @FXML private Label avgGuesses, mostLetters, mostWords, leastLetters, leastWords;
     @FXML private Label guessLabel, guessDisplay;
 
+    @FXML private Button returns, hintButton, tripleBarButton;
+
+    private TextField[][] textFields = new TextField[6][5];
     private final int numCol = 5;
     private final int numRow = 6;
     private List<Button> buttons;
@@ -291,6 +302,23 @@ public class WordleApp {
         int randomNumber = random.nextInt(wordList.size());
         referenceWord = wordList.get(randomNumber);
         System.out.println(referenceWord);
+    }
+    @FXML
+    private void openWindow () {
+            try {
+                if (statStage == null) {
+                    Parent stat = FXMLLoader.load(this.getClass().getResource("User States.fxml"));
+                    statStage = new Stage();
+                    statStage.setTitle("Stats");
+                    statStage.setScene(new Scene(stat));
+                    statStage.setOnCloseRequest(e -> statStage = null );
+                }
+                statStage.show();;
+                statStage.toFront();
+
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
     }
 
     /**
