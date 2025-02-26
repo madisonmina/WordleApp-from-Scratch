@@ -179,7 +179,7 @@ public class WordleApp {
             }
             for (int i = 0; i < wordLength; i++) {
                 String letter = guess.substring(i, i + 1);
-                if (answer.contains(letter)) {
+                if (answer.contains(letter) && colors[i] == 0) {
                     colors[i] = 2;
                     answer = answer.replaceFirst(letter, " ");
                 }
