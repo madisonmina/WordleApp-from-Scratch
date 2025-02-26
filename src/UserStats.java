@@ -12,16 +12,16 @@ public class UserStats {
 	private int successGames;
 	private int totalGames;
 
-	public UserStats(){
+	public UserStats() {
 		//TODO
 	}
 
-	public int calculateAverage(){
+	public int calculateAverage() {
 		//TODO
 		return 0;
 	}
 
-	public List<Double> calculateStats(){
+	public List<Double> calculateStats() {
 		//TODO
 		return null;
 	}

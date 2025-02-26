@@ -22,14 +22,10 @@ import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
-import javax.swing.*;
 import java.io.File;
 
-import java.io.FileNotFoundException;
 import java.io.IOException;
 
-import javafx.scene.layout.Background;
-import javafx.scene.paint.Color;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
@@ -85,7 +81,7 @@ public class WordleApp {
 
             }
         }
-        vocabList = new File("src", "wordle-official-1 (1).txt");
+        vocabList = new File("src", "wordle-official-1.txt");
         wordGuessCounter = 0;
         wordList = new ArrayList<>();
 
@@ -106,7 +102,6 @@ public class WordleApp {
 
             addLetterToTextField(letter);
         }
-
     }
 
     private void addLetterToTextField(String letter) {
@@ -118,26 +113,33 @@ public class WordleApp {
     @FXML
     private void handleEnterButtonClick() {
         String guess = getWord().toUpperCase();
-
+        String answer = referenceWord;
+        int[] colors = new int[]{0, 0, 0, 0, 0};
         if(validateWord(guess)) {
-            int[] colors = new int[]{0, 0, 0, 0, 0};
-            for (int i = 0; i < wordLength; i++) {
-                String letter = guess.substring(i, i + 1);
-                if (letter.equals(referenceWord.substring(i, i + 1))) {
-                    colors[i] = 2;
-                } else if (referenceWord.contains(letter)) {
+            for(int i = 0; i < wordLength; i++) {
+                String letter = guess.substring(i, i+1);
+                if(letter.equals(answer.substring(i, i+1))) {
                     colors[i] = 1;
+                    answer = answer.replaceFirst(letter, " ");
                 }
             }
-            for (int i = 0; i < wordLength; i++) {
-                if (colors[i] == 0) {
-                    textFields[wordGuessCounter][i].setBackground(Background.fill(Color.GRAY));
-                } else if (colors[i] == 1) {
+            for(int i = 0; i < wordLength; i++) {
+                String letter = guess.substring(i, i+1);
+                if(answer.contains(letter)) {
+                    colors[i] = 2;
+                    answer = answer.replaceFirst(letter, " ");
+                }
+            }
+            for(int i = 0; i < wordLength; i++) {
+                if(colors[i] == 1) {
+                    textFields[wordGuessCounter][i].setBackground(Background.fill(Color.GREEN));
+                } else if (colors[i] == 2) {
                     textFields[wordGuessCounter][i].setBackground(Background.fill(Color.YELLOW));
                 } else {
-                    textFields[wordGuessCounter][i].setBackground(Background.fill(Color.GREEN));
+                    textFields[wordGuessCounter][i].setBackground(Background.fill(Color.GRAY));
                 }
             }
+
             setWord(guess);
             wordGuessCounter++;
             currentRow++;
@@ -152,7 +154,6 @@ public class WordleApp {
             showInvalidLengthPopup();
             resetLine();
         } else {
-            resetGame(false);
             showInvalidWordPopup();
             resetLine();
         }
@@ -205,7 +206,7 @@ public class WordleApp {
         }
     }
     @FXML
-    private void openWindow () {
+    private void openWindow() {
             try {
                 if (statStage == null) {
                     Parent stat = FXMLLoader.load(this.getClass().getResource("User States.fxml"));
@@ -240,6 +241,7 @@ public class WordleApp {
         Random random = new Random();
         int randomNumber = random.nextInt(wordList.size());
         referenceWord = wordList.get(randomNumber);
+        referenceWord = "ALLOW";
         System.out.println(referenceWord);
     }
 
@@ -294,7 +296,6 @@ public class WordleApp {
         for (TextField[] row : textFields) {
             for (TextField field : row) {
                 field.setText("");
-
             }
         }
         currentPosition = 0;
