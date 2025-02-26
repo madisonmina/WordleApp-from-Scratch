@@ -7,7 +7,7 @@ import java.io.File;
  */
 public class Database {
 
-	private File vocabFile = new File("wordle-official-1 (1).txt");
+	private File vocabFile = new File("wordle-official-1.txt");
 
 	public Database(){
 		//TODO
