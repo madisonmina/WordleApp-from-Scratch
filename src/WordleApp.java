@@ -15,12 +15,12 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
-import javafx.stage.Stage;
-=======
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.VBox;
+import javafx.stage.Stage;
 
+import javax.swing.*;
 import java.io.File;
 import javafx.scene.layout.Background;
 import javafx.scene.paint.Color;
@@ -91,12 +91,6 @@ public class WordleApp {
         for (int i = 0; i < letters.size(); i++) {
             letterMap.put(letters.get(i), buttons.get(i));
         }
-
-        window.sceneProperty().addListener((observable, oldScene, newScene) -> {
-            if (newScene != null) {
-                newScene.setOnKeyPressed(this::handleKeyBoard);
-            }
-        });
 
         textFields[0] = new TextField[] {firstOne, firstTwo, firstThree, firstFour, firstFive};
         textFields[1] = new TextField[] {secondOne, secondTwo, secondThree, secondFour, secondFive};
@@ -276,20 +270,20 @@ public class WordleApp {
     }
     @FXML
     private void openWindow () {
-            try {
-                if (statStage == null) {
-                    Parent stat = FXMLLoader.load(this.getClass().getResource("User States.fxml"));
-                    statStage = new Stage();
-                    statStage.setTitle("Stats");
-                    statStage.setScene(new Scene(stat));
-                    statStage.setOnCloseRequest(e -> statStage = null );
-                }
-                statStage.show();;
-                statStage.toFront();
-
-            } catch (IOException e) {
-                e.printStackTrace();
+        try {
+            if (statStage == null) {
+                Parent stat = FXMLLoader.load(this.getClass().getResource("User States.fxml"));
+                statStage = new Stage();
+                statStage.setTitle("Stats");
+                statStage.setScene(new Scene(stat));
+                statStage.setOnCloseRequest(e -> statStage = null );
             }
+            statStage.show();;
+            statStage.toFront();
+
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 
     /**
@@ -412,11 +406,6 @@ public class WordleApp {
                 field.setText("");
 
             }
-        } catch (FileNotFoundException e) {
-            Alert alert = new Alert(Alert.AlertType.ERROR);
-            alert.setTitle("Error");
-            alert.setHeaderText("File Not Found");
-            alert.setContentText("The Word File was Not Found. Please try again.");
         }
         for (Button button : buttons) {
             button.setBackground(Background.fill(Color.LIGHTGRAY));
