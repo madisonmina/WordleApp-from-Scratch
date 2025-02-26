@@ -36,7 +36,7 @@ public class UserStats {
 			return;
 		}
 		try {
-			Parent stat = FXMLLoader.load(UserStats.class.getResource("User States.fxml"));
+			Parent stat = FXMLLoader.load(UserStats.class.getResource("UserStats.fxml"));
 			statStage = new Stage();
 			statStage.setTitle("Stats");
 			statStage.setScene(new Scene(stat));

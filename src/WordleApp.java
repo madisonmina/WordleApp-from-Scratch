@@ -8,6 +8,9 @@
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -72,7 +75,6 @@ public class WordleApp {
 
     @FXML
     private void initialize() {
-        window.setOnKeyReleased(this::handleKeyBoard);
 
         buttons = new ArrayList<>(Arrays.asList(Q, W, E, R, T, Y, U, I, O, P, A,
                 S, D, F, G, H, J, K, L, Z, X, C, V, B, N, M));
@@ -124,11 +126,25 @@ public class WordleApp {
         if(currentPosition < numCol) {
             Button clickedButton = (Button) event.getSource();
             String letter = clickedButton.getText();
-
+        }
         Button clickedButton = (Button) event.getSource();
         String letter = clickedButton.getText();
 
         addLetterToTextField(letter);
+    }
+
+    @FXML
+    private void openUserStatsWindow(ActionEvent event) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("UserStats.fxml"));
+            Parent root = loader.load();
+            Stage stage = new Stage();
+            stage.setTitle("User States");
+            stage.setScene(new Scene(root));
+            stage.show();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 
     private void addLetterToTextField(String letter) {
@@ -138,10 +154,7 @@ public class WordleApp {
         }
 
     }
-    @FXML
-    private void openWindow(){
-        UserStats.openWindows();
-    }
+
     @FXML
     private void handleEnterButtonClick() {
         String guess = getWord().toUpperCase();
@@ -270,21 +283,8 @@ public class WordleApp {
         System.out.println(referenceWord);
     }
     @FXML
-    private void openWindow () {
-        try {
-            if (statStage == null) {
-                Parent stat = FXMLLoader.load(this.getClass().getResource("User States.fxml"));
-                statStage = new Stage();
-                statStage.setTitle("Stats");
-                statStage.setScene(new Scene(stat));
-                statStage.setOnCloseRequest(e -> statStage = null );
-            }
-            statStage.show();;
-            statStage.toFront();
-
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
+    private void openWindow() {
+        UserStats.openWindows();
     }
 
     /**

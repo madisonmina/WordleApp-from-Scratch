@@ -31,7 +31,7 @@
                   <Glow />
                </effect>
                <font>
-                  <Font size="18.0" />
+                  <Font size="14.0" />
                </font>
             </Button>
             <Button fx:id="tripleBarButton" onAction="#openWindow" mnemonicParsing="false" style="-fx-background-color: white;" text="≡">
