@@ -1,10 +1,10 @@
 /*
-* Course: SWE2710 - 121
-* Spring 2025
-* Wordle Project
-* Name: Madison Mina
-* Created: 2/5/2025
-*/
+ * Course: SWE2710 - 121
+ * Spring 2025
+ * Wordle Project
+ * Name: Group 5
+ * Created: 2/5/2025
+ */
 
 import javafx.animation.*;
 import javafx.event.ActionEvent;
@@ -21,17 +21,10 @@ import javafx.scene.layout.Background;
 import javafx.scene.paint.Color;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
-import javafx.scene.layout.HBox;
-import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
-
-import javax.swing.*;
 import java.io.File;
-import javafx.scene.layout.Background;
-import javafx.scene.paint.Color;
 import javafx.util.Duration;
-
 import java.io.FileNotFoundException;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -133,16 +126,6 @@ public class WordleApp {
         UserStats.openWindows();
     }
 
-    /**
-     * Displays Stats
-     *
-     * @return Stats of the User
-     */
-    public String displayStats() {
-        //TODO
-        return null;
-    }
-
     @FXML
     private void handleButtonClick(ActionEvent event) {
         if (currentPosition < numCol) {
@@ -151,7 +134,6 @@ public class WordleApp {
 
             addLetterToTextField(letter);
         }
-
     }
 
     private void addLetterToTextField(String letter) {
@@ -160,6 +142,7 @@ public class WordleApp {
             currentPosition++;
         }
     }
+
     @FXML
     private void openWindow() {
         UserStats.openWindows();
@@ -168,24 +151,44 @@ public class WordleApp {
     @FXML
     private void handleEnterButtonClick() {
         String guess = getWord().toUpperCase();
-
-        if(validateWord(guess)) {
-            int[] colors = new int[]{0, 0, 0, 0, 0};
+        String answer = referenceWord;
+        int[] colors = new int[]{0, 0, 0, 0, 0};
+        if (guess.length() != wordLength) {
+            showInvalidLengthPopup();
+        }
+        if (validateWord(guess)) {
             for (int i = 0; i < wordLength; i++) {
                 String letter = guess.substring(i, i + 1);
-                if (letter.equals(referenceWord.substring(i, i + 1))) {
+                if (letter.equals(answer.substring(i, i + 1))) {
+                    colors[i] = 1;
+                    answer = answer.replaceFirst(letter, " ");
+                }
+            }
+            for (int i = 0; i < wordLength; i++) {
+                String letter = guess.substring(i, i + 1);
+                if (answer.contains(letter) && colors[i] == 0) {
                     colors[i] = 2;
                     answer = answer.replaceFirst(letter, " ");
                 }
             }
             for (int i = 0; i < wordLength; i++) {
-                if (colors[i] == 0) {
-                    textFields[currentRow][i].setBackground(Background.fill(Color.GRAY));
-                } else if (colors[i] == 1) {
-                    textFields[currentRow][i].setBackground(Background.fill(Color.YELLOW));
-                } else {
-                    textFields[currentRow][i].setBackground(Background.fill(Color.GREEN));
-                }
+                TranslateTransition animation = new TranslateTransition(new Duration(300), textFields[wordGuessCounter][i]);
+                animation.setAutoReverse(true);
+                animation.setCycleCount(2);
+                animation.setByY(-10);
+                final int index = i;
+                final int row = wordGuessCounter;
+                animation.setOnFinished(event -> {
+                    if (colors[index] == 1) {
+                        textFields[row][index].setBackground(Background.fill(Color.GREEN));
+                    } else if (colors[index] == 2) {
+                        textFields[row][index].setBackground(Background.fill(Color.YELLOW));
+                    } else {
+                        textFields[row][index].setBackground(Background.fill(Color.GRAY));
+                    }
+                    usedLetters(guess, colors);
+                });
+                animation.play();
             }
             flipAnimation(textFields[currentRow]);
             setWord(guess);
@@ -302,10 +305,7 @@ public class WordleApp {
         referenceWord = wordList.get(randomNumber);
         System.out.println(referenceWord);
     }
-    @FXML
-    private void openWindow () {
-        UserStats.openWindows();
-    }
+
 
     /**
      * Gets the letters from the Guess and turns it into a word
