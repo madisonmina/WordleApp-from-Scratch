@@ -30,7 +30,7 @@ public class UserStats {
 	@FXML private Label leastWords;
 	@FXML private Button returns;
 
-	public static void openWindows(){
+	public static void openWindows() {
 		if (statStage != null) {
 			statStage.toFront(); // Bring it to front if already open
 			return;
@@ -51,12 +51,12 @@ public class UserStats {
 		//TODO
 	}
 
-	public int calculateAverage(){
+	public int calculateAverage() {
 		//TODO
 		return 0;
 	}
 
-	public List<Double> calculateStats(){
+	public List<Double> calculateStats() {
 		//TODO
 		return null;
 	}
