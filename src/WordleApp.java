@@ -8,9 +8,6 @@
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -48,7 +45,6 @@ public class WordleApp {
     private int wordLength = 5;
     private Database database;
     private File vocabList;
-    private Stage statStage;
     private List<String> wordList;
 
     @FXML private VBox window;
@@ -62,7 +58,6 @@ public class WordleApp {
     @FXML private TextField sixthOne, sixthTwo, sixthThree, sixthFour, sixthFive;
     @FXML private Button enterButton, backButton;
 
-    @FXML private Label avgGuesses, mostLetters, mostWords, leastLetters, leastWords;
     @FXML private Label guessLabel, guessDisplay;
 
     @FXML private Button returns, hintButton, tripleBarButton;
@@ -132,9 +127,10 @@ public class WordleApp {
             Button clickedButton = (Button) event.getSource();
             String letter = clickedButton.getText();
 
-            addLetterToTextField(letter);
-        }
+        Button clickedButton = (Button) event.getSource();
+        String letter = clickedButton.getText();
 
+        addLetterToTextField(letter);
     }
 
     private void addLetterToTextField(String letter) {
@@ -142,11 +138,18 @@ public class WordleApp {
             textFields[currentRow][currentPosition].setText(letter);
             currentPosition++;
         }
+
+    }
+    @FXML
+    private void openWindow(){
+        UserStats.openWindows();
     }
     @FXML
     private void handleEnterButtonClick() {
         String guess = getWord().toUpperCase();
-
+        if(guess.length() != wordLength) {
+            showInvalidLengthPopup();
+        }
         if(validateWord(guess)) {
             int[] colors = new int[]{0, 0, 0, 0, 0};
             for (int i = 0; i < wordLength; i++) {
@@ -194,7 +197,7 @@ public class WordleApp {
             case BACK_SPACE -> handleBackButtonClick();
             default -> {
                 String letter = event.getCode().getChar();
-                if (letter.matches("[a-zA-Z]") && currentPosition < 5) {
+                if (letter.matches("[a-zA-Z]")) {
                     System.out.println(letter);
                     addLetterToTextField(letter);
                 }
