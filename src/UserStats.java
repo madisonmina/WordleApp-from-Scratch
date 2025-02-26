@@ -16,6 +16,9 @@ public class UserStats {
 		//TODO
 	}
 
+	public static void openWindows() {
+	}
+
 	public int calculateAverage(){
 		//TODO
 		return 0;
