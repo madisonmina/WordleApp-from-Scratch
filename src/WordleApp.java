@@ -8,9 +8,6 @@
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -24,11 +21,7 @@ import javafx.stage.Stage;
 
 import java.io.File;
 
-import javafx.scene.layout.Background;
-import javafx.scene.paint.Color;
-
 import java.io.FileNotFoundException;
-import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
@@ -41,7 +34,6 @@ import java.util.Scanner;
  */
 public class WordleApp {
     private static int guessCounter = 0;
-
     @FXML
     private Button Q, W, E, R, T, Y, U, I, O, P, A, S, D, F, G, H, J, K, L, Z, X, C, V, B, N, M;
     private String referenceWord;
@@ -120,7 +112,7 @@ public class WordleApp {
         }
         enterButton.setBackground(Background.fill(Color.LIGHTGRAY));
         backButton.setBackground(Background.fill(Color.LIGHTGRAY));
-        vocabList = new File("src", "wordle-official-1.txt");
+        vocabList = new File("data", "wordle-official-1.txt");
         wordGuessCounter = 0;
         wordList = new ArrayList<>();
         displayGuesses();
