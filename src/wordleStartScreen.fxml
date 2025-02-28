@@ -1,29 +1,33 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.image.Image?>
-<?import javafx.scene.image.ImageView?>
-<?import javafx.scene.layout.AnchorPane?>
-<?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.VBox?>
-<?import javafx.scene.text.Font?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
 
-<VBox fx:id="window" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="610.0" style="-fx-background-color: white;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="StartScreenController">
+<VBox fx:id="window" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="610.0" style="-fx-background-color: white;" xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="StartScreenController">
    <children>
-      <HBox fx:id="SettingsBox" alignment="BOTTOM_CENTER" prefHeight="232.0" prefWidth="610.0">
+      <HBox fx:id="SettingsBox" alignment="CENTER_RIGHT" prefHeight="185.0" prefWidth="610.0">
          <children>
-            <ImageView fx:id="wordleIcon" fitHeight="110.0" fitWidth="86.0" nodeOrientation="INHERIT" pickOnBounds="true" preserveRatio="true">
-               <image>
-                  <Image url="@wordleIcon.png" />
-               </image>
-            </ImageView>
+            <AnchorPane prefHeight="185.0" prefWidth="620.0">
+               <children>
+                  <AnchorPane layoutX="209.0" layoutY="42.0" prefHeight="135.0" prefWidth="192.0">
+                     <children>
+                        <ImageView fx:id="wordleIcon" fitHeight="158.0" fitWidth="151.0" layoutX="25.0" layoutY="-1.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@wordleIcon.png" />
+                           </image>
+                        </ImageView>
+                     </children>
+                  </AnchorPane>
+               </children>
+            </AnchorPane>
          </children>
       </HBox>
-      <HBox fx:id="TitleBox" prefHeight="41.0" prefWidth="610.0">
+      <HBox fx:id="TitleBox" prefHeight="46.0" prefWidth="610.0">
          <children>
-            <Label fx:id="wordleTitle" alignment="CENTER" text="WORDLE" textAlignment="CENTER">
+            <Label fx:id="wordleTitle" text="WORDLE" textAlignment="CENTER">
                <font>
                   <Font name="Arial Bold" size="34.0" />
                </font>
@@ -33,33 +37,37 @@
             <Insets left="230.0" />
          </padding>
       </HBox>
-      <HBox alignment="CENTER" prefHeight="43.0" prefWidth="610.0">
+      <HBox prefHeight="86.0" prefWidth="610.0">
          <children>
-            <Label fx:id="wordleTitle1" alignment="CENTER" contentDisplay="CENTER" text="Get 6 Chances to Guess a 5-Letter Word" textAlignment="CENTER">
-               <font>
-                  <Font name="Book Antiqua" size="20.0" />
-               </font>
-            </Label>
-         </children></HBox>
-      <HBox prefHeight="193.0" prefWidth="610.0">
-         <children>
-            <AnchorPane prefHeight="172.0" prefWidth="610.0">
+            <AnchorPane prefHeight="86.0" prefWidth="616.0">
                <children>
-                  <Button fx:id="playButton" layoutX="319.0" layoutY="16.0" mnemonicParsing="false" onAction="#beginWordle" prefHeight="53.0" prefWidth="126.0" style="-fx-background-color: black;" text="Play" textFill="WHITE">
+                  <Label fx:id="wordleTitle1" layoutX="149.0" layoutY="3.0" text="Get 6 Chances to Guess" textAlignment="CENTER">
                      <font>
-                        <Font name="Arial Bold" size="16.0" />
-                     </font>
-                  </Button>
-                  <Button fx:id="loginButton" layoutX="163.0" layoutY="16.0" mnemonicParsing="false" onAction="#handleLoginButton" prefHeight="53.0" prefWidth="126.0" style="-fx-background-color: f0f0f0;" text="Login">
-                     <font>
-                        <Font name="Arial Bold" size="16.0" />
-                     </font>
-                  </Button>
-                  <Label fx:id="loggedInAsLabel" alignment="CENTER" layoutX="122.0" layoutY="119.0" prefHeight="21.0" prefWidth="365.0" textAlignment="JUSTIFY">
-                     <font>
-                        <Font name="Arial Italic" size="16.0" />
+                        <Font name="Book Antiqua" size="30.0" />
                      </font>
                   </Label>
+                  <Label fx:id="wordleTitle11" layoutX="195.0" layoutY="43.0" prefHeight="39.0" prefWidth="219.0" text="a 5-Letter Word" textAlignment="CENTER">
+                     <font>
+                        <Font name="Book Antiqua" size="30.0" />
+                     </font>
+                  </Label>
+               </children>
+            </AnchorPane>
+         </children></HBox>
+      <HBox prefHeight="86.0" prefWidth="610.0">
+         <children>
+            <AnchorPane prefHeight="86.0" prefWidth="616.0">
+               <children>
+                  <Button fx:id="playButton" layoutX="319.0" layoutY="16.0" mnemonicParsing="false" onAction="#handleGuestPlayButton" prefHeight="53.0" prefWidth="126.0" style="-fx-background-color: black;" text="Play" textFill="WHITE">
+                     <font>
+                        <Font name="Cambria" size="20.0" />
+                     </font>
+                  </Button>
+                  <Button fx:id="loginButton" layoutX="163.0" layoutY="16.0" mnemonicParsing="false" prefHeight="53.0" prefWidth="126.0" style="-fx-background-color: f0f0f0;" text="Login">
+                     <font>
+                        <Font name="Cambria" size="20.0" />
+                     </font>
+                  </Button>
                </children>
             </AnchorPane>
          </children>
