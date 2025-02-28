@@ -14,7 +14,7 @@
                <children>
                   <AnchorPane layoutX="209.0" layoutY="42.0" prefHeight="135.0" prefWidth="192.0">
                      <children>
-                        <ImageView fx:id="wordleIcon" fitHeight="158.0" fitWidth="151.0" layoutX="21.0" layoutY="-1.0" pickOnBounds="true" preserveRatio="true">
+                        <ImageView fx:id="wordleIcon" fitHeight="158.0" fitWidth="151.0" layoutX="25.0" layoutY="-1.0" pickOnBounds="true" preserveRatio="true">
                            <image>
                               <Image url="@wordleIcon.png" />
                            </image>
