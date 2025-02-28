@@ -45,16 +45,21 @@
          <children>
             <AnchorPane prefHeight="86.0" prefWidth="616.0">
                <children>
-                  <Button fx:id="playButton" layoutX="319.0" layoutY="16.0" mnemonicParsing="false" onAction="#handleGuestPlayButton" prefHeight="53.0" prefWidth="126.0" style="-fx-background-color: black;" text="PLAY" textFill="WHITE">
+                  <Button fx:id="playButton" layoutX="319.0" layoutY="16.0" mnemonicParsing="false" onAction="#beginWordle" prefHeight="53.0" prefWidth="126.0" style="-fx-background-color: black;" text="Play" textFill="WHITE">
                      <font>
                         <Font name="Arial Bold" size="16.0" />
                      </font>
                   </Button>
-                  <Button fx:id="loginButton" layoutX="163.0" layoutY="16.0" mnemonicParsing="false" prefHeight="53.0" prefWidth="126.0" style="-fx-background-color: f0f0f0;" text="LOGIN">
+                  <Button fx:id="loginButton" layoutX="163.0" layoutY="16.0" mnemonicParsing="false" onAction="#handleLoginButton" prefHeight="53.0" prefWidth="126.0" style="-fx-background-color: f0f0f0;" text="Login">
                      <font>
                         <Font name="Arial Bold" size="16.0" />
                      </font>
                   </Button>
+                  <Label fx:id="loggedInAsLabel" alignment="CENTER" layoutX="122.0" layoutY="119.0" prefHeight="21.0" prefWidth="365.0" textAlignment="JUSTIFY">
+                     <font>
+                        <Font name="Arial Italic" size="16.0" />
+                     </font>
+                  </Label>
                </children>
             </AnchorPane>
          </children>
