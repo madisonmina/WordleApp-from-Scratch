@@ -1,10 +1,10 @@
 /*
- * Course: SWE2710 - 121
- * Spring 2025
- * Wordle Project
- * Name: Madison Mina
- * Created: 2/5/2025
- */
+* Course: SWE2710 - 121
+* Spring 2025
+* Wordle Project
+* Name: Madison Mina
+* Created: 2/5/2025
+*/
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -20,6 +20,7 @@ import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
+import javax.swing.*;
 import java.io.File;
 import javafx.scene.layout.Background;
 import javafx.scene.paint.Color;
@@ -32,6 +33,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Random;
 import java.util.Scanner;
+import java.util.concurrent.atomic.AtomicReference;
 
 /**
  * Wordle App
@@ -46,6 +48,7 @@ public class WordleApp {
     private int wordLength = 5;
     private Database database;
     private File vocabList;
+    private Stage statStage;
     private List<String> wordList;
 
     @FXML private VBox window;
@@ -59,6 +62,7 @@ public class WordleApp {
     @FXML private TextField sixthOne, sixthTwo, sixthThree, sixthFour, sixthFive;
     @FXML private Button enterButton, backButton;
 
+    @FXML private Label avgGuesses, mostLetters, mostWords, leastLetters, leastWords;
     @FXML private Label guessLabel, guessDisplay;
 
     @FXML private Button returns, hintButton, tripleBarButton;
@@ -75,6 +79,7 @@ public class WordleApp {
 
     @FXML
     private void initialize() {
+        window.setOnKeyReleased(this::handleKeyBoard);
 
         buttons = new ArrayList<>(Arrays.asList(Q, W, E, R, T, Y, U, I, O, P, A,
                 S, D, F, G, H, J, K, L, Z, X, C, V, B, N, M));
@@ -126,25 +131,10 @@ public class WordleApp {
         if(currentPosition < numCol) {
             Button clickedButton = (Button) event.getSource();
             String letter = clickedButton.getText();
-        }
-        Button clickedButton = (Button) event.getSource();
-        String letter = clickedButton.getText();
 
-        addLetterToTextField(letter);
-    }
-
-    @FXML
-    private void openUserStatsWindow(ActionEvent event) {
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("UserStats.fxml"));
-            Parent root = loader.load();
-            Stage stage = new Stage();
-            stage.setTitle("User States");
-            stage.setScene(new Scene(root));
-            stage.show();
-        } catch (Exception e) {
-            e.printStackTrace();
+            addLetterToTextField(letter);
         }
+
     }
 
     private void addLetterToTextField(String letter) {
@@ -152,15 +142,11 @@ public class WordleApp {
             textFields[currentRow][currentPosition].setText(letter);
             currentPosition++;
         }
-
     }
-
     @FXML
     private void handleEnterButtonClick() {
         String guess = getWord().toUpperCase();
-        if(guess.length() != wordLength) {
-            showInvalidLengthPopup();
-        }
+
         if(validateWord(guess)) {
             int[] colors = new int[]{0, 0, 0, 0, 0};
             for (int i = 0; i < wordLength; i++) {
@@ -208,7 +194,7 @@ public class WordleApp {
             case BACK_SPACE -> handleBackButtonClick();
             default -> {
                 String letter = event.getCode().getChar();
-                if (letter.matches("[a-zA-Z]")) {
+                if (letter.matches("[a-zA-Z]") && currentPosition < 5) {
                     System.out.println(letter);
                     addLetterToTextField(letter);
                 }
@@ -283,7 +269,7 @@ public class WordleApp {
         System.out.println(referenceWord);
     }
     @FXML
-    private void openWindow() {
+    private void openWindow () {
         UserStats.openWindows();
     }
 
