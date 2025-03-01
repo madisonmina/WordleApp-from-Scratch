@@ -6,9 +6,12 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.stage.Stage;
 
+import java.io.CharArrayReader;
+import java.io.File;
 import java.io.IOException;
+import java.util.HashMap;
 import java.util.List;
-import java.util.Objects;
+import java.util.Scanner;
 
 /**
  * @author vanget
@@ -22,6 +25,8 @@ public class UserStats {
 	private int successGames;
 	private int totalGames;
 	private static Stage statStage;
+	private final char[] alphabet = "abcdefghijklmnopqrstuvwxyz".toCharArray();
+	private HashMap<Character, Integer> letterUsage;
 
 	@FXML private Label avgGuesses;
 	@FXML private Label mostLetters;
@@ -30,13 +35,13 @@ public class UserStats {
 	@FXML private Label leastWords;
 	@FXML private Button returns;
 
-	public static void openWindows(){
+	public static void openWindows() {
 		if (statStage != null) {
 			statStage.toFront(); // Bring it to front if already open
 			return;
 		}
 		try {
-			Parent stat = FXMLLoader.load(UserStats.class.getResource("User States.fxml"));
+			Parent stat = FXMLLoader.load(UserStats.class.getResource("UserStats.fxml"));
 			statStage = new Stage();
 			statStage.setTitle("Stats");
 			statStage.setScene(new Scene(stat));
@@ -48,17 +53,49 @@ public class UserStats {
 		}
 	}
 	public UserStats(){
-		//TODO
+		letterUsage = new HashMap<>();
 	}
 
-	public int calculateAverage(){
+	public int calculateAverage() {
 		//TODO
 		return 0;
 	}
 
-	public List<Double> calculateStats(){
+	public List<Double> calculateStats() {
 		//TODO
 		return null;
+	}
+
+	/**
+	 * Reads in the user statistics such as their win streak, successful games, total games count,
+	 * and the amount of times each letter was used from their dedicated .txt file.
+	 * The files will for now be in the following format (as of 2/27 @ 5:00 pm)
+	 * It is also entirely possible this format of data storing will be scrapped in favor of a more
+	 * easy, convenient solution. Such as having user information start from zero everytime the
+	 * application is started up. - Juan
+	 * #
+	 * STREAK NUMBER
+	 * SUCCESSFUL GAMES
+	 * TOTAL GAMES
+	 * LETTER COUNT (e.g. 0 0 0 0 1 0 0 1 0 0 0 2 0 0 1 0 0 0 0 0 0 0 0 0 0 1. This represents a user having
+	 * only typed in 1 (E), 1 (H), 2 (L)s, and 1 (O) [hello]).
+	 *
+	 * @param file the txt file to read from.
+	 */
+	public void readPlayerStats(File file) {
+		try {
+			Scanner reader = new Scanner(file);
+			streakCounter = Integer.parseInt(reader.next());
+			successGames = Integer.parseInt(reader.next());
+			totalGames = Integer.parseInt(reader.next());
+			for (int i = 0; i < 26; i++) {
+				int amount = Integer.parseInt(reader.next());
+				letterUsage.put(alphabet[i], amount);
+			}
+			reader.close();
+		} catch (IOException e) {
+			throw new RuntimeException(e);
+		}
 	}
 
 }
