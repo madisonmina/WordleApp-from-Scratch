@@ -52,6 +52,12 @@ public class UserStats {
 			e.printStackTrace();
 		}
 	}
+	public void close(){
+		if (statStage != null) {
+			statStage.close();
+			statStage = null; // Ensure reference is cleared
+		}
+	}
 	public UserStats(){
 		letterUsage = new HashMap<>();
 	}
