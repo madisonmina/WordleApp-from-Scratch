@@ -109,9 +109,10 @@ public class UserStats {
 			totalGames = Integer.parseInt(reader.next());
 			for (int i = 0; i < 26; i++) {
 				int amount = Integer.parseInt(reader.next());
-				letterUsage.put(alphabet[i], amount);
+				letterUsage.put(Character.toUpperCase(alphabet[i]), amount);
 			}
 			reader.close();
+			System.out.println(letterUsage.entrySet());
 		} catch (IOException e) {
 			throw new RuntimeException(e);
 		}
@@ -121,6 +122,18 @@ public class UserStats {
 			instance = new UserStats();
 		}
 		return instance;
+	}
+
+	/**
+	 * Updates the user's stats everytime a valid word is entered
+	 * @param word word that is entered by the user after a successful guess
+	 */
+	public void updateLetterStats(String word) {
+		for (int i = 0; i < word.length(); i++) {
+			letterUsage.replace(word.charAt(i), letterUsage.get(word.charAt(i)) + 1);
+		}
+		//Checking if update was successful
+		System.out.println(letterUsage.entrySet());
 	}
 
 }

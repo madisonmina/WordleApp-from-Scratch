@@ -342,6 +342,7 @@ public class WordleApp {
         if (isInList(word)) {
             guessCounter++;
             displayGuesses();
+            StartScreenController.userStats.updateLetterStats(word);
             return true;
         }
         return false;
