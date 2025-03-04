@@ -192,11 +192,11 @@ public class WordleApp {
                     } else {
                         textFields[row][index].setBackground(Background.fill(Color.GRAY));
                     }
+                    usedLetters(guess, colors);
                 });
                 animation.play();
             }
             setWord(guess);
-            usedLetters(guess, colors);
             wordGuessCounter++;
             currentRow++;
             currentPosition = 0;
