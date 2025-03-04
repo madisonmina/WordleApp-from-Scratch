@@ -14,7 +14,7 @@
                <children>
                   <AnchorPane layoutX="209.0" layoutY="42.0" prefHeight="135.0" prefWidth="192.0">
                      <children>
-                        <ImageView fx:id="wordleIcon" fitHeight="158.0" fitWidth="151.0" layoutX="21.0" layoutY="-1.0" pickOnBounds="true" preserveRatio="true">
+                        <ImageView fx:id="wordleIcon" fitHeight="158.0" fitWidth="151.0" layoutX="25.0" layoutY="-1.0" pickOnBounds="true" preserveRatio="true">
                            <image>
                               <Image url="@wordleIcon.png" />
                            </image>
@@ -54,20 +54,25 @@
                </children>
             </AnchorPane>
          </children></HBox>
-      <HBox prefHeight="86.0" prefWidth="610.0">
+      <HBox prefHeight="193.0" prefWidth="610.0">
          <children>
-            <AnchorPane prefHeight="86.0" prefWidth="616.0">
+            <AnchorPane prefHeight="172.0" prefWidth="610.0">
                <children>
-                  <Button fx:id="playButton" layoutX="319.0" layoutY="16.0" mnemonicParsing="false" onAction="#handleGuestPlayButton" prefHeight="53.0" prefWidth="126.0" style="-fx-background-color: black;" text="Play" textFill="WHITE">
+                  <Button fx:id="playButton" layoutX="319.0" layoutY="16.0" mnemonicParsing="false" onAction="#beginWordle" prefHeight="53.0" prefWidth="126.0" style="-fx-background-color: black;" text="Play" textFill="WHITE">
                      <font>
                         <Font name="Cambria" size="20.0" />
                      </font>
                   </Button>
-                  <Button fx:id="loginButton" layoutX="163.0" layoutY="16.0" mnemonicParsing="false" prefHeight="53.0" prefWidth="126.0" style="-fx-background-color: f0f0f0;" text="Login">
+                  <Button fx:id="loginButton" layoutX="163.0" layoutY="16.0" mnemonicParsing="false" onAction="#handleLoginButton" prefHeight="53.0" prefWidth="126.0" style="-fx-background-color: f0f0f0;" text="Login">
                      <font>
                         <Font name="Cambria" size="20.0" />
                      </font>
                   </Button>
+                  <Label fx:id="loggedInAsLabel" alignment="CENTER" layoutX="122.0" layoutY="119.0" prefHeight="21.0" prefWidth="365.0" textAlignment="JUSTIFY">
+                     <font>
+                        <Font name="Arial Italic" size="16.0" />
+                     </font>
+                  </Label>
                </children>
             </AnchorPane>
          </children>
