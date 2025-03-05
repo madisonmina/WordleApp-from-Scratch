@@ -160,6 +160,7 @@ public class WordleApp {
             currentPosition++;
         }
     }
+
     @FXML
     private void openWindow() {
         UserStats.openWindows();
@@ -170,6 +171,7 @@ public class WordleApp {
         String guess = getWord().toUpperCase();
 
         if(validateWord(guess)) {
+            String answer = referenceWord;
             int[] colors = new int[]{0, 0, 0, 0, 0};
             for (int i = 0; i < wordLength; i++) {
                 String letter = guess.substring(i, i + 1);
@@ -188,6 +190,7 @@ public class WordleApp {
                 }
             }
             flipAnimation(textFields[currentRow]);
+            usedLetters(guess, colors);
             setWord(guess);
             wordGuessCounter++;
             currentRow++;
@@ -302,10 +305,6 @@ public class WordleApp {
         referenceWord = wordList.get(randomNumber);
         System.out.println(referenceWord);
     }
-    @FXML
-    private void openWindow () {
-        UserStats.openWindows();
-    }
 
     /**
      * Gets the letters from the Guess and turns it into a word
@@ -340,9 +339,9 @@ public class WordleApp {
         for (int i = 0; i < wordLength; i++) {
             String letter = word.substring(i, i + 1);
             if(colors[i] == 1) {
-                letterMap.get(letter.charAt(0)).setBackground(Background.fill(Color.GREEN));
-            } else if (colors[i] == 2) {
                 letterMap.get(letter.charAt(0)).setBackground(Background.fill(Color.YELLOW));
+            } else if (colors[i] == 2) {
+                letterMap.get(letter.charAt(0)).setBackground(Background.fill(Color.GREEN));
             } else {
                 letterMap.get(letter.charAt(0)).setBackground(Background.fill(Color.GRAY));
             }
@@ -359,7 +358,6 @@ public class WordleApp {
         if (isInList(word)) {
             guessCounter++;
             displayGuesses();
-            StartScreenController.userStats.updateLetterStats(word);
             return true;
         }
         return false;
