@@ -63,20 +63,20 @@ public class UserStats {
 		letterUsage = new HashMap<>();
 	}
 
-	public void calculateAverage(int count) {
-		// Assuming guess is a static list that stores guesses per game
-		guess.add(count);
-		int total = 0;
-		for (int num : guess) {
-			total += num;
-		}
-		total = total / guess.size();  // Calculate average
-
-		// Update the avgGuesses label if it's properly initialized
-		if (avgGuesses != null) {
-			avgGuesses.setText(String.valueOf(total));  // Display average in the label
-		}
-	}
+//	public void calculateAverage(int count) {
+//		// Assuming guess is a static list that stores guesses per game
+//		guess.add(count);
+//		int total = 0;
+//		for (int num : guess) {
+//			total += num;
+//		}
+//		total = total / guess.size();  // Calculate average
+//
+//		// Update the avgGuesses label if it's properly initialized
+//		if (avgGuesses != null) {
+//			avgGuesses.setText(String.valueOf(total));  // Display average in the label
+//		}
+//	}
 
 	public List<Double> calculateStats() {
 		//TODO
@@ -131,22 +131,22 @@ public class UserStats {
 	 *
 	 * @param file the txt file to read from.
 	 */
-	public void readPlayerStats(File file) {
-		try {
-			Scanner reader = new Scanner(file);
-			streakCounter = Integer.parseInt(reader.next());
-			successGames = Integer.parseInt(reader.next());
-			totalGames = Integer.parseInt(reader.next());
-			for (int i = 0; i < 26; i++) {
-				int amount = Integer.parseInt(reader.next());
-				letterUsage.put(Character.toUpperCase(alphabet[i]), amount);
-			}
-			reader.close();
-			System.out.println(letterUsage.entrySet());
-		} catch (IOException e) {
-			throw new RuntimeException(e);
-		}
-	}
+//	public void readPlayerStats(File file) {
+//		try {
+//			Scanner reader = new Scanner(file);
+//			streakCounter = Integer.parseInt(reader.next());
+//			successGames = Integer.parseInt(reader.next());
+//			totalGames = Integer.parseInt(reader.next());
+//			for (int i = 0; i < 26; i++) {
+//				int amount = Integer.parseInt(reader.next());
+//				letterUsage.put(Character.toUpperCase(alphabet[i]), amount);
+//			}
+//			reader.close();
+//			System.out.println(letterUsage.entrySet());
+//		} catch (IOException e) {
+//			throw new RuntimeException(e);
+//		}
+//	}
 	public static UserStats getInstance() {
 		if (instance == null) {
 			instance = new UserStats();
