@@ -34,6 +34,9 @@ public class StartScreenController {
     public Label loggedInAsLabel;
 
     @FXML
+    public Label loggedInAsLabel;
+
+    @FXML
     private void beginWordle(ActionEvent event) throws IOException {
         Parent mainScreen = FXMLLoader.load(getClass().getResource("wordleUI.fxml"));
         Scene scene = new Scene(mainScreen);
