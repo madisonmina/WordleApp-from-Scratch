@@ -1,10 +1,10 @@
 /*
-* Course: SWE2710 - 121
-* Spring 2025
-* Wordle Project
-* Name: Madison Mina
-* Created: 2/5/2025
-*/
+ * Course: SWE2710 - 121
+ * Spring 2025
+ * Wordle Project
+ * Name: Group 5
+ * Created: 2/5/2025
+ */
 
 import javafx.animation.*;
 import javafx.event.ActionEvent;
@@ -59,16 +59,23 @@ public class WordleApp {
     @FXML private VBox window;
 
     // Create a 2D array to hold all the TextField references
-    @FXML private TextField firstOne, firstTwo, firstThree, firstFour, firstFive;
-    @FXML private TextField secondOne, secondTwo, secondThree, secondFour, secondFive;
-    @FXML private TextField thirdOne, thirdTwo, thirdThree, thirdFour, thirdFive;
-    @FXML private TextField fourthOne, fourthTwo, fourthThree, fourthFour, fourthFive;
-    @FXML private TextField fifthOne, fifthTwo, fifthThree, fifthFour, fifthFive;
-    @FXML private TextField sixthOne, sixthTwo, sixthThree, sixthFour, sixthFive;
-    @FXML private Button enterButton, backButton;
+    @FXML
+    private TextField firstOne, firstTwo, firstThree, firstFour, firstFive;
+    @FXML
+    private TextField secondOne, secondTwo, secondThree, secondFour, secondFive;
+    @FXML
+    private TextField thirdOne, thirdTwo, thirdThree, thirdFour, thirdFive;
+    @FXML
+    private TextField fourthOne, fourthTwo, fourthThree, fourthFour, fourthFive;
+    @FXML
+    private TextField fifthOne, fifthTwo, fifthThree, fifthFour, fifthFive;
+    @FXML
+    private TextField sixthOne, sixthTwo, sixthThree, sixthFour, sixthFive;
+    @FXML
+    private Button enterButton, backButton;
 
-    @FXML private Label avgGuesses, mostLetters, mostWords, leastLetters, leastWords;
-    @FXML private Label guessLabel, guessDisplay;
+    @FXML
+    private Label guessLabel, guessDisplay;
 
     @FXML private Button returns, hintButton, tripleBarButton;
 
@@ -133,13 +140,12 @@ public class WordleApp {
 
     @FXML
     private void handleButtonClick(ActionEvent event) {
-        if(currentPosition < numCol) {
+        if (currentPosition < numCol) {
             Button clickedButton = (Button) event.getSource();
             String letter = clickedButton.getText();
 
             addLetterToTextField(letter);
         }
-
     }
 
     private void addLetterToTextField(String letter) {
@@ -147,33 +153,43 @@ public class WordleApp {
             textFields[currentRow][currentPosition].setText(letter);
             currentPosition++;
         }
+
     }
     @FXML
     private void handleEnterButtonClick() {
         String guess = getWord().toUpperCase();
-
-        if(validateWord(guess)) {
-            int[] colors = new int[]{0, 0, 0, 0, 0};
+        String answer = referenceWord;
+        int[] colors = new int[]{0, 0, 0, 0, 0};
+        if (guess.length() != wordLength) {
+            showInvalidLengthPopup();
+        }
+        if (validateWord(guess)) {
             for (int i = 0; i < wordLength; i++) {
                 String letter = guess.substring(i, i + 1);
-                if (letter.equals(referenceWord.substring(i, i + 1))) {
-                    colors[i] = 2;
-                } else if (referenceWord.contains(letter)) {
+                if (letter.equals(answer.substring(i, i + 1))) {
                     colors[i] = 1;
+                    answer = answer.replaceFirst(letter, " ");
                 }
             }
             for (int i = 0; i < wordLength; i++) {
-                if (colors[i] == 0) {
-                    textFields[currentRow][i].setBackground(Background.fill(Color.GRAY));
-                } else if (colors[i] == 1) {
-                    textFields[currentRow][i].setBackground(Background.fill(Color.YELLOW));
+                String letter = guess.substring(i, i + 1);
+                if (answer.contains(letter) && colors[i] == 0) {
+                    colors[i] = 2;
+                    answer = answer.replaceFirst(letter, " ");
+                }
+            }
+            for (int i = 0; i < wordLength; i++) {
+                if (colors[i] == 1) {
+                    textFields[wordGuessCounter][i].setBackground(Background.fill(Color.GREEN));
+                } else if (colors[i] == 2) {
+                    textFields[wordGuessCounter][i].setBackground(Background.fill(Color.YELLOW));
                 } else {
-                    textFields[currentRow][i].setBackground(Background.fill(Color.GREEN));
+                    textFields[wordGuessCounter][i].setBackground(Background.fill(Color.GRAY));
                 }
             }
             flipAnimation(textFields[currentRow]);
             setWord(guess);
-            usedLetters(guess);
+            usedLetters(guess, colors);
             wordGuessCounter++;
             currentRow++;
             currentPosition = 0;
@@ -202,14 +218,13 @@ public class WordleApp {
             case BACK_SPACE -> handleBackButtonClick();
             default -> {
                 String letter = event.getCode().getChar();
-                if (letter.matches("[a-zA-Z]") && currentPosition < 5) {
+                if (letter.matches("[a-zA-Z]")) {
                     System.out.println(letter);
                     addLetterToTextField(letter);
                 }
             }
         }
     }
-
 
     private void resetLine() {
         for (TextField textField : textFields[currentRow]) {
@@ -234,6 +249,7 @@ public class WordleApp {
         pause.setOnFinished(event -> popUpStage.close());
         pause.play();
     }
+
     private void showInvalidLengthPopup() {
         Label popUpLabel = new Label("NOT ENOUGH LETTERS");
         popUpLabel.setTextFill(Color.BLACK); // Set text color
@@ -261,6 +277,7 @@ public class WordleApp {
 
     /**
      * Generates the List of possible words in the provided Dictionary
+     *
      * @param vocabList File path of the Dictionary
      */
     private void generateList(File vocabList) {
@@ -317,17 +334,14 @@ public class WordleApp {
      * Shows the letters associated to the reference word
      * @param word word guessed by the User
      */
-    public void usedLetters(String word) {
+    public void usedLetters(String word, int[] colors) {
         for (int i = 0; i < wordLength; i++) {
             String letter = word.substring(i, i + 1);
-            if (letter.equals(referenceWord.substring(i, i + 1))) {
-                textFields[wordGuessCounter][i].setBackground(Background.fill(Color.GREEN));
+            if(colors[i] == 1) {
                 letterMap.get(letter.charAt(0)).setBackground(Background.fill(Color.GREEN));
-            } else if (referenceWord.contains(letter)) {
-                textFields[wordGuessCounter][i].setBackground(Background.fill(Color.YELLOW));
+            } else if (colors[i] == 2) {
                 letterMap.get(letter.charAt(0)).setBackground(Background.fill(Color.YELLOW));
             } else {
-                textFields[wordGuessCounter][i].setBackground(Background.fill(Color.GRAY));
                 letterMap.get(letter.charAt(0)).setBackground(Background.fill(Color.GRAY));
             }
         }
@@ -335,11 +349,12 @@ public class WordleApp {
 
     /**
      * Validates that the word exists
+     *
      * @param word Word guessed by User
      * @return true if the word exists
      */
     public boolean validateWord(String word) {
-        if(isInList(word)) {
+        if (isInList(word)) {
             guessCounter++;
             displayGuesses();
             return true;
@@ -356,6 +371,7 @@ public class WordleApp {
 
     /**
      * Verifies that the word exists
+     *
      * @param guessedWord word guessed by user
      * @return true if word exists in the list
      */
@@ -409,7 +425,6 @@ public class WordleApp {
         for (TextField[] row : textFields) {
             for (TextField field : row) {
                 field.setText("");
-
             }
         }
         for (Button button : buttons) {

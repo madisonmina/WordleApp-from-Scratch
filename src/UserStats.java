@@ -6,6 +6,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.stage.Stage;
 
+import java.io.CharArrayReader;
 import java.io.File;
 import java.io.IOException;
 import java.util.HashMap;
@@ -20,6 +21,8 @@ import java.util.Scanner;
  */
 public class UserStats {
 
+	private List<Integer> guessesPerGame;
+	private int streakCounter;
 	private int successGames;
 	private int totalGames;
 	private static Stage statStage;
@@ -32,7 +35,6 @@ public class UserStats {
 	@FXML private Label leastLetters;
 	@FXML private Label leastWords;
 	@FXML private Button returns;
-	private int streakCounter;
 
 	public static void openWindows() {
 		if (statStage != null) {
@@ -52,7 +54,6 @@ public class UserStats {
 		}
 	}
 	public UserStats(){
-		//TODO
 		letterUsage = new HashMap<>();
 	}
 

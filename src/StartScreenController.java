@@ -26,6 +26,7 @@ import java.io.IOException;
 
 public class StartScreenController {
 
+    @FXML
     private Label loggedInAsLabel;
     private File userFile;
     public static UserStats userStats;
