@@ -26,9 +26,11 @@ import java.io.IOException;
 
 public class StartScreenController {
 
-    private Label loggedInAsLabel;
     private File userFile;
     public static UserStats userStats;
+
+    @FXML
+    public Label loggedInAsLabel;
 
     @FXML
     private void beginWordle(ActionEvent event) throws IOException {
