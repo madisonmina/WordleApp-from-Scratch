@@ -9,10 +9,7 @@ import javafx.stage.Stage;
 import java.io.CharArrayReader;
 import java.io.File;
 import java.io.IOException;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Objects;
-import java.util.Scanner;
+import java.util.*;
 
 /**
  * @author vanget
@@ -29,6 +26,7 @@ public class UserStats {
 	private static Stage statStage;
 	private final char[] alphabet = "abcdefghijklmnopqrstuvwxyz".toCharArray();
 	private HashMap<Character, Integer> letterUsage;
+	private ArrayList<Integer> guess;
 
 	@FXML private Label avgGuesses;
 	@FXML private Label mostLetters;
@@ -116,39 +114,6 @@ public class UserStats {
 		}
 	}
 
-
-	/**
-	 * Reads in the user statistics such as their win streak, successful games, total games count,
-	 * and the amount of times each letter was used from their dedicated .txt file.
-	 * The files will for now be in the following format (as of 2/27 @ 5:00 pm)
-	 * It is also entirely possible this format of data storing will be scrapped in favor of a more
-	 * easy, convenient solution. Such as having user information start from zero everytime the
-	 * application is started up. - Juan
-	 * #
-	 * STREAK NUMBER
-	 * SUCCESSFUL GAMES
-	 * TOTAL GAMES
-	 * LETTER COUNT (e.g. 0 0 0 0 1 0 0 1 0 0 0 2 0 0 1 0 0 0 0 0 0 0 0 0 0 1. This represents a user having
-	 * only typed in 1 (E), 1 (H), 2 (L)s, and 1 (O) [hello]).
-	 *
-	 * @param file the txt file to read from.
-	 */
-	public void readPlayerStats(File file) {
-		try {
-			Scanner reader = new Scanner(file);
-			streakCounter = Integer.parseInt(reader.next());
-			successGames = Integer.parseInt(reader.next());
-			totalGames = Integer.parseInt(reader.next());
-			for (int i = 0; i < 26; i++) {
-				int amount = Integer.parseInt(reader.next());
-				letterUsage.put(Character.toUpperCase(alphabet[i]), amount);
-			}
-			reader.close();
-			System.out.println(letterUsage.entrySet());
-		} catch (IOException e) {
-			throw new RuntimeException(e);
-		}
-	}
 	public static UserStats getInstance() {
 		if (instance == null) {
 			instance = new UserStats();
@@ -160,12 +125,12 @@ public class UserStats {
 	 * Updates the user's stats everytime a valid word is entered
 	 * @param word word that is entered by the user after a successful guess
 	 */
-	public void updateLetterStats(String word) {
-		for (int i = 0; i < word.length(); i++) {
-			letterUsage.replace(word.charAt(i), letterUsage.get(word.charAt(i)) + 1);
-		}
-		//Checking if update was successful
-		System.out.println(letterUsage.entrySet());
-	}
+//	public void updateLetterStats(String word) {
+//		for (int i = 0; i < word.length(); i++) {
+//			letterUsage.replace(word.charAt(i), letterUsage.get(word.charAt(i)) + 1);
+//		}
+//		//Checking if update was successful
+//		System.out.println(letterUsage.entrySet());
+//	}
 
 }
