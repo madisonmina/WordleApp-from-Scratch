@@ -130,7 +130,6 @@ public class WordleApp {
         displayGuesses();
         generateList(vocabList);
         generateReferenceWord();
-        UserStats.openWindows();
     }
 
     /**
@@ -396,8 +395,6 @@ public class WordleApp {
         content.setStyle("-fx-font-family: 'Arial'; -fx-font-size: 14px; -fx-font-weight: bold;");
         alert.getDialogPane().setContent(content);
         alert.showAndWait();
-        UserStats stats = UserStats.getInstance();
-        stats.calculateAverage(guessCounter);
         reset();
     }
 
@@ -472,6 +469,4 @@ public class WordleApp {
         }
         timeline.play();
     }
-
-
 }
