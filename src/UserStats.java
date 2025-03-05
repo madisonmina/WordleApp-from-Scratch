@@ -9,6 +9,7 @@ import javafx.stage.Stage;
 import java.io.CharArrayReader;
 import java.io.File;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Scanner;
@@ -24,9 +25,11 @@ public class UserStats {
 	private int streakCounter;
 	private int successGames;
 	private int totalGames;
+	private static UserStats instance;
 	private static Stage statStage;
 	private final char[] alphabet = "abcdefghijklmnopqrstuvwxyz".toCharArray();
 	private HashMap<Character, Integer> letterUsage;
+	static ArrayList<Integer> guess = new ArrayList<>();
 
 	@FXML private Label avgGuesses;
 	@FXML private Label mostLetters;
@@ -52,13 +55,29 @@ public class UserStats {
 			e.printStackTrace();
 		}
 	}
+	public void close(){
+		if (statStage != null) {
+			statStage.close();
+			statStage = null; // Ensure reference is cleared
+		}
+	}
 	public UserStats(){
 		letterUsage = new HashMap<>();
 	}
 
-	public int calculateAverage() {
-		//TODO
-		return 0;
+	public void calculateAverage(int count) {
+		// Assuming guess is a static list that stores guesses per game
+		guess.add(count);
+		int total = 0;
+		for (int num : guess) {
+			total += num;
+		}
+		total = total / guess.size();  // Calculate average
+
+		// Update the avgGuesses label if it's properly initialized
+		if (avgGuesses != null) {
+			avgGuesses.setText(String.valueOf(total));  // Display average in the label
+		}
 	}
 
 	public List<Double> calculateStats() {
@@ -90,12 +109,31 @@ public class UserStats {
 			totalGames = Integer.parseInt(reader.next());
 			for (int i = 0; i < 26; i++) {
 				int amount = Integer.parseInt(reader.next());
-				letterUsage.put(alphabet[i], amount);
+				letterUsage.put(Character.toUpperCase(alphabet[i]), amount);
 			}
 			reader.close();
+			System.out.println(letterUsage.entrySet());
 		} catch (IOException e) {
 			throw new RuntimeException(e);
 		}
+	}
+	public static UserStats getInstance() {
+		if (instance == null) {
+			instance = new UserStats();
+		}
+		return instance;
+	}
+
+	/**
+	 * Updates the user's stats everytime a valid word is entered
+	 * @param word word that is entered by the user after a successful guess
+	 */
+	public void updateLetterStats(String word) {
+		for (int i = 0; i < word.length(); i++) {
+			letterUsage.replace(word.charAt(i), letterUsage.get(word.charAt(i)) + 1);
+		}
+		//Checking if update was successful
+		System.out.println(letterUsage.entrySet());
 	}
 
 }

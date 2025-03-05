@@ -119,6 +119,7 @@ public class WordleApp {
         displayGuesses();
         generateList(vocabList);
         generateReferenceWord();
+        UserStats.openWindows();
     }
 
     /**
@@ -351,6 +352,7 @@ public class WordleApp {
         if (isInList(word)) {
             guessCounter++;
             displayGuesses();
+            StartScreenController.userStats.updateLetterStats(word);
             return true;
         }
         return false;
@@ -389,6 +391,8 @@ public class WordleApp {
         content.setStyle("-fx-font-family: 'Arial'; -fx-font-size: 12px; -fx-font-weight: bold;");
         alert.getDialogPane().setContent(content);
         alert.showAndWait();
+        UserStats stats = UserStats.getInstance();
+        stats.calculateAverage(guessCounter);
         reset();
     }
 
