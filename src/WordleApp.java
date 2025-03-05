@@ -392,7 +392,7 @@ public class WordleApp {
         alert.getDialogPane().setContent(content);
         alert.showAndWait();
         UserStats stats = UserStats.getInstance();
-        stats.calculateAverage(guessCounter);
+//        stats.calculateAverage(guessCounter);
         reset();
     }
 
