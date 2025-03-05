@@ -6,20 +6,22 @@
  * Created: 2/5/2025
  */
 
+
+import javafx.animation.TranslateTransition;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
+import javafx.scene.layout.Background;
+import javafx.scene.paint.Color;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
-
 import java.io.File;
-import javafx.scene.layout.Background;
-import javafx.scene.paint.Color;
+import javafx.util.Duration;
 import java.io.FileNotFoundException;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -117,6 +119,7 @@ public class WordleApp {
         displayGuesses();
         generateList(vocabList);
         generateReferenceWord();
+        UserStats.openWindows();
     }
 
     /**
@@ -176,17 +179,25 @@ public class WordleApp {
                 }
             }
             for (int i = 0; i < wordLength; i++) {
-                if (colors[i] == 1) {
-                    textFields[wordGuessCounter][i].setBackground(Background.fill(Color.GREEN));
-                } else if (colors[i] == 2) {
-                    textFields[wordGuessCounter][i].setBackground(Background.fill(Color.YELLOW));
-                } else {
-                    textFields[wordGuessCounter][i].setBackground(Background.fill(Color.GRAY));
-                }
+                TranslateTransition animation = new TranslateTransition(new Duration(300), textFields[wordGuessCounter][i]);
+                animation.setAutoReverse(true);
+                animation.setCycleCount(2);
+                animation.setByY(-10);
+                final int index = i;
+                final int row = wordGuessCounter;
+                animation.setOnFinished(event -> {
+                    if (colors[index] == 1) {
+                        textFields[row][index].setBackground(Background.fill(Color.GREEN));
+                    } else if (colors[index] == 2) {
+                        textFields[row][index].setBackground(Background.fill(Color.YELLOW));
+                    } else {
+                        textFields[row][index].setBackground(Background.fill(Color.GRAY));
+                    }
+                    usedLetters(guess, colors);
+                });
+                animation.play();
             }
-
             setWord(guess);
-            usedLetters(guess, colors);
             wordGuessCounter++;
             currentRow++;
             currentPosition = 0;
@@ -341,6 +352,7 @@ public class WordleApp {
         if (isInList(word)) {
             guessCounter++;
             displayGuesses();
+            StartScreenController.userStats.updateLetterStats(word);
             return true;
         }
         return false;
@@ -379,6 +391,8 @@ public class WordleApp {
         content.setStyle("-fx-font-family: 'Arial'; -fx-font-size: 12px; -fx-font-weight: bold;");
         alert.getDialogPane().setContent(content);
         alert.showAndWait();
+        UserStats stats = UserStats.getInstance();
+        stats.calculateAverage(guessCounter);
         reset();
     }
 

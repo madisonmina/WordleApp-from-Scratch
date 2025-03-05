@@ -76,7 +76,7 @@
             </HBox>
             <HBox prefHeight="32.0" prefWidth="406.0">
                <children>
-                  <Button fx:id="returns" mnemonicParsing="false" text="RETURN">
+                  <Button fx:id="returns" onAction="#close" mnemonicParsing="false" text="RETURN">
                      <HBox.margin>
                         <Insets left="160.0" />
 
