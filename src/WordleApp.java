@@ -121,7 +121,7 @@ public class WordleApp {
         }
         enterButton.setBackground(Background.fill(Color.LIGHTGRAY));
         backButton.setBackground(Background.fill(Color.LIGHTGRAY));
-        vocabList = new File("src", "wordle-official-1.txt");
+        vocabList = new File("data", "wordle-official-1.txt");
         wordGuessCounter = 0;
         wordList = new ArrayList<>();
         displayGuesses();
@@ -448,24 +448,20 @@ public class WordleApp {
     }
 
     public void flipAnimation(TextField[] row) {
-        Timeline timeline = new Timeline();  // Timeline to control delays
-        double delay = 0;  // Initial delay
-
+        Timeline timeline = new Timeline();
+        double delay = 0;
         for (TextField textField : row) {
             RotateTransition rotateTransition = new RotateTransition();
             rotateTransition.setNode(textField);
-            rotateTransition.setByAngle(360);  // Flip 180 degrees on the X-axis
-            rotateTransition.setAxis(javafx.geometry.Point3D.ZERO.add(1, 0, 0));  // Rotate along the X-axis
-            rotateTransition.setCycleCount(1);  // Do it once
-            rotateTransition.setDuration(Duration.seconds(0.7));  // Duration of the flip
-            rotateTransition.setAutoReverse(false);  // No reverse motion
+            rotateTransition.setByAngle(360);
+            rotateTransition.setAxis(javafx.geometry.Point3D.ZERO.add(1, 0, 0));
+            rotateTransition.setCycleCount(1);
+            rotateTransition.setDuration(Duration.seconds(0.7));
+            rotateTransition.setAutoReverse(false);
 
-            // Add delay for each TextField
             KeyFrame keyFrame = new KeyFrame(Duration.seconds(delay), e -> rotateTransition.play());
             timeline.getKeyFrames().add(keyFrame);
-
-            // Increase delay for the next TextField
-            delay += 0.2;  // 0.5 second delay between flips
+            delay += 0.2;
         }
         timeline.play();
     }
