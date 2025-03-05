@@ -6,9 +6,11 @@
 * Created: 2/5/2025
 */
 
+import javafx.animation.*;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.geometry.Point3D;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
@@ -17,6 +19,8 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
@@ -24,6 +28,7 @@ import javax.swing.*;
 import java.io.File;
 import javafx.scene.layout.Background;
 import javafx.scene.paint.Color;
+import javafx.util.Duration;
 
 import java.io.FileNotFoundException;
 import java.io.IOException;
@@ -159,13 +164,14 @@ public class WordleApp {
             }
             for (int i = 0; i < wordLength; i++) {
                 if (colors[i] == 0) {
-                    textFields[wordGuessCounter][i].setBackground(Background.fill(Color.GRAY));
+                    textFields[currentRow][i].setBackground(Background.fill(Color.GRAY));
                 } else if (colors[i] == 1) {
-                    textFields[wordGuessCounter][i].setBackground(Background.fill(Color.YELLOW));
+                    textFields[currentRow][i].setBackground(Background.fill(Color.YELLOW));
                 } else {
-                    textFields[wordGuessCounter][i].setBackground(Background.fill(Color.GREEN));
+                    textFields[currentRow][i].setBackground(Background.fill(Color.GREEN));
                 }
             }
+            flipAnimation(textFields[currentRow]);
             setWord(guess);
             usedLetters(guess);
             wordGuessCounter++;
@@ -178,9 +184,11 @@ public class WordleApp {
                 loseAndReset();
             }
         } else if (guess.length() < 5) {
+            wrongAnimation(textFields[currentRow]);
             showInvalidLengthPopup();
             resetLine();
         } else {
+            wrongAnimation(textFields[currentRow]);
             showInvalidWordPopup();
             resetLine();
         }
@@ -211,26 +219,36 @@ public class WordleApp {
     }
 
     private void showInvalidWordPopup() {
-        Alert alert = new Alert(Alert.AlertType.ERROR);
-        alert.setTitle("Invalid Word");
-        alert.setHeaderText(null);
-        String message = "The word you entered is not in the selected dictionary. \n" +
-                "Please try again.";
-        Label content = new Label(message);
-        content.setStyle("-fx-font-family: 'Arial'; -fx-font-size: 12px; -fx-font-weight: bold;");
-        alert.getDialogPane().setContent(content);
-        alert.showAndWait();
+        Label popUpLabel = new Label("NOT IN WORD LIST");
+        popUpLabel.setTextFill(Color.BLACK); // Set text color
+        popUpLabel.setStyle("-fx-font-family: 'Arial'; -fx-font-weight: bold; -fx-font-size: 13px; " +
+                "-fx-background-color: LIGHTGRAY; -fx-padding: 10;");
+        StackPane popUpPane = new StackPane(popUpLabel);
+        Scene popUpScene = new Scene(popUpPane, 150, 50);
+        Stage popUpStage = new Stage();
+        popUpStage.setX(557);
+        popUpStage.setY(100);
+        popUpStage.setScene(popUpScene);
+        popUpStage.show();
+        PauseTransition pause = new PauseTransition(Duration.seconds(1.5));
+        pause.setOnFinished(event -> popUpStage.close());
+        pause.play();
     }
     private void showInvalidLengthPopup() {
-        Alert alert = new Alert(Alert.AlertType.ERROR);
-        alert.setTitle("Invalid Word Length");
-        alert.setHeaderText(null);
-        String message = "The word you entered is not a valid length. \n" +
-                "Please enter a " + wordLength + "-letter word.";
-        Label content = new Label(message);
-        content.setStyle("-fx-font-family: 'Arial'; -fx-font-size: 12px; -fx-font-weight: bold;");
-        alert.getDialogPane().setContent(content);
-        alert.showAndWait();
+        Label popUpLabel = new Label("NOT ENOUGH LETTERS");
+        popUpLabel.setTextFill(Color.BLACK); // Set text color
+        popUpLabel.setStyle("-fx-font-family: 'Arial'; -fx-font-weight: bold; -fx-font-size: 13px; " +
+                "-fx-background-color: LIGHTGRAY; -fx-padding: 10;");
+        StackPane popUpPane = new StackPane(popUpLabel);
+        Scene popUpScene = new Scene(popUpPane, 190, 50);
+        Stage popUpStage = new Stage();
+        popUpStage.setX(540);
+        popUpStage.setY(100);
+        popUpStage.setScene(popUpScene);
+        popUpStage.show();
+        PauseTransition pause = new PauseTransition(Duration.seconds(1.5));
+        pause.setOnFinished(event -> popUpStage.close());
+        pause.play();
     }
 
     @FXML
@@ -358,7 +376,7 @@ public class WordleApp {
         String message = "You guessed the word correctly!\n" +
                 "Play again?";
         Label content = new Label(message);
-        content.setStyle("-fx-font-family: 'Arial'; -fx-font-size: 12px; -fx-font-weight: bold;");
+        content.setStyle("-fx-font-family: 'Arial'; -fx-font-size: 14px; -fx-font-weight: bold;");
         alert.getDialogPane().setContent(content);
         alert.showAndWait();
         reset();
@@ -374,10 +392,10 @@ public class WordleApp {
         Alert alert = new Alert(Alert.AlertType.WARNING);
         alert.setTitle("You Lost!");
         alert.setHeaderText(null);
-        String message = "The world was " + referenceWord + ". \n" +
+        String message = "The word was " + referenceWord + ". \n" +
                 "Play again?";
         Label content = new Label(message);
-        content.setStyle("-fx-font-family: 'Arial'; -fx-font-size: 12px; -fx-font-weight: bold;");
+        content.setStyle("-fx-font-family: 'Arial'; -fx-font-size: 14px; -fx-font-weight: bold;");
         alert.getDialogPane().setContent(content);
 
         alert.showAndWait();
@@ -404,4 +422,38 @@ public class WordleApp {
         displayGuesses();
         initialize();
     }
+    public void wrongAnimation(TextField[] row) {
+        for (TextField textField : row) {
+            TranslateTransition shake = new TranslateTransition(Duration.millis(50), textField);
+            shake.setByX(10);
+            shake.setCycleCount(6);
+            shake.setAutoReverse(true);
+            shake.play();
+        }
+    }
+
+    public void flipAnimation(TextField[] row) {
+        Timeline timeline = new Timeline();  // Timeline to control delays
+        double delay = 0;  // Initial delay
+
+        for (TextField textField : row) {
+            RotateTransition rotateTransition = new RotateTransition();
+            rotateTransition.setNode(textField);
+            rotateTransition.setByAngle(360);  // Flip 180 degrees on the X-axis
+            rotateTransition.setAxis(javafx.geometry.Point3D.ZERO.add(1, 0, 0));  // Rotate along the X-axis
+            rotateTransition.setCycleCount(1);  // Do it once
+            rotateTransition.setDuration(Duration.seconds(0.7));  // Duration of the flip
+            rotateTransition.setAutoReverse(false);  // No reverse motion
+
+            // Add delay for each TextField
+            KeyFrame keyFrame = new KeyFrame(Duration.seconds(delay), e -> rotateTransition.play());
+            timeline.getKeyFrames().add(keyFrame);
+
+            // Increase delay for the next TextField
+            delay += 0.2;  // 0.5 second delay between flips
+        }
+        timeline.play();
+    }
+
+
 }
