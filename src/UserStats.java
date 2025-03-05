@@ -130,5 +130,4 @@ public class UserStats {
 		//Checking if update was successful
 		System.out.println(letterUsage.entrySet());
 	}
-
 }

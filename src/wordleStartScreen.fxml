@@ -41,9 +41,9 @@
                </font>
             </Label>
          </children></HBox>
-      <HBox prefHeight="193.0" prefWidth="610.0">
+      <HBox prefHeight="86.0" prefWidth="610.0">
          <children>
-            <AnchorPane prefHeight="172.0" prefWidth="610.0">
+            <AnchorPane prefHeight="86.0" prefWidth="616.0">
                <children>
                   <Button fx:id="playButton" layoutX="319.0" layoutY="16.0" mnemonicParsing="false" onAction="#beginWordle" prefHeight="53.0" prefWidth="126.0" style="-fx-background-color: black;" text="Play" textFill="WHITE">
                      <font>
