@@ -1,3 +1,4 @@
+import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -33,6 +34,11 @@ public class UserStats {
 	@FXML private Button returns;
 	private int streakCounter;
 
+	@FXML
+	public void initialize() {
+		updateAverageLabel();
+	}
+
 	public static void openWindows() {
 		if (statStage != null) {
 			statStage.toFront(); // Bring it to front if already open
@@ -57,7 +63,6 @@ public class UserStats {
 		}
 	}
 	public UserStats(){
-		//TODO
 		letterUsage = new HashMap<>();
 	}
 
@@ -68,18 +73,25 @@ public class UserStats {
 		for (int num : guess) {
 			total += num;
 		}
-		total = total / guess.size();  // Calculate average
+		int average = total / guess.size();  // Calculate average
 
-		// Update the avgGuesses label if it's properly initialized
-		if (avgGuesses != null) {
-			avgGuesses.setText(String.valueOf(total));  // Display average in the label
+		Platform.runLater(() -> {
+			if (avgGuesses != null) {
+				avgGuesses.setText(String.valueOf(average));
+			}
+		});
+	}
+	private void updateAverageLabel() {
+		if (!guess.isEmpty()) {
+			int total = 0;
+			for (int num : guess) {
+				total += num;
+			}
+			int average = total / guess.size();
+			avgGuesses.setText(String.valueOf(average));
 		}
 	}
 
-	public List<Double> calculateStats() {
-		//TODO
-		return null;
-	}
 	/**
 	 * Reads in the user statistics such as their win streak, successful games, total games count,
 	 * and the amount of times each letter was used from their dedicated .txt file.
@@ -104,6 +116,10 @@ public class UserStats {
 			totalGames = Integer.parseInt(reader.next());
 			for (int i = 0; i < 26; i++) {
 				int amount = Integer.parseInt(reader.next());
+				letterUsage.put(Character.toUpperCase(alphabet[i]), amount);
+			}
+			reader.close();
+			System.out.println(letterUsage.entrySet());
 				letterUsage.put(alphabet[i], amount);
 			}
 			reader.close();
@@ -111,7 +127,6 @@ public class UserStats {
 			throw new RuntimeException(e);
 		}
 	}
-
 	public static UserStats getInstance() {
 		if (instance == null) {
 			instance = new UserStats();
