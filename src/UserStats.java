@@ -1,3 +1,4 @@
+import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -6,7 +7,6 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.stage.Stage;
 
-import java.io.CharArrayReader;
 import java.io.File;
 import java.io.IOException;
 import java.util.*;
@@ -26,7 +26,7 @@ public class UserStats {
 	private static Stage statStage;
 	private final char[] alphabet = "abcdefghijklmnopqrstuvwxyz".toCharArray();
 	private HashMap<Character, Integer> letterUsage;
-	private ArrayList<Integer> guess;
+	static ArrayList<Integer> guess = new ArrayList<>();
 
 	@FXML private Label avgGuesses;
 	@FXML private Label mostLetters;
@@ -34,6 +34,12 @@ public class UserStats {
 	@FXML private Label leastLetters;
 	@FXML private Label leastWords;
 	@FXML private Button returns;
+	private int streakCounter;
+
+	@FXML
+	public void initialize() {
+		updateAverageLabel();
+	}
 
 	public static void openWindows() {
 		if (statStage != null) {
@@ -59,7 +65,6 @@ public class UserStats {
 		}
 	}
 	public UserStats(){
-		//TODO
 		letterUsage = new HashMap<>();
 	}
 
@@ -70,18 +75,25 @@ public class UserStats {
 		for (int num : guess) {
 			total += num;
 		}
-		total = total / guess.size();  // Calculate average
+		int average = total / guess.size();  // Calculate average
 
-		// Update the avgGuesses label if it's properly initialized
-		if (avgGuesses != null) {
-			avgGuesses.setText(String.valueOf(total));  // Display average in the label
+		Platform.runLater(() -> {
+			if (avgGuesses != null) {
+				avgGuesses.setText(String.valueOf(average));
+			}
+		});
+	}
+	private void updateAverageLabel() {
+		if (!guess.isEmpty()) {
+			int total = 0;
+			for (int num : guess) {
+				total += num;
+			}
+			int average = total / guess.size();
+			avgGuesses.setText(String.valueOf(average));
 		}
 	}
 
-	public List<Double> calculateStats() {
-		//TODO
-		return null;
-	}
 	/**
 	 * Reads in the user statistics such as their win streak, successful games, total games count,
 	 * and the amount of times each letter was used from their dedicated .txt file.
@@ -106,6 +118,10 @@ public class UserStats {
 			totalGames = Integer.parseInt(reader.next());
 			for (int i = 0; i < 26; i++) {
 				int amount = Integer.parseInt(reader.next());
+				letterUsage.put(Character.toUpperCase(alphabet[i]), amount);
+			}
+			reader.close();
+			System.out.println(letterUsage.entrySet());
 				letterUsage.put(alphabet[i], amount);
 			}
 			reader.close();
@@ -113,7 +129,6 @@ public class UserStats {
 			throw new RuntimeException(e);
 		}
 	}
-
 	public static UserStats getInstance() {
 		if (instance == null) {
 			instance = new UserStats();
@@ -125,12 +140,11 @@ public class UserStats {
 	 * Updates the user's stats everytime a valid word is entered
 	 * @param word word that is entered by the user after a successful guess
 	 */
-//	public void updateLetterStats(String word) {
-//		for (int i = 0; i < word.length(); i++) {
-//			letterUsage.replace(word.charAt(i), letterUsage.get(word.charAt(i)) + 1);
-//		}
-//		//Checking if update was successful
-//		System.out.println(letterUsage.entrySet());
-//	}
-
+	public void updateLetterStats(String word) {
+		for (int i = 0; i < word.length(); i++) {
+			letterUsage.replace(word.charAt(i), letterUsage.get(word.charAt(i)) + 1);
+		}
+		//Checking if update was successful
+		System.out.println(letterUsage.entrySet());
+	}
 }
