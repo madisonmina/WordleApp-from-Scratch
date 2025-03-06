@@ -118,9 +118,6 @@ public class UserStats {
 				int amount = Integer.parseInt(reader.next());
 				letterUsage.put(Character.toUpperCase(alphabet[i]), amount);
 			System.out.println(letterUsage.entrySet());
-				letterUsage.put(alphabet[i], amount);
-			}
-			reader.close();
 		} catch (IOException e) {
 			throw new RuntimeException(e);
 		}
