@@ -34,7 +34,6 @@ public class UserStats {
 	@FXML private Label leastLetters;
 	@FXML private Label leastWords;
 	@FXML private Button returns;
-	private int streakCounter;
 
 	@FXML
 	public void initialize() {
@@ -119,9 +118,7 @@ public class UserStats {
 			for (int i = 0; i < 26; i++) {
 				int amount = Integer.parseInt(reader.next());
 				letterUsage.put(Character.toUpperCase(alphabet[i]), amount);
-			}
-			reader.close();
-			System.out.println(letterUsage.entrySet());
+				System.out.println(letterUsage.entrySet());
 				letterUsage.put(alphabet[i], amount);
 			}
 			reader.close();
@@ -129,6 +126,8 @@ public class UserStats {
 			throw new RuntimeException(e);
 		}
 	}
+
+
 	public static UserStats getInstance() {
 		if (instance == null) {
 			instance = new UserStats();
