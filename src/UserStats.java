@@ -92,11 +92,6 @@ public class UserStats {
 		}
 	}
 
-	public List<Double> calculateStats() {
-		//TODO
-		return null;
-	}
-
 	/**
 	 * Reads in the user statistics such as their win streak, successful games, total games count,
 	 * and the amount of times each letter was used from their dedicated .txt file.
@@ -125,6 +120,9 @@ public class UserStats {
 			}
 			reader.close();
 			System.out.println(letterUsage.entrySet());
+				letterUsage.put(alphabet[i], amount);
+			}
+			reader.close();
 		} catch (IOException e) {
 			throw new RuntimeException(e);
 		}
@@ -147,5 +145,4 @@ public class UserStats {
 		//Checking if update was successful
 		System.out.println(letterUsage.entrySet());
 	}
-
 }
