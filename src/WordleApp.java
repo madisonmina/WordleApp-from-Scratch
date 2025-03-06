@@ -1,10 +1,10 @@
 /*
-* Course: SWE2710 - 121
-* Spring 2025
-* Wordle Project
-* Name: Madison Mina
-* Created: 2/5/2025
-*/
+ * Course: SWE2710 - 121
+ * Spring 2025
+ * Wordle Project
+ * Name: Group 5
+ * Created: 2/5/2025
+ */
 
 import javafx.animation.*;
 import javafx.event.ActionEvent;
@@ -297,7 +297,6 @@ public class WordleApp {
 
     /**
      * Gets the letters from the Guess and turns it into a word
-     *
      * @return the word from the User's guess
      */
     public String getWord() {
@@ -310,7 +309,6 @@ public class WordleApp {
 
     /**
      * Sets the word
-     *
      * @param word word to be set
      */
     public void setWord(String word) {
@@ -321,7 +319,6 @@ public class WordleApp {
 
     /**
      * Shows the letters associated to the reference word
-     *
      * @param word word guessed by the User
      */
     public void usedLetters(String word, int[] colors) {
@@ -440,24 +437,20 @@ public class WordleApp {
     }
 
     public void flipAnimation(TextField[] row) {
-        Timeline timeline = new Timeline();  // Timeline to control delays
-        double delay = 0;  // Initial delay
-
+        Timeline timeline = new Timeline();
+        double delay = 0;
         for (TextField textField : row) {
             RotateTransition rotateTransition = new RotateTransition();
             rotateTransition.setNode(textField);
-            rotateTransition.setByAngle(360);  // Flip 180 degrees on the X-axis
-            rotateTransition.setAxis(javafx.geometry.Point3D.ZERO.add(1, 0, 0));  // Rotate along the X-axis
-            rotateTransition.setCycleCount(1);  // Do it once
-            rotateTransition.setDuration(Duration.seconds(0.7));  // Duration of the flip
-            rotateTransition.setAutoReverse(false);  // No reverse motion
+            rotateTransition.setByAngle(360);
+            rotateTransition.setAxis(javafx.geometry.Point3D.ZERO.add(1, 0, 0));
+            rotateTransition.setCycleCount(1);
+            rotateTransition.setDuration(Duration.seconds(0.7));
+            rotateTransition.setAutoReverse(false);
 
-            // Add delay for each TextField
             KeyFrame keyFrame = new KeyFrame(Duration.seconds(delay), e -> rotateTransition.play());
             timeline.getKeyFrames().add(keyFrame);
-
-            // Increase delay for the next TextField
-            delay += 0.2;  // 0.5 second delay between flips
+            delay += 0.2;
         }
         timeline.play();
     }

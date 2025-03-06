@@ -18,6 +18,8 @@ import java.util.*;
  */
 public class UserStats {
 
+	private List<Integer> guessesPerGame;
+	private int streakCounter;
 	private int successGames;
 	private int totalGames;
 	private static UserStats instance;
@@ -32,7 +34,6 @@ public class UserStats {
 	@FXML private Label leastLetters;
 	@FXML private Label leastWords;
 	@FXML private Button returns;
-	private int streakCounter;
 
 	@FXML
 	public void initialize() {
@@ -118,11 +119,15 @@ public class UserStats {
 				int amount = Integer.parseInt(reader.next());
 				letterUsage.put(Character.toUpperCase(alphabet[i]), amount);
 				System.out.println(letterUsage.entrySet());
+				letterUsage.put(alphabet[i], amount);
 			}
+			reader.close();
 		} catch (IOException e) {
 			throw new RuntimeException(e);
 		}
 	}
+
+
 	public static UserStats getInstance() {
 		if (instance == null) {
 			instance = new UserStats();
