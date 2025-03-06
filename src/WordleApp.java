@@ -170,6 +170,7 @@ public class WordleApp {
         String guess = getWord().toUpperCase();
 
         if(validateWord(guess)) {
+            String answer = referenceWord;
             int[] colors = new int[]{0, 0, 0, 0, 0};
             for (int i = 0; i < wordLength; i++) {
                 String letter = guess.substring(i, i + 1);
@@ -302,10 +303,6 @@ public class WordleApp {
         referenceWord = wordList.get(randomNumber);
         System.out.println(referenceWord);
     }
-    @FXML
-    private void openWindow () {
-        UserStats.openWindows();
-    }
 
     /**
      * Gets the letters from the Guess and turns it into a word
@@ -359,7 +356,6 @@ public class WordleApp {
         if (isInList(word)) {
             guessCounter++;
             displayGuesses();
-            StartScreenController.userStats.updateLetterStats(word);
             return true;
         }
         return false;
