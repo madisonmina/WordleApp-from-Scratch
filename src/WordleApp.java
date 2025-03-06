@@ -46,6 +46,7 @@ public class WordleApp {
     private File vocabList;
     private Stage statStage;
     private List<String> wordList;
+    private UserStats userstats;
 
     @FXML
     private VBox window;
@@ -120,16 +121,9 @@ public class WordleApp {
         displayGuesses();
         generateList(vocabList);
         generateReferenceWord();
-    }
 
-    /**
-     * Displays Stats
-     *
-     * @return Stats of the User
-     */
-    public String displayStats() {
-        //TODO
-        return null;
+        database = new Database();
+        userstats = new UserStats();
     }
 
     @FXML
@@ -169,6 +163,13 @@ public class WordleApp {
                     answer = answer.replaceFirst(letter, " ");
                 }
             }
+            for(int i = 0; i < wordLength; i++) {
+                String letter = guess.substring(i, i + 1);
+                if(answer.contains(letter) && colors[i] == 0) {
+                    colors[i] = 1;
+                    answer = answer.replaceFirst(letter, " ");
+                }
+            }
             for (int i = 0; i < wordLength; i++) {
                 if (colors[i] == 0) {
                     textFields[currentRow][i].setBackground(Background.fill(Color.GRAY));
@@ -190,6 +191,8 @@ public class WordleApp {
             if (currentRow == 6) {
                 loseAndReset();
             }
+            database.addWord(guess);
+
         } else if (guess.length() < 5) {
             wrongAnimation(textFields[currentRow]);
             showInvalidLengthPopup();
@@ -326,13 +329,20 @@ public class WordleApp {
      */
     public void usedLetters(String word, int[] colors) {
         for (int i = 0; i < wordLength; i++) {
-            String letter = word.substring(i, i + 1);
-            if(colors[i] == 1) {
-                letterMap.get(letter.charAt(0)).setBackground(Background.fill(Color.YELLOW));
-            } else if (colors[i] == 2) {
-                letterMap.get(letter.charAt(0)).setBackground(Background.fill(Color.GREEN));
-            } else {
-                letterMap.get(letter.charAt(0)).setBackground(Background.fill(Color.GRAY));
+            char letter = word.charAt(i);
+            Button button = letterMap.get(letter);
+            Background currentBackground = button.getBackground();
+            Color currentColor = null;
+            if (currentBackground != null && currentBackground.getFills().size() > 0) {
+                currentColor = (Color) currentBackground.getFills().get(0).getFill();
+            }
+
+            if (colors[i] == 2) {
+                button.setBackground(Background.fill(Color.GREEN));
+            } else if (colors[i] == 1 && currentColor != Color.GREEN) {
+                button.setBackground(Background.fill(Color.YELLOW));
+            } else if (colors[i] == 0 && currentColor != Color.GREEN && currentColor != Color.YELLOW) {
+                button.setBackground(Background.fill(Color.GRAY));
             }
         }
     }
@@ -385,6 +395,7 @@ public class WordleApp {
         content.setStyle("-fx-font-family: 'Arial'; -fx-font-size: 14px; -fx-font-weight: bold;");
         alert.getDialogPane().setContent(content);
         alert.showAndWait();
+        userstats.calculateAverage(guessCounter);
         reset();
     }
 

@@ -1,4 +1,5 @@
 import java.io.File;
+import java.util.HashMap;
 
 /**
  * @author vanget
@@ -8,23 +9,27 @@ import java.io.File;
 public class Database {
 
 	private File vocabFile = new File("data/wordle-official-1.txt");
+	private HashMap<String, Integer> guessedWords;
 
-	public Database(){
-		//TODO
+	public Database() {
+		guessedWords = new HashMap<>();
 	}
-
 
 	public File getFile() {
-		//TODO
-		return null;
+		return vocabFile;
 	}
 
-	/**
-	 * 
-	 * @param file
-	 */
 	public void setFile(File file){
-		//TODO
+		vocabFile = file;
+	}
+
+	public void addWord(String word) {
+		if(guessedWords.containsKey(word)) {
+			guessedWords.put(word, guessedWords.get(word) + 1);
+		} else {
+			guessedWords.put(word, 1);
+		}
+		System.out.println(guessedWords.toString());
 	}
 
 }

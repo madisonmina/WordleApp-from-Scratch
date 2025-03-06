@@ -81,6 +81,7 @@ public class UserStats {
 			}
 		});
 	}
+
 	private void updateAverageLabel() {
 		if (!guess.isEmpty()) {
 			int total = 0;
@@ -120,9 +121,6 @@ public class UserStats {
 			}
 			reader.close();
 			System.out.println(letterUsage.entrySet());
-				letterUsage.put(alphabet[i], amount);
-			}
-			reader.close();
 		} catch (IOException e) {
 			throw new RuntimeException(e);
 		}
