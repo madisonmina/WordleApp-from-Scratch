@@ -1,3 +1,4 @@
+import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -8,10 +9,7 @@ import javafx.stage.Stage;
 
 import java.io.File;
 import java.io.IOException;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Objects;
-import java.util.Scanner;
+import java.util.*;
 
 /**
  * @author vanget
@@ -26,6 +24,7 @@ public class UserStats {
 	private static Stage statStage;
 	private final char[] alphabet = "abcdefghijklmnopqrstuvwxyz".toCharArray();
 	private HashMap<Character, Integer> letterUsage;
+	static ArrayList<Integer> guess = new ArrayList<>();
 
 	@FXML private Label avgGuesses;
 	@FXML private Label mostLetters;
@@ -34,6 +33,11 @@ public class UserStats {
 	@FXML private Label leastWords;
 	@FXML private Button returns;
 	private int streakCounter;
+
+	@FXML
+	public void initialize() {
+		updateAverageLabel();
+	}
 
 	public static void openWindows() {
 		if (statStage != null) {
@@ -59,29 +63,35 @@ public class UserStats {
 		}
 	}
 	public UserStats(){
-		//TODO
 		letterUsage = new HashMap<>();
 	}
 
-//	public void calculateAverage(int count) {
-//		// Assuming guess is a static list that stores guesses per game
-//		guess.add(count);
-//		int total = 0;
-//		for (int num : guess) {
-//			total += num;
-//		}
-//		total = total / guess.size();  // Calculate average
-//
-//		// Update the avgGuesses label if it's properly initialized
-//		if (avgGuesses != null) {
-//			avgGuesses.setText(String.valueOf(total));  // Display average in the label
-//		}
-//	}
+	public void calculateAverage(int count) {
+		// Assuming guess is a static list that stores guesses per game
+		guess.add(count);
+		int total = 0;
+		for (int num : guess) {
+			total += num;
+		}
+		int average = total / guess.size();  // Calculate average
 
-	public List<Double> calculateStats() {
-		//TODO
-		return null;
+		Platform.runLater(() -> {
+			if (avgGuesses != null) {
+				avgGuesses.setText(String.valueOf(average));
+			}
+		});
 	}
+	private void updateAverageLabel() {
+		if (!guess.isEmpty()) {
+			int total = 0;
+			for (int num : guess) {
+				total += num;
+			}
+			int average = total / guess.size();
+			avgGuesses.setText(String.valueOf(average));
+		}
+	}
+
 	/**
 	 * Reads in the user statistics such as their win streak, successful games, total games count,
 	 * and the amount of times each letter was used from their dedicated .txt file.
@@ -106,47 +116,14 @@ public class UserStats {
 			totalGames = Integer.parseInt(reader.next());
 			for (int i = 0; i < 26; i++) {
 				int amount = Integer.parseInt(reader.next());
-				letterUsage.put(alphabet[i], amount);
+				letterUsage.put(Character.toUpperCase(alphabet[i]), amount);
 			}
 			reader.close();
+			System.out.println(letterUsage.entrySet());
 		} catch (IOException e) {
 			throw new RuntimeException(e);
 		}
 	}
-
-
-	/**
-	 * Reads in the user statistics such as their win streak, successful games, total games count,
-	 * and the amount of times each letter was used from their dedicated .txt file.
-	 * The files will for now be in the following format (as of 2/27 @ 5:00 pm)
-	 * It is also entirely possible this format of data storing will be scrapped in favor of a more
-	 * easy, convenient solution. Such as having user information start from zero everytime the
-	 * application is started up. - Juan
-	 * #
-	 * STREAK NUMBER
-	 * SUCCESSFUL GAMES
-	 * TOTAL GAMES
-	 * LETTER COUNT (e.g. 0 0 0 0 1 0 0 1 0 0 0 2 0 0 1 0 0 0 0 0 0 0 0 0 0 1. This represents a user having
-	 * only typed in 1 (E), 1 (H), 2 (L)s, and 1 (O) [hello]).
-	 *
-	 * @param file the txt file to read from.
-	 */
-//	public void readPlayerStats(File file) {
-//		try {
-//			Scanner reader = new Scanner(file);
-//			streakCounter = Integer.parseInt(reader.next());
-//			successGames = Integer.parseInt(reader.next());
-//			totalGames = Integer.parseInt(reader.next());
-//			for (int i = 0; i < 26; i++) {
-//				int amount = Integer.parseInt(reader.next());
-//				letterUsage.put(Character.toUpperCase(alphabet[i]), amount);
-//			}
-//			reader.close();
-//			System.out.println(letterUsage.entrySet());
-//		} catch (IOException e) {
-//			throw new RuntimeException(e);
-//		}
-//	}
 	public static UserStats getInstance() {
 		if (instance == null) {
 			instance = new UserStats();
@@ -165,5 +142,4 @@ public class UserStats {
 		//Checking if update was successful
 		System.out.println(letterUsage.entrySet());
 	}
-
 }
