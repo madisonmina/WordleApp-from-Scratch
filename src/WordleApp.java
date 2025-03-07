@@ -9,17 +9,16 @@
 import javafx.animation.*;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.geometry.Insets;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
-import javafx.scene.layout.Background;
+import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
-import javafx.scene.layout.StackPane;
-import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import java.io.File;
 import javafx.util.Duration;
@@ -158,15 +157,22 @@ public class WordleApp {
     @FXML
     private void handleEnterButtonClick() {
         String guess = getWord().toUpperCase();
-
         if(validateWord(guess)) {
             String answer = referenceWord;
             int[] colors = new int[]{0, 0, 0, 0, 0};
             for (int i = 0; i < wordLength; i++) {
-                String letter = guess.substring(i, i + 1);
-                if (letter.equals(referenceWord.substring(i, i + 1))) {
+                if (guess.charAt(i) == referenceWord.charAt(i)) {
                     colors[i] = 2;
-                    answer = answer.replaceFirst(letter, " ");
+                    answer = answer.substring(0, i) + " " + answer.substring(i + 1);
+                }
+            }
+            for (int i = 0; i < wordLength; i++) {
+                if (colors[i] == 0) {
+                    char letter = guess.charAt(i);
+                    if (answer.contains(String.valueOf(letter))) {
+                        colors[i] = 1;  // Yellow
+                        answer = answer.replaceFirst(String.valueOf(letter), " ");
+                    }
                 }
             }
             for (int i = 0; i < wordLength; i++) {

@@ -11,9 +11,27 @@
 
 <VBox fx:id="window" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="610.0" style="-fx-background-color: white;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="WordleApp">
    <children>
-      <HBox fx:id="SettingsBox" alignment="CENTER_RIGHT" prefHeight="100.0" prefWidth="200.0">
+      <HBox fx:id="SettingsBox" alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0">
          <children>
-            <Label fx:id="guessLabel" text="Guess Counter:">
+            <Button fx:id="homeButton" mnemonicParsing="false" prefHeight="46.0" prefWidth="51.0" style="-fx-background-color: white;" text="🏠">
+               <font>
+                  <Font size="21.0" />
+               </font>
+            </Button>
+            <Button fx:id="tripleBarButton" alignment="TOP_RIGHT" mnemonicParsing="false" onAction="#openWindow" style="-fx-background-color: white;" text="📶" textFill="#000000d6">
+               <font>
+                  <Font size="21.0" />
+               </font>
+            </Button>
+            <Button fx:id="hintButton" mnemonicParsing="false" style="-fx-background-color: white;" text="💡" textOverrun="CLIP">
+               <effect>
+                  <Glow />
+               </effect>
+               <font>
+                  <Font size="19.0" />
+               </font>
+            </Button>
+            <Label fx:id="guessLabel" alignment="CENTER_RIGHT" prefHeight="15.0" prefWidth="422.0" text="Guess Counter:">
                <font>
                   <Font name="Arial Bold" size="12.0" />
                </font>
@@ -21,24 +39,11 @@
                   <Insets right="10.0" />
                </HBox.margin>
             </Label>
-            <Label fx:id="guessDisplay" text=" ">
+            <Label fx:id="guessDisplay" prefHeight="15.0" prefWidth="19.0" text=" ">
                <font>
                   <Font name="Arial Bold" size="12.0" />
                </font>
             </Label>
-            <Button fx:id="hintButton" mnemonicParsing="false" style="-fx-background-color: white;" text="💡" textOverrun="CLIP">
-               <effect>
-                  <Glow />
-               </effect>
-               <font>
-                  <Font size="14.0" />
-               </font>
-            </Button>
-            <Button fx:id="tripleBarButton" mnemonicParsing="false" onAction="#openWindow" style="-fx-background-color: white;" text="≡">
-               <font>
-                  <Font size="21.0" />
-               </font>
-            </Button>
          </children>
       </HBox>
       <HBox fx:id="TitleBox" alignment="CENTER" prefHeight="100.0" prefWidth="200.0">
