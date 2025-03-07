@@ -395,7 +395,8 @@ public class WordleApp {
         content.setStyle("-fx-font-family: 'Arial'; -fx-font-size: 14px; -fx-font-weight: bold;");
         alert.getDialogPane().setContent(content);
         alert.showAndWait();
-        userstats.calculateAverage(guessCounter);
+        UserStats stats = UserStats.getInstance();
+        stats.calculateAverage(guessCounter);
         reset();
     }
 
