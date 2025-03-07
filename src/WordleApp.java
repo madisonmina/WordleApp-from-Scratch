@@ -1,25 +1,24 @@
 /*
-* Course: SWE2710 - 121
-* Spring 2025
-* Wordle Project
-* Name: Madison Mina
-* Created: 2/5/2025
-*/
+ * Course: SWE2710 - 121
+ * Spring 2025
+ * Wordle Project
+ * Name: Group 5
+ * Created: 2/5/2025
+ */
 
 import javafx.animation.*;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.geometry.Insets;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
-import javafx.scene.layout.Background;
+import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
-import javafx.scene.layout.StackPane;
-import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import java.io.File;
 import javafx.util.Duration;
@@ -150,15 +149,22 @@ public class WordleApp {
     @FXML
     private void handleEnterButtonClick() {
         String guess = getWord().toUpperCase();
-
         if(validateWord(guess)) {
             String answer = referenceWord;
             int[] colors = new int[]{0, 0, 0, 0, 0};
             for (int i = 0; i < wordLength; i++) {
-                String letter = guess.substring(i, i + 1);
-                if (letter.equals(referenceWord.substring(i, i + 1))) {
+                if (guess.charAt(i) == referenceWord.charAt(i)) {
                     colors[i] = 2;
-                    answer = answer.replaceFirst(letter, " ");
+                    answer = answer.substring(0, i) + " " + answer.substring(i + 1);
+                }
+            }
+            for (int i = 0; i < wordLength; i++) {
+                if (colors[i] == 0) {
+                    char letter = guess.charAt(i);
+                    if (answer.contains(String.valueOf(letter))) {
+                        colors[i] = 1;  // Yellow
+                        answer = answer.replaceFirst(String.valueOf(letter), " ");
+                    }
                 }
             }
             for(int i = 0; i < wordLength; i++) {
@@ -298,7 +304,6 @@ public class WordleApp {
 
     /**
      * Gets the letters from the Guess and turns it into a word
-     *
      * @return the word from the User's guess
      */
     public String getWord() {
@@ -311,7 +316,6 @@ public class WordleApp {
 
     /**
      * Sets the word
-     *
      * @param word word to be set
      */
     public void setWord(String word) {
@@ -322,7 +326,6 @@ public class WordleApp {
 
     /**
      * Shows the letters associated to the reference word
-     *
      * @param word word guessed by the User
      */
     public void usedLetters(String word, int[] colors) {
@@ -448,24 +451,20 @@ public class WordleApp {
     }
 
     public void flipAnimation(TextField[] row) {
-        Timeline timeline = new Timeline();  // Timeline to control delays
-        double delay = 0;  // Initial delay
-
+        Timeline timeline = new Timeline();
+        double delay = 0;
         for (TextField textField : row) {
             RotateTransition rotateTransition = new RotateTransition();
             rotateTransition.setNode(textField);
-            rotateTransition.setByAngle(360);  // Flip 180 degrees on the X-axis
-            rotateTransition.setAxis(javafx.geometry.Point3D.ZERO.add(1, 0, 0));  // Rotate along the X-axis
-            rotateTransition.setCycleCount(1);  // Do it once
-            rotateTransition.setDuration(Duration.seconds(0.7));  // Duration of the flip
-            rotateTransition.setAutoReverse(false);  // No reverse motion
+            rotateTransition.setByAngle(360);
+            rotateTransition.setAxis(javafx.geometry.Point3D.ZERO.add(1, 0, 0));
+            rotateTransition.setCycleCount(1);
+            rotateTransition.setDuration(Duration.seconds(0.7));
+            rotateTransition.setAutoReverse(false);
 
-            // Add delay for each TextField
             KeyFrame keyFrame = new KeyFrame(Duration.seconds(delay), e -> rotateTransition.play());
             timeline.getKeyFrames().add(keyFrame);
-
-            // Increase delay for the next TextField
-            delay += 0.2;  // 0.5 second delay between flips
+            delay += 0.2;
         }
         timeline.play();
     }
