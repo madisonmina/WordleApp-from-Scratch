@@ -82,6 +82,7 @@ public class UserStats {
 			}
 		});
 	}
+
 	private void updateAverageLabel() {
 		if (!guess.isEmpty()) {
 			int total = 0;
