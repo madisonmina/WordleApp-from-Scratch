@@ -29,7 +29,18 @@ public class Database {
 		} else {
 			guessedWords.put(word, 1);
 		}
-		System.out.println(guessedWords.toString());
 	}
 
+	public String getMostCommonGuessedWords() {
+		if(guessedWords.isEmpty()) {
+			return "No guesses have been recorded";
+		}
+		String mostCommonWord = guessedWords.keySet().iterator().next();
+		for(String word : guessedWords.keySet()) {
+			if(guessedWords.get(word) > guessedWords.get(mostCommonWord)) {
+				mostCommonWord = word;
+			}
+		}
+		return mostCommonWord;
+	}
 }
