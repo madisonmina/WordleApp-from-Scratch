@@ -28,6 +28,7 @@ public class StartScreenController {
 
     private File userFile;
     public static UserStats userStats;
+    public static User user;
 
     @FXML
     public Label loggedInAsLabel;
@@ -79,6 +80,10 @@ public class StartScreenController {
                 } else {
                     errorLabel.setText("User does not exist");
                     errorLabel.setStyle("-fx-font-family: 'Arial'; -fx-font-weight: bold; -fx-font-size: 13px; ");
+                }
+
+                if(userInput[0].equals("admin")){
+                    user = new Administrator();
                 }
             });
 
