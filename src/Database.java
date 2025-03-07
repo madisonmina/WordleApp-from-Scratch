@@ -32,4 +32,7 @@ public class Database {
 		System.out.println(guessedWords.toString());
 	}
 
+	public HashMap<String, Integer> getMostCommonGuessedWords() {
+		return guessedWords;
+	}
 }
