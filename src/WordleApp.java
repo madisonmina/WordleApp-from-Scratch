@@ -46,7 +46,6 @@ public class WordleApp {
     private File vocabList;
     private Stage statStage;
     private List<String> wordList;
-    private UserStats userstats;
 
     @FXML
     private VBox window;
@@ -123,7 +122,6 @@ public class WordleApp {
         generateReferenceWord();
 
         database = new Database();
-        userstats = new UserStats();
     }
 
     @FXML

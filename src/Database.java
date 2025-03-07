@@ -9,7 +9,7 @@ import java.util.HashMap;
 public class Database {
 
 	private File vocabFile = new File("data/wordle-official-1.txt");
-	private HashMap<String, Integer> guessedWords;
+	private final HashMap<String, Integer> guessedWords;
 
 	public Database() {
 		guessedWords = new HashMap<>();
