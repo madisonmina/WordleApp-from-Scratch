@@ -8,16 +8,18 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="303.0"
-            prefWidth="438.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="UserStats">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="325.0" prefWidth="277.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="UserStats">
    <children>
-      <VBox layoutX="219.0" layoutY="45.0" prefHeight="49.0" prefWidth="153.0" />
-      <VBox layoutX="14.0" layoutY="87.0" prefHeight="200.0" prefWidth="406.0">
+      <VBox alignment="CENTER" layoutX="-1.0" layoutY="1.0" prefHeight="325.0" prefWidth="277.0" style="-fx-background-color: white;">
          <children>
-            <HBox prefHeight="35.0" prefWidth="406.0">
+            <Label alignment="CENTER" contentDisplay="CENTER" prefHeight="54.0" prefWidth="219.0" style="-fx-background-color: white;" text="USER STATS" textAlignment="CENTER">
+               <font>
+                  <Font name="Arial Bold" size="30.0" />
+               </font>
+            </Label>
+            <HBox alignment="CENTER_LEFT" prefHeight="35.0" prefWidth="245.0">
                <children>
-                  <Label graphicTextGap="10.0" style="-fx-font-family: Arial; -fx-font-size: 14; -fx-font-weight: bold;" text="Average Guesses:" />
+                  <Label alignment="CENTER" contentDisplay="CENTER" graphicTextGap="10.0" style="-fx-font-family: Arial; -fx-font-size: 14; -fx-font-weight: bold;" text="Average Guesses:" />
                   <Label fx:id="avgGuesses" style="-fx-font-family: Arial; -fx-font-size: 14; -fx-font-weight: bold;" text="-">
                      <opaqueInsets>
                         <Insets />
@@ -27,8 +29,11 @@
                      </padding>
                   </Label>
                </children>
+               <padding>
+                  <Insets left="30.0" />
+               </padding>
             </HBox>
-            <HBox prefHeight="35.0" prefWidth="406.0">
+            <HBox alignment="CENTER_LEFT" prefHeight="35.0" prefWidth="406.0">
                <children>
                   <Label style="-fx-font-family: Arial; -fx-font-size: 14; -fx-font-weight: bold;" text="Most Guessed Letters:" />
                   <Label fx:id="mostLetters" style="-fx-font-family: Arial; -fx-font-size: 14; -fx-font-weight: bold;" text="-">
@@ -37,8 +42,11 @@
                      </padding>
                   </Label>
                </children>
+               <padding>
+                  <Insets left="30.0" />
+               </padding>
             </HBox>
-            <HBox prefHeight="31.0" prefWidth="406.0">
+            <HBox alignment="CENTER_LEFT" prefHeight="31.0" prefWidth="406.0">
                <children>
                   <Label style="-fx-font-family: Arial; -fx-font-size: 14; -fx-font-weight: bold;" text="Most Guessed Words:" />
                   <Label fx:id="mostWords" style="-fx-font-family: Arial; -fx-font-size: 14; -fx-font-weight: bold;" text="-">
@@ -50,8 +58,11 @@
                      </padding>
                   </Label>
                </children>
+               <padding>
+                  <Insets left="30.0" />
+               </padding>
             </HBox>
-            <HBox prefHeight="35.0" prefWidth="406.0">
+            <HBox alignment="CENTER_LEFT" prefHeight="35.0" prefWidth="406.0">
                <children>
                   <Label style="-fx-font-family: Arial; -fx-font-size: 14; -fx-font-weight: bold;" text="Least Guessed Letters:" />
                   <Label fx:id="leastLetters" style="-fx-font-family: Arial; -fx-font-size: 14; -fx-font-weight: bold;" text="-">
@@ -60,8 +71,11 @@
                      </padding>
                   </Label>
                </children>
+               <padding>
+                  <Insets left="30.0" />
+               </padding>
             </HBox>
-            <HBox prefHeight="35.0" prefWidth="406.0">
+            <HBox alignment="CENTER_LEFT" prefHeight="35.0" prefWidth="100.0">
                <children>
                   <Label graphicTextGap="10.0" style="-fx-font-family: Arial; -fx-font-size: 14; -fx-font-weight: bold;" text="Least Guessed Words:" />
                   <Label fx:id="leastWords" style="-fx-font-family: Arial; -fx-font-size: 14; -fx-font-weight: bold;" text="-">
@@ -73,29 +87,26 @@
                      </padding>
                   </Label>
                </children>
+               <padding>
+                  <Insets left="30.0" />
+               </padding>
             </HBox>
-            <HBox prefHeight="32.0" prefWidth="406.0">
+            <HBox alignment="CENTER" prefHeight="47.0" prefWidth="277.0">
                <children>
-                  <Button fx:id="returns" mnemonicParsing="false" text="RETURN">
+                  <Button fx:id="returns" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#close" prefHeight="25.0" prefWidth="81.0" style="-fx-background-color: black;" text="RETURN" textFill="WHITE">
                      <HBox.margin>
-                        <Insets left="160.0" />
-                        
+                        <Insets />
+
                      </HBox.margin>
                      <font>
                         <Font name="Arial Bold" size="14.0" />
                      </font>
                   </Button>
-                  
+
                </children>
-               
+
             </HBox>
          </children>
       </VBox>
-      <Label textAlignment="CENTER" layoutX="125.0" layoutY="37.0"  text="USER STATS">
-         <font>
-            <Font name="Arial Bold" size="30.0" />
-         </font>
-      </Label>
    </children>
 </AnchorPane>
-

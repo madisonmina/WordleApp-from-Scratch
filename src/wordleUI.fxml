@@ -13,6 +13,7 @@
    <children>
       <HBox fx:id="SettingsBox" alignment="CENTER_RIGHT" prefHeight="100.0" prefWidth="200.0">
          <children>
+            <Button fx:id="adminToolsButton" text="Admin Tools"> </Button>
             <Label fx:id="guessLabel" text="Guess Counter:">
                <font>
                   <Font name="Arial Bold" size="12.0" />
