@@ -71,6 +71,9 @@ public class WordleApp {
     @FXML
     private Button returns, hintButton, tripleBarButton;
 
+    @FXML
+    private Button adminToolsButton;
+
     private final int numCol = 5;
     private final int numRow = 6;
     private List<Button> buttons;
@@ -121,6 +124,15 @@ public class WordleApp {
         generateReferenceWord();
 
         database = new Database();
+        User user = StartScreenController.user;
+
+        if(user instanceof Administrator) {
+            adminToolsButton.setVisible(true);
+        }
+
+        adminToolsButton.setOnAction(event -> {
+
+        });
     }
 
     @FXML
@@ -196,7 +208,7 @@ public class WordleApp {
                 loseAndReset();
             }
             database.addWord(guess);
-
+            database.getMostCommonGuessedWords();
         } else if (guess.length() < 5) {
             wrongAnimation(textFields[currentRow]);
             showInvalidLengthPopup();
