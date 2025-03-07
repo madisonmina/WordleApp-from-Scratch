@@ -9,39 +9,65 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="610.0" style="-fx-background-color: white;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="WordleApp">
+<VBox fx:id="window" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="610.0" style="-fx-background-color: white;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="WordleApp">
    <children>
-      <HBox fx:id="SettingsBox" alignment="CENTER_RIGHT" prefHeight="100.0" prefWidth="200.0">
+      <HBox fx:id="SettingsBox" alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0">
          <children>
-            <Button fx:id="hintButton" mnemonicParsing="false" style="-fx-background-color: white;" text="💡" textOverrun="CLIP">
+            <Button fx:id="homeButton" mnemonicParsing="false" prefHeight="43.0" prefWidth="51.0" style="-fx-background-color: white;" text="🏠" textFill="#000000c0">
+               <font>
+                  <Font size="20.0" />
+               </font>
+               <padding>
+                  <Insets left="10.0" />
+               </padding>
+            </Button>
+            <Button fx:id="hintButton" mnemonicParsing="false" prefHeight="26.0" prefWidth="37.0" style="-fx-background-color: white;" text="💡" textOverrun="CLIP">
                <effect>
                   <Glow />
                </effect>
                <font>
-                  <Font size="18.0" />
+                  <Font size="17.0" />
                </font>
+               <padding>
+                  <Insets left="10.0" />
+               </padding>
             </Button>
-            <Button fx:id="tripleBarButton" mnemonicParsing="false" style="-fx-background-color: white;" text="≡">
+            <Button fx:id="tripleBarButton" mnemonicParsing="false" onAction="#openWindow" prefHeight="46.0" prefWidth="53.0" style="-fx-background-color: white;" text="📶" textFill="#000000b4">
                <font>
                   <Font size="21.0" />
                </font>
             </Button>
+            <Button fx:id="adminToolsButton" prefHeight="35.0" prefWidth="44.0" style="-fx-background-color: white;" text="🚹" textFill="#000000c2" visible="false">
+               <font>
+                  <Font name="Arial" size="18.0" />
+               </font>
+            </Button>
+            <Label fx:id="guessLabel" alignment="CENTER_RIGHT" prefHeight="15.0" prefWidth="383.0" text="Guess Counter:" textFill="#000000d8">
+               <font>
+                  <Font name="Arial Bold" size="12.0" />
+               </font>
+               <HBox.margin>
+                  <Insets right="10.0" />
+               </HBox.margin>
+            </Label>
+            <Label fx:id="guessDisplay" text=" ">
+               <font>
+                  <Font name="Arial Bold" size="12.0" />
+               </font>
+            </Label>
          </children>
       </HBox>
-      <HBox fx:id="TitleBox" prefHeight="100.0" prefWidth="200.0">
+      <HBox fx:id="TitleBox" alignment="CENTER" prefHeight="100.0" prefWidth="200.0">
          <children>
-            <Label fx:id="wordleTitle" text="WORDLE" textAlignment="CENTER">
+            <Label fx:id="wordleTitle" alignment="CENTER" contentDisplay="CENTER" text="WORDLE" textAlignment="CENTER">
                <font>
                   <Font name="Arial Bold" size="34.0" />
                </font>
             </Label>
          </children>
-         <padding>
-            <Insets left="230.0" />
-         </padding>
       </HBox>
       <HBox prefHeight="44.0" prefWidth="395.0" />
-      <HBox fx:id="firstWord" prefHeight="100.0" prefWidth="395.0" spacing="7.0">
+      <HBox fx:id="firstWord" alignment="CENTER" prefHeight="100.0" prefWidth="395.0" spacing="7.0">
          <children>
             <TextField fx:id="firstOne" alignment="CENTER" editable="false" prefHeight="44.0" prefWidth="43.0">
                <HBox.margin>
@@ -72,11 +98,8 @@
                </font>
             </TextField>
          </children>
-         <padding>
-            <Insets left="182.0" />
-         </padding>
       </HBox>
-      <HBox fx:id="secondWord" prefHeight="100.0" prefWidth="395.0" spacing="7.0">
+      <HBox fx:id="secondWord" alignment="CENTER" prefHeight="100.0" prefWidth="395.0" spacing="7.0">
          <children>
             <TextField fx:id="secondOne" alignment="CENTER" editable="false" prefHeight="44.0" prefWidth="43.0">
                <HBox.margin>
@@ -107,11 +130,8 @@
                </font>
             </TextField>
          </children>
-         <padding>
-            <Insets left="182.0" />
-         </padding>
       </HBox>
-      <HBox fx:id="thirdWord" prefHeight="100.0" prefWidth="395.0" spacing="7.0">
+      <HBox fx:id="thirdWord" alignment="CENTER" prefHeight="100.0" prefWidth="395.0" spacing="7.0">
          <children>
             <TextField fx:id="thirdOne" alignment="CENTER" editable="false" prefHeight="44.0" prefWidth="43.0">
                <HBox.margin>
@@ -142,11 +162,8 @@
                </font>
             </TextField>
          </children>
-         <padding>
-            <Insets left="182.0" />
-         </padding>
       </HBox>
-      <HBox fx:id="fourthWord" prefHeight="100.0" prefWidth="395.0" spacing="7.0">
+      <HBox fx:id="fourthWord" alignment="CENTER" prefHeight="100.0" prefWidth="395.0" spacing="7.0">
          <children>
             <TextField fx:id="fourthOne" alignment="CENTER" editable="false" prefHeight="44.0" prefWidth="43.0">
                <HBox.margin>
@@ -177,11 +194,8 @@
                </font>
             </TextField>
          </children>
-         <padding>
-            <Insets left="182.0" />
-         </padding>
       </HBox>
-      <HBox fx:id="fifthWord" prefHeight="100.0" prefWidth="395.0" spacing="7.0">
+      <HBox fx:id="fifthWord" alignment="CENTER" prefHeight="100.0" prefWidth="395.0" spacing="7.0">
          <children>
             <TextField fx:id="fifthOne" alignment="CENTER" editable="false" prefHeight="44.0" prefWidth="43.0">
                <HBox.margin>
@@ -212,11 +226,8 @@
                </font>
             </TextField>
          </children>
-         <padding>
-            <Insets left="182.0" />
-         </padding>
       </HBox>
-      <HBox fx:id="sixthWord" prefHeight="100.0" prefWidth="395.0" spacing="7.0">
+      <HBox fx:id="sixthWord" alignment="CENTER" prefHeight="100.0" prefWidth="395.0" spacing="7.0">
          <children>
             <TextField fx:id="sixthOne" alignment="CENTER" editable="false" prefHeight="44.0" prefWidth="43.0">
                <HBox.margin>
@@ -247,170 +258,159 @@
                </font>
             </TextField>
          </children>
-         <padding>
-            <Insets left="182.0" />
-         </padding>
       </HBox>
-      <HBox fx:id="keyboardTop" prefHeight="100.0" prefWidth="200.0" spacing="5.0">
+      <HBox fx:id="keyboardTop" alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="5.0">
          <children>
-            <Button fx:id="Q" onAction="#handleButtonClick" mnemonicParsing="false" prefHeight="43.0" prefWidth="34.0" text="Q">
+            <Button fx:id="Q" mnemonicParsing="false" onAction="#handleButtonClick" prefHeight="43.0" prefWidth="34.0" text="Q">
                <font>
                   <Font name="Arial Bold" size="14.0" />
                </font>
             </Button>
-            <Button fx:id="W" onAction="#handleButtonClick" mnemonicParsing="false" prefHeight="43.0" prefWidth="34.0" text="W">
+            <Button fx:id="W" mnemonicParsing="false" onAction="#handleButtonClick" prefHeight="43.0" prefWidth="34.0" text="W">
                <font>
                   <Font name="Arial Bold" size="14.0" />
                </font>
             </Button>
-            <Button fx:id="E" onAction="#handleButtonClick" mnemonicParsing="false" prefHeight="43.0" prefWidth="34.0" text="E">
+            <Button fx:id="E" mnemonicParsing="false" onAction="#handleButtonClick" prefHeight="43.0" prefWidth="34.0" text="E">
                <font>
                   <Font name="Arial Bold" size="14.0" />
                </font>
             </Button>
-            <Button fx:id="R" onAction="#handleButtonClick" mnemonicParsing="false" prefHeight="43.0" prefWidth="34.0" text="R">
+            <Button fx:id="R" mnemonicParsing="false" onAction="#handleButtonClick" prefHeight="43.0" prefWidth="34.0" text="R">
                <font>
                   <Font name="Arial Bold" size="14.0" />
                </font>
             </Button>
-            <Button fx:id="T" onAction="#handleButtonClick" mnemonicParsing="false" prefHeight="43.0" prefWidth="34.0" text="T">
+            <Button fx:id="T" mnemonicParsing="false" onAction="#handleButtonClick" prefHeight="43.0" prefWidth="34.0" text="T">
                <font>
                   <Font name="Arial Bold" size="14.0" />
                </font>
             </Button>
-            <Button fx:id="Y" onAction="#handleButtonClick" mnemonicParsing="false" prefHeight="43.0" prefWidth="34.0" text="Y">
+            <Button fx:id="Y" mnemonicParsing="false" onAction="#handleButtonClick" prefHeight="43.0" prefWidth="34.0" text="Y">
                <font>
                   <Font name="Arial Bold" size="14.0" />
                </font>
             </Button>
-            <Button fx:id="U" onAction="#handleButtonClick" mnemonicParsing="false" prefHeight="43.0" prefWidth="34.0" text="U">
+            <Button fx:id="U" mnemonicParsing="false" onAction="#handleButtonClick" prefHeight="43.0" prefWidth="34.0" text="U">
                <font>
                   <Font name="Arial Bold" size="14.0" />
                </font>
             </Button>
-            <Button fx:id="I" onAction="#handleButtonClick" mnemonicParsing="false" prefHeight="43.0" prefWidth="34.0" text="I">
+            <Button fx:id="I" mnemonicParsing="false" onAction="#handleButtonClick" prefHeight="43.0" prefWidth="34.0" text="I">
                <font>
                   <Font name="Arial Bold" size="14.0" />
                </font>
             </Button>
-            <Button fx:id="O" onAction="#handleButtonClick" mnemonicParsing="false" prefHeight="43.0" prefWidth="34.0" text="O">
+            <Button fx:id="O" mnemonicParsing="false" onAction="#handleButtonClick" prefHeight="43.0" prefWidth="34.0" text="O">
                <font>
                   <Font name="Arial Bold" size="14.0" />
                </font>
             </Button>
-            <Button fx:id="P" onAction="#handleButtonClick" mnemonicParsing="false" prefHeight="43.0" prefWidth="34.0" text="P">
+            <Button fx:id="P" mnemonicParsing="false" onAction="#handleButtonClick" prefHeight="43.0" prefWidth="34.0" text="P">
                <font>
                   <Font name="Arial Bold" size="14.0" />
                </font>
             </Button>
          </children>
-         <padding>
-            <Insets left="112.0" />
-         </padding>
       </HBox>
-      <HBox fx:id="keyboardMiddle" prefHeight="100.0" prefWidth="200.0" spacing="5.0">
+      <HBox fx:id="keyboardMiddle" alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="5.0">
          <children>
-            <Button fx:id="A" onAction="#handleButtonClick" mnemonicParsing="false" prefHeight="43.0" prefWidth="34.0" text="A">
+            <Button fx:id="A" mnemonicParsing="false" onAction="#handleButtonClick" prefHeight="43.0" prefWidth="34.0" text="A">
                <font>
                   <Font name="Arial Bold" size="14.0" />
                </font>
             </Button>
-            <Button fx:id="S" onAction="#handleButtonClick" mnemonicParsing="false" prefHeight="43.0" prefWidth="34.0" text="S">
+            <Button fx:id="S" mnemonicParsing="false" onAction="#handleButtonClick" prefHeight="43.0" prefWidth="34.0" text="S">
                <font>
                   <Font name="Arial Bold" size="14.0" />
                </font>
             </Button>
-            <Button fx:id="D" onAction="#handleButtonClick" mnemonicParsing="false" prefHeight="43.0" prefWidth="34.0" text="D">
+            <Button fx:id="D" mnemonicParsing="false" onAction="#handleButtonClick" prefHeight="43.0" prefWidth="34.0" text="D">
                <font>
                   <Font name="Arial Bold" size="14.0" />
                </font>
             </Button>
-            <Button fx:id="F" onAction="#handleButtonClick" mnemonicParsing="false" prefHeight="43.0" prefWidth="34.0" text="F">
+            <Button fx:id="F" mnemonicParsing="false" onAction="#handleButtonClick" prefHeight="43.0" prefWidth="34.0" text="F">
                <font>
                   <Font name="Arial Bold" size="14.0" />
                </font>
             </Button>
-            <Button fx:id="G" onAction="#handleButtonClick" mnemonicParsing="false" prefHeight="43.0" prefWidth="34.0" text="G">
+            <Button fx:id="G" mnemonicParsing="false" onAction="#handleButtonClick" prefHeight="43.0" prefWidth="34.0" text="G">
                <font>
                   <Font name="Arial Bold" size="14.0" />
                </font>
             </Button>
-            <Button fx:id="H" onAction="#handleButtonClick" mnemonicParsing="false" prefHeight="43.0" prefWidth="34.0" text="H">
+            <Button fx:id="H" mnemonicParsing="false" onAction="#handleButtonClick" prefHeight="43.0" prefWidth="34.0" text="H">
                <font>
                   <Font name="Arial Bold" size="14.0" />
                </font>
             </Button>
-            <Button fx:id="J" onAction="#handleButtonClick" mnemonicParsing="false" prefHeight="43.0" prefWidth="34.0" text="J">
+            <Button fx:id="J" mnemonicParsing="false" onAction="#handleButtonClick" prefHeight="43.0" prefWidth="34.0" text="J">
                <font>
                   <Font name="Arial Bold" size="14.0" />
                </font>
             </Button>
-            <Button fx:id="K" onAction="#handleButtonClick" mnemonicParsing="false" prefHeight="43.0" prefWidth="34.0" text="K">
+            <Button fx:id="K" mnemonicParsing="false" onAction="#handleButtonClick" prefHeight="43.0" prefWidth="34.0" text="K">
                <font>
                   <Font name="Arial Bold" size="14.0" />
                </font>
             </Button>
-            <Button fx:id="L" onAction="#handleButtonClick" mnemonicParsing="false" prefHeight="43.0" prefWidth="34.0" text="L">
+            <Button fx:id="L" mnemonicParsing="false" onAction="#handleButtonClick" prefHeight="43.0" prefWidth="34.0" text="L">
                <font>
                   <Font name="Arial Bold" size="14.0" />
                </font>
             </Button>
          </children>
-         <padding>
-            <Insets left="130.0" />
-         </padding>
       </HBox>
-      <HBox fx:id="keyboardBottom" prefHeight="130.0" prefWidth="610.0" spacing="5.0">
+      <HBox fx:id="keyboardBottom" alignment="CENTER" prefHeight="101.0" prefWidth="610.0" spacing="5.0">
          <children>
-            <Button fx:id="enterButton" onAction="#handleEnterButtonClick" mnemonicParsing="false" prefHeight="43.0" prefWidth="58.0" text="Enter">
+            <Button fx:id="enterButton" mnemonicParsing="false" onAction="#handleEnterButtonClick" prefHeight="43.0" prefWidth="58.0" text="Enter">
                <font>
                   <Font name="Arial Bold" size="14.0" />
                </font>
             </Button>
-            <Button fx:id="Z" onAction="#handleButtonClick" mnemonicParsing="false" prefHeight="43.0" prefWidth="34.0" text="Z">
+            <Button fx:id="Z" mnemonicParsing="false" onAction="#handleButtonClick" prefHeight="43.0" prefWidth="34.0" text="Z">
                <font>
                   <Font name="Arial Bold" size="14.0" />
                </font>
             </Button>
-            <Button fx:id="X" onAction="#handleButtonClick" mnemonicParsing="false" prefHeight="43.0" prefWidth="34.0" text="X">
+            <Button fx:id="X" mnemonicParsing="false" onAction="#handleButtonClick" prefHeight="43.0" prefWidth="34.0" text="X">
                <font>
                   <Font name="Arial Bold" size="14.0" />
                </font>
             </Button>
-            <Button fx:id="C" onAction="#handleButtonClick" mnemonicParsing="false" prefHeight="43.0" prefWidth="34.0" text="C">
+            <Button fx:id="C" mnemonicParsing="false" onAction="#handleButtonClick" prefHeight="43.0" prefWidth="34.0" text="C">
                <font>
                   <Font name="Arial Bold" size="14.0" />
                </font>
             </Button>
-            <Button fx:id="V" onAction="#handleButtonClick" mnemonicParsing="false" prefHeight="43.0" prefWidth="34.0" text="V">
+            <Button fx:id="V" mnemonicParsing="false" onAction="#handleButtonClick" prefHeight="43.0" prefWidth="34.0" text="V">
                <font>
                   <Font name="Arial Bold" size="14.0" />
                </font>
             </Button>
-            <Button fx:id="B" onAction="#handleButtonClick" mnemonicParsing="false" prefHeight="43.0" prefWidth="34.0" text="B">
+            <Button fx:id="B" mnemonicParsing="false" onAction="#handleButtonClick" prefHeight="43.0" prefWidth="34.0" text="B">
                <font>
                   <Font name="Arial Bold" size="14.0" />
                </font>
             </Button>
-            <Button fx:id="N" onAction="#handleButtonClick" mnemonicParsing="false" prefHeight="43.0" prefWidth="34.0" text="N">
+            <Button fx:id="N" mnemonicParsing="false" onAction="#handleButtonClick" prefHeight="43.0" prefWidth="34.0" text="N">
                <font>
                   <Font name="Arial Bold" size="14.0" />
                </font>
             </Button>
-            <Button fx:id="M" onAction="#handleButtonClick" mnemonicParsing="false" prefHeight="43.0" prefWidth="34.0" text="M">
+            <Button fx:id="M" mnemonicParsing="false" onAction="#handleButtonClick" prefHeight="43.0" prefWidth="34.0" text="M">
                <font>
                   <Font name="Arial Bold" size="14.0" />
                </font>
             </Button>
-            <Button fx:id="backButton" onAction="#handleBackButtonClick" mnemonicParsing="false" prefHeight="43.0" prefWidth="50.0" text="⌫">
+            <Button fx:id="backButton" mnemonicParsing="false" onAction="#handleBackButtonClick" prefHeight="43.0" prefWidth="50.0" text="⌫">
                <font>
                   <Font name="Copperplate Gothic Bold" size="14.0" />
                </font>
             </Button>
          </children>
-         <padding>
-            <Insets left="112.0" />
-         </padding>
       </HBox>
+      <HBox prefHeight="100.0" prefWidth="200.0" />
    </children>
 </VBox>

@@ -2,128 +2,482 @@
  * Course: SWE2710 - 121
  * Spring 2025
  * Wordle Project
- * Name: Madison Mina
+ * Name: Group 5
  * Created: 2/5/2025
  */
 
+import javafx.animation.*;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.geometry.Insets;
+import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
-
+import javafx.scene.layout.*;
+import javafx.scene.paint.Color;
+import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyEvent;
+import javafx.stage.Stage;
 import java.io.File;
+import javafx.util.Duration;
+import java.io.FileNotFoundException;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Random;
+import java.util.Scanner;
 
+/**
+ * Wordle App
+ */
 public class WordleApp {
+    private static int guessCounter = 0;
+    @FXML
+    private Button Q, W, E, R, T, Y, U, I, O, P, A, S, D, F, G, H, J, K, L, Z, X, C, V, B, N, M;
     private String referenceWord;
     private User user;
     private int wordGuessCounter;
     private int wordLength = 5;
+    private Database database;
     private File vocabList;
-    // Create a 2D array to hold all the TextField references
-    @FXML private TextField firstOne, firstTwo, firstThree, firstFour, firstFive;
-    @FXML private TextField secondOne, secondTwo, secondThree, secondFour, secondFive;
-    @FXML private TextField thirdOne, thirdTwo, thirdThree, thirdFour, thirdFive;
-    @FXML private TextField fourthOne, fourthTwo, fourthThree, fourthFour, fourthFive;
-    @FXML private TextField fifthOne, fifthTwo, fifthThree, fifthFour, fifthFive;
-    @FXML private TextField sixthOne, sixthTwo, sixthThree, sixthFour, sixthFive;
+    private Stage statStage;
+    private List<String> wordList;
 
-    private TextField[][] textFields = new TextField[6][5];
+    @FXML
+    private VBox window;
+
+    // Create a 2D array to hold all the TextField references
+    @FXML
+    private TextField firstOne, firstTwo, firstThree, firstFour, firstFive;
+    @FXML
+    private TextField secondOne, secondTwo, secondThree, secondFour, secondFive;
+    @FXML
+    private TextField thirdOne, thirdTwo, thirdThree, thirdFour, thirdFive;
+    @FXML
+    private TextField fourthOne, fourthTwo, fourthThree, fourthFour, fourthFive;
+    @FXML
+    private TextField fifthOne, fifthTwo, fifthThree, fifthFour, fifthFive;
+    @FXML
+    private TextField sixthOne, sixthTwo, sixthThree, sixthFour, sixthFive;
+    @FXML
+    private Button enterButton, backButton;
+
+    @FXML private Label avgGuesses, mostLetters, mostWords, leastLetters, leastWords;
+    @FXML private Label guessLabel, guessDisplay;
+
+    @FXML
+    private Button returns, hintButton, tripleBarButton;
+
+    @FXML
+    private Button adminToolsButton;
+
+    private final int numCol = 5;
+    private final int numRow = 6;
+    private List<Button> buttons;
+    private final TextField[][] textFields = new TextField[numRow][numCol];
+
+    private final HashMap<Character, Button> letterMap = new HashMap<>();
 
     private int currentRow = 0;
     private int currentPosition = 0;
 
     @FXML
     private void initialize() {
-        textFields[0] = new TextField[] {firstOne, firstTwo, firstThree, firstFour, firstFive};
-        textFields[1] = new TextField[] {secondOne, secondTwo, secondThree, secondFour, secondFive};
-        textFields[2] = new TextField[] {thirdOne, thirdTwo, thirdThree, thirdFour, thirdFive};
-        textFields[3] = new TextField[] {fourthOne, fourthTwo, fourthThree, fourthFour, fourthFive};
-        textFields[4] = new TextField[] {fifthOne, fifthTwo, fifthThree, fifthFour, fifthFive};
-        textFields[5] = new TextField[] {sixthOne, sixthTwo, sixthThree, sixthFour, sixthFive};
-    }
+        window.setOnKeyReleased(this::handleKeyBoard);
 
-    public String displayStats() {
-        //TODO
-        return null;
+        buttons = new ArrayList<>(Arrays.asList(Q, W, E, R, T, Y, U, I, O, P, A,
+                S, D, F, G, H, J, K, L, Z, X, C, V, B, N, M));
+
+        List<Character> letters = new ArrayList<>(Arrays.asList('Q', 'W', 'E', 'R', 'T', 'Y',
+                'U', 'I', 'O', 'P', 'A', 'S', 'D', 'F', 'G', 'H', 'J', 'K', 'L', 'Z', 'X', 'C',
+                'V', 'B', 'N', 'M'));
+
+        for (int i = 0; i < letters.size(); i++) {
+            letterMap.put(letters.get(i), buttons.get(i));
+        }
+
+        textFields[0] = new TextField[]{firstOne, firstTwo, firstThree, firstFour, firstFive};
+        textFields[1] = new TextField[]{secondOne, secondTwo, secondThree, secondFour, secondFive};
+        textFields[2] = new TextField[]{thirdOne, thirdTwo, thirdThree, thirdFour, thirdFive};
+        textFields[3] = new TextField[]{fourthOne, fourthTwo, fourthThree, fourthFour, fourthFive};
+        textFields[4] = new TextField[]{fifthOne, fifthTwo, fifthThree, fifthFour, fifthFive};
+        textFields[5] = new TextField[]{sixthOne, sixthTwo, sixthThree, sixthFour, sixthFive};
+
+        for (TextField[] row : textFields) {
+            for (TextField field : row) {
+                field.setBackground(Background.fill(Color.LIGHTGRAY));
+            }
+        }
+        for (Button button : buttons) {
+            button.setBackground(Background.fill(Color.LIGHTGRAY));
+        }
+        enterButton.setBackground(Background.fill(Color.LIGHTGRAY));
+        backButton.setBackground(Background.fill(Color.LIGHTGRAY));
+        vocabList = new File("data", "wordle-official-1.txt");
+        wordGuessCounter = 0;
+        wordList = new ArrayList<>();
+        displayGuesses();
+        generateList(vocabList);
+        generateReferenceWord();
+
+        database = new Database();
+        User user = StartScreenController.user;
+
+        if(user instanceof Administrator) {
+            adminToolsButton.setVisible(true);
+        }
+
+        adminToolsButton.setOnAction(event -> {
+
+        });
     }
 
     @FXML
     private void handleButtonClick(ActionEvent event) {
+        if (currentPosition < numCol) {
+            Button clickedButton = (Button) event.getSource();
+            String letter = clickedButton.getText();
 
-        Button clickedButton = (Button) event.getSource();
-        String letter = clickedButton.getText();
+            addLetterToTextField(letter);
+        }
 
-        addLetterToTextField(letter);
     }
 
     private void addLetterToTextField(String letter) {
-        textFields[currentRow][currentPosition].setText(letter);
-        currentPosition++;
-        if (currentPosition > 4) {
-            currentPosition = 0;
-            currentRow++;
+        if (currentPosition < numCol) {
+            textFields[currentRow][currentPosition].setText(letter);
+            currentPosition++;
+        }
+    }
 
-            if (currentRow > 5) {
-                currentRow = 0;
+    @FXML
+    private void openWindow() {
+        UserStats.openWindows();
+    }
+
+    @FXML
+    private void handleEnterButtonClick() {
+        String guess = getWord().toUpperCase();
+        if(validateWord(guess)) {
+            String answer = referenceWord;
+            int[] colors = new int[]{0, 0, 0, 0, 0};
+            for (int i = 0; i < wordLength; i++) {
+                if (guess.charAt(i) == referenceWord.charAt(i)) {
+                    colors[i] = 2;
+                    answer = answer.substring(0, i) + " " + answer.substring(i + 1);
+                }
+            }
+            for (int i = 0; i < wordLength; i++) {
+                if (colors[i] == 0) {
+                    char letter = guess.charAt(i);
+                    if (answer.contains(String.valueOf(letter))) {
+                        colors[i] = 1;  // Yellow
+                        answer = answer.replaceFirst(String.valueOf(letter), " ");
+                    }
+                }
+            }
+            for(int i = 0; i < wordLength; i++) {
+                String letter = guess.substring(i, i + 1);
+                if(answer.contains(letter) && colors[i] == 0) {
+                    colors[i] = 1;
+                    answer = answer.replaceFirst(letter, " ");
+                }
+            }
+            for (int i = 0; i < wordLength; i++) {
+                if (colors[i] == 0) {
+                    textFields[currentRow][i].setBackground(Background.fill(Color.GRAY));
+                } else if (colors[i] == 1) {
+                    textFields[currentRow][i].setBackground(Background.fill(Color.YELLOW));
+                } else {
+                    textFields[currentRow][i].setBackground(Background.fill(Color.GREEN));
+                }
+            }
+            flipAnimation(textFields[currentRow]);
+            usedLetters(guess, colors);
+            setWord(guess);
+            wordGuessCounter++;
+            currentRow++;
+            currentPosition = 0;
+            if (guess.equals(referenceWord)) {
+                winAndReset();
+            }
+            if (currentRow == 6) {
+                loseAndReset();
+            }
+            database.addWord(guess);
+            database.getMostCommonGuessedWords();
+        } else if (guess.length() < 5) {
+            wrongAnimation(textFields[currentRow]);
+            showInvalidLengthPopup();
+            resetLine();
+        } else {
+            wrongAnimation(textFields[currentRow]);
+            showInvalidWordPopup();
+            resetLine();
+        }
+    }
+
+    private void handleKeyBoard(KeyEvent event) {
+        KeyCode keyCode = event.getCode();
+
+        switch (keyCode) {
+            case ENTER -> handleEnterButtonClick();
+            case BACK_SPACE -> handleBackButtonClick();
+            default -> {
+                String letter = event.getCode().getChar();
+                if (letter.matches("[a-zA-Z]") && currentPosition < 5) {
+                    System.out.println(letter);
+                    addLetterToTextField(letter);
+                }
             }
         }
-
     }
-    @FXML
-    private void handleEnterButtonClick(ActionEvent event) {
-        String guess = getWord();
-        if(validateWord(guess)) {
-            setWord(guess);
-        } else {
-            showInvalidWordPopup();
+
+    private void resetLine() {
+        for (TextField textField : textFields[currentRow]) {
+            textField.setText("");
         }
-
+        currentPosition = 0;
     }
+
     private void showInvalidWordPopup() {
-        Alert alert = new Alert(Alert.AlertType.ERROR);
-        alert.setTitle("Invalid Word");
-        alert.setHeaderText(null);
-        alert.setContentText("The word you entered is not valid. Please try again.");
-        alert.showAndWait();
-    }
-    @FXML
-    private void handleBackButtonClick(ActionEvent event) {
-        //TODO
+        Label popUpLabel = new Label("NOT IN WORD LIST");
+        popUpLabel.setTextFill(Color.BLACK); // Set text color
+        popUpLabel.setStyle("-fx-font-family: 'Arial'; -fx-font-weight: bold; -fx-font-size: 13px; " +
+                "-fx-background-color: LIGHTGRAY; -fx-padding: 10;");
+        StackPane popUpPane = new StackPane(popUpLabel);
+        Scene popUpScene = new Scene(popUpPane, 150, 50);
+        Stage popUpStage = new Stage();
+        popUpStage.setX(557);
+        popUpStage.setY(100);
+        popUpStage.setScene(popUpScene);
+        popUpStage.show();
+        PauseTransition pause = new PauseTransition(Duration.seconds(1.5));
+        pause.setOnFinished(event -> popUpStage.close());
+        pause.play();
     }
 
+    private void showInvalidLengthPopup() {
+        Label popUpLabel = new Label("NOT ENOUGH LETTERS");
+        popUpLabel.setTextFill(Color.BLACK); // Set text color
+        popUpLabel.setStyle("-fx-font-family: 'Arial'; -fx-font-weight: bold; -fx-font-size: 13px; " +
+                "-fx-background-color: LIGHTGRAY; -fx-padding: 10;");
+        StackPane popUpPane = new StackPane(popUpLabel);
+        Scene popUpScene = new Scene(popUpPane, 190, 50);
+        Stage popUpStage = new Stage();
+        popUpStage.setX(540);
+        popUpStage.setY(100);
+        popUpStage.setScene(popUpScene);
+        popUpStage.show();
+        PauseTransition pause = new PauseTransition(Duration.seconds(1.5));
+        pause.setOnFinished(event -> popUpStage.close());
+        pause.play();
+    }
+
+    @FXML
+    private void handleBackButtonClick() {
+        if (currentPosition > 0) {
+            currentPosition--;
+            textFields[currentRow][currentPosition].setText("");
+        }
+    }
+
+    /**
+     * Generates the List of possible words in the provided Dictionary
+     *
+     * @param vocabList File path of the Dictionary
+     */
+    private void generateList(File vocabList) {
+        try (Scanner reader = new Scanner(vocabList)) {
+            while (reader.hasNextLine()) {
+                String line = reader.nextLine();
+                line = line.toUpperCase();
+                if (!line.isEmpty()) {
+                    wordList.add(line);
+                }
+            }
+        } catch (FileNotFoundException e) {
+            System.out.println("File Not Found");
+        }
+    }
+
+    /**
+     * Generates a word for the Wordle round
+     */
+    private void generateReferenceWord() {
+        Random random = new Random();
+        int randomNumber = random.nextInt(wordList.size());
+        referenceWord = wordList.get(randomNumber);
+        System.out.println(referenceWord);
+    }
+
+    /**
+     * Gets the letters from the Guess and turns it into a word
+     * @return the word from the User's guess
+     */
     public String getWord() {
-        String textOne = firstOne.getText();
-        String textTwo = firstTwo.getText();
-        String textThree = firstThree.getText();
-        String textFour = firstFour.getText();
-        String textFive = firstFive.getText();
-        String guess = textOne + textTwo + textThree + textFour + textFive;
+        String guess = "";
+        for (int i = 0; i < wordLength; i++) {
+            guess += textFields[wordGuessCounter][i].getText();
+        }
         return guess;
     }
 
+    /**
+     * Sets the word
+     * @param word word to be set
+     */
     public void setWord(String word) {
-        firstOne.setText(word.substring(0, 1));
-        firstTwo.setText(word.substring(1, 2));
-        firstThree.setText(word.substring(2, 3));
-        firstFour.setText(word.substring(3, 4));
-        firstFive.setText(word.substring(4, 5));
+        for (int i = 0; i < wordLength; i++) {
+            textFields[wordGuessCounter][i].setText(word.substring(i, i + 1));
+        }
     }
 
-    public void usedLetter(String letter) {
-        //TODO
+    /**
+     * Shows the letters associated to the reference word
+     * @param word word guessed by the User
+     */
+    public void usedLetters(String word, int[] colors) {
+        for (int i = 0; i < wordLength; i++) {
+            char letter = word.charAt(i);
+            Button button = letterMap.get(letter);
+            Background currentBackground = button.getBackground();
+            Color currentColor = null;
+            if (currentBackground != null && currentBackground.getFills().size() > 0) {
+                currentColor = (Color) currentBackground.getFills().get(0).getFill();
+            }
+
+            if (colors[i] == 2) {
+                button.setBackground(Background.fill(Color.GREEN));
+            } else if (colors[i] == 1 && currentColor != Color.GREEN) {
+                button.setBackground(Background.fill(Color.YELLOW));
+            } else if (colors[i] == 0 && currentColor != Color.GREEN && currentColor != Color.YELLOW) {
+                button.setBackground(Background.fill(Color.GRAY));
+            }
+        }
     }
 
+    /**
+     * Validates that the word exists
+     *
+     * @param word Word guessed by User
+     * @return true if the word exists
+     */
     public boolean validateWord(String word) {
-        if(isInList(word, vocabList)) {
+        if (isInList(word)) {
+            guessCounter++;
+            displayGuesses();
             return true;
         }
         return false;
     }
 
-    public boolean isInList(String word, File vocabList) {
-        //TODO
-        return false;
+    /**
+     * Displays the number of Guesses
+     */
+    public void displayGuesses() {
+        guessDisplay.setText(String.valueOf(guessCounter));
+    }
+
+    /**
+     * Verifies that the word exists
+     *
+     * @param guessedWord word guessed by user
+     * @return true if word exists in the list
+     */
+    public boolean isInList(String guessedWord) {
+        return wordList.contains(guessedWord);
+    }
+
+    /**
+     * Winner Method
+     * Called when correct guess has been made
+     * Displays A Winner Window
+     * Resets the Game
+     */
+    public void winAndReset() {
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle("Congratulations!");
+        alert.setHeaderText(null);
+        String message = "You guessed the word correctly!\n" +
+                "Play again?";
+        Label content = new Label(message);
+        content.setStyle("-fx-font-family: 'Arial'; -fx-font-size: 14px; -fx-font-weight: bold;");
+        alert.getDialogPane().setContent(content);
+        alert.showAndWait();
+        UserStats stats = UserStats.getInstance();
+        stats.calculateAverage(guessCounter);
+        reset();
+    }
+
+    /**
+     * Lose Method
+     * Called when all 6 guesses have been made
+     * Displays A Loser Window
+     * Resets the Game
+     */
+    public void loseAndReset() {
+        Alert alert = new Alert(Alert.AlertType.WARNING);
+        alert.setTitle("You Lost!");
+        alert.setHeaderText(null);
+        String message = "The word was " + referenceWord + ". \n" +
+                "Play again?";
+        Label content = new Label(message);
+        content.setStyle("-fx-font-family: 'Arial'; -fx-font-size: 14px; -fx-font-weight: bold;");
+        alert.getDialogPane().setContent(content);
+
+        alert.showAndWait();
+        reset();
+    }
+
+    /**
+     * Resets the Wordle Game
+     */
+    public void reset() {
+        for (TextField[] row : textFields) {
+            for (TextField field : row) {
+                field.setText("");
+            }
+        }
+        for (Button button : buttons) {
+            button.setBackground(Background.fill(Color.LIGHTGRAY));
+        }
+
+        currentPosition = 0;
+        currentRow = 0;
+        guessCounter = 0;
+        displayGuesses();
+        initialize();
+    }
+    public void wrongAnimation(TextField[] row) {
+        for (TextField textField : row) {
+            TranslateTransition shake = new TranslateTransition(Duration.millis(50), textField);
+            shake.setByX(10);
+            shake.setCycleCount(6);
+            shake.setAutoReverse(true);
+            shake.play();
+        }
+    }
+
+    public void flipAnimation(TextField[] row) {
+        Timeline timeline = new Timeline();
+        double delay = 0;
+        for (TextField textField : row) {
+            RotateTransition rotateTransition = new RotateTransition();
+            rotateTransition.setNode(textField);
+            rotateTransition.setByAngle(360);
+            rotateTransition.setAxis(javafx.geometry.Point3D.ZERO.add(1, 0, 0));
+            rotateTransition.setCycleCount(1);
+            rotateTransition.setDuration(Duration.seconds(0.7));
+            rotateTransition.setAutoReverse(false);
+
+            KeyFrame keyFrame = new KeyFrame(Duration.seconds(delay), e -> rotateTransition.play());
+            timeline.getKeyFrames().add(keyFrame);
+            delay += 0.2;
+        }
+        timeline.play();
     }
 }
