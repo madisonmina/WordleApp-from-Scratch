@@ -7,12 +7,15 @@ import java.util.HashMap;
  * @created 13-Feb-2025 11:13:59 AM
  */
 public class Database {
-
+	private final char[] alphabet = "abcdefghijklmnopqrstuvwxyz".toCharArray();
 	private File vocabFile = new File("data/wordle-official-1.txt");
 	private final HashMap<String, Integer> guessedWords;
+	private HashMap<Character, Integer> guessedLetters;
 
 	public Database() {
 		guessedWords = new HashMap<>();
+		guessedLetters = new HashMap<>();
+		initializeEmptyLetterTracking();
 	}
 
 	public File getFile() {
@@ -30,6 +33,25 @@ public class Database {
 			guessedWords.put(word, 1);
 		}
 	}
+
+	public void updateLetters(String word) {
+		for (int i = 0; i < word.length(); i++) {
+			guessedLetters.replace(word.charAt(i), guessedLetters.get(word.charAt(i)) + 1);
+		}
+		//Checking if update was successful
+		System.out.println(guessedLetters.entrySet());
+	}
+
+	/**
+	 * Create and return an empty HashMap with letter usage details being at zero. Ideal
+	 * for creating a new user or resetting data from a pre-existing user.
+	 */
+	private void initializeEmptyLetterTracking() {
+		for (char letter : alphabet) {
+			guessedLetters.put(Character.toUpperCase(letter), 0);
+		}
+	}
+
 
 	public String getMostCommonGuessedWords() {
 		if(guessedWords.isEmpty()) {
