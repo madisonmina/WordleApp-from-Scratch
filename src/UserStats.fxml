@@ -8,9 +8,9 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="325.0" prefWidth="277.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="UserStats">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="325.0" prefWidth="469.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="UserStats">
    <children>
-      <VBox alignment="CENTER" layoutX="-1.0" layoutY="1.0" prefHeight="325.0" prefWidth="277.0" style="-fx-background-color: white;">
+      <VBox alignment="CENTER" layoutX="-1.0" layoutY="1.0" prefHeight="325.0" prefWidth="467.0" style="-fx-background-color: white;">
          <children>
             <Label alignment="CENTER" contentDisplay="CENTER" prefHeight="54.0" prefWidth="219.0" style="-fx-background-color: white;" text="USER STATS" textAlignment="CENTER">
                <font>
