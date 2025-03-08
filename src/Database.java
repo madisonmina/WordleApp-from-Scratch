@@ -1,4 +1,5 @@
 import java.io.File;
+import java.util.ArrayList;
 import java.util.HashMap;
 
 /**
@@ -9,10 +10,15 @@ import java.util.HashMap;
 public class Database {
 
 	private File vocabFile = new File("data/wordle-official-1.txt");
-	private final HashMap<String, Integer> guessedWords;
+	private final HashMap<String, Integer> guessedWords = new HashMap<>();
+	private final HashMap<Character, Integer> guessedLetters = new HashMap<>();
 
-	public Database() {
-		guessedWords = new HashMap<>();
+
+	public HashMap<String, Integer> getGuessedWords() {
+		return guessedWords;
+	}
+	public HashMap<Character, Integer> getGuessedLetters() {
+		return guessedLetters;
 	}
 
 	public File getFile() {
@@ -29,18 +35,48 @@ public class Database {
 		} else {
 			guessedWords.put(word, 1);
 		}
+		addLetters(word);
+		System.out.println(guessedWords);
+	}
+
+	public void addLetters(String word) {
+		for(int i = 0; i < word.length(); i++) {
+			char letter = word.charAt(i);
+			if (guessedLetters.containsKey(letter)) {
+				guessedLetters.put(letter, guessedLetters.get(letter) + 1);
+			} else {
+				guessedLetters.put(letter, 1);
+			}
+		}
+		System.out.println(guessedLetters);
 	}
 
 	public String getMostCommonGuessedWords() {
+		String mostCommonWord;
 		if(guessedWords.isEmpty()) {
-			return "No guesses have been recorded";
-		}
-		String mostCommonWord = guessedWords.keySet().iterator().next();
-		for(String word : guessedWords.keySet()) {
-			if(guessedWords.get(word) > guessedWords.get(mostCommonWord)) {
-				mostCommonWord = word;
+			mostCommonWord = "null";
+		} else {
+			mostCommonWord = guessedWords.keySet().iterator().next();
+			for (String word : guessedWords.keySet()) {
+				if (guessedWords.get(word) > guessedWords.get(mostCommonWord)) {
+					mostCommonWord = word;
+				}
 			}
 		}
 		return mostCommonWord;
+	}
+	public char getMostCommonGuessedLetter() {
+		char mostCommonLetter;
+		if(guessedLetters.isEmpty()) {
+			mostCommonLetter = '#';
+		} else {
+			mostCommonLetter = guessedLetters.keySet().iterator().next();
+			for(char letter : guessedLetters.keySet()) {
+				if(guessedLetters.get(letter) > guessedLetters.get(mostCommonLetter)) {
+					mostCommonLetter = letter;
+				}
+			}
+		}
+		return mostCommonLetter;
 	}
 }
