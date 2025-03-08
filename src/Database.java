@@ -10,10 +10,14 @@ import java.util.HashMap;
 public class Database {
 
 	private File vocabFile = new File("data/wordle-official-1.txt");
-	private final HashMap<String, Integer> guessedWords = new HashMap<>();
-	private final HashMap<Character, Integer> guessedLetters = new HashMap<>();
+	private final HashMap<String, Integer> guessedWords;
+	private final HashMap<Character, Integer> guessedLetters;
 
 
+	public Database() {
+		guessedWords = new HashMap<>();
+		guessedLetters = new HashMap<>();
+	}
 	public HashMap<String, Integer> getGuessedWords() {
 		return guessedWords;
 	}

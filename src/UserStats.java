@@ -27,7 +27,7 @@ public class UserStats {
 	private final char[] alphabet = "abcdefghijklmnopqrstuvwxyz".toCharArray();
 	private HashMap<Character, Integer> letterUsage;
 	static ArrayList<Integer> guess = new ArrayList<>();
-	private Database database = new Database();
+	private Database database;
 
 	@FXML private Label avgGuesses;
 	@FXML private Label mostLetters;
@@ -38,9 +38,11 @@ public class UserStats {
 
 	@FXML
 	public void initialize() {
+		database = new Database();
 		updateAverageLabel();
 		updateMostCommonWords();
 		updateMostCommonLetter();
+
 
 	}
 
