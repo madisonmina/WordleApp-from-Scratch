@@ -41,7 +41,6 @@ public class WordleApp {
     private User user;
     private int wordGuessCounter;
     private int wordLength = 5;
-    private Database database = new Database();
     private File vocabList;
     private Stage statStage;
     private List<String> wordList;
@@ -80,6 +79,7 @@ public class WordleApp {
     private final TextField[][] textFields = new TextField[numRow][numCol];
 
     private final HashMap<Character, Button> letterMap = new HashMap<>();
+    private final Database database = new Database();
 
     private int currentRow = 0;
     private int currentPosition = 0;
@@ -122,6 +122,7 @@ public class WordleApp {
         displayGuesses();
         generateList(vocabList);
         generateReferenceWord();
+
         User user = StartScreenController.user;
 
         if(user instanceof Administrator) {
@@ -206,8 +207,8 @@ public class WordleApp {
                 loseAndReset();
             }
             database.addWord(guess);
-            database.updateLetters(guess);
             database.getMostCommonGuessedWords();
+            database.getMostCommonGuessedLetter();
         } else if (guess.length() < 5) {
             wrongAnimation(textFields[currentRow]);
             showInvalidLengthPopup();

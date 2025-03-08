@@ -1,4 +1,5 @@
 import java.io.File;
+import java.util.ArrayList;
 import java.util.HashMap;
 
 /**
@@ -7,15 +8,17 @@ import java.util.HashMap;
  * @created 13-Feb-2025 11:13:59 AM
  */
 public class Database {
-	private final char[] alphabet = "abcdefghijklmnopqrstuvwxyz".toCharArray();
-	private File vocabFile = new File("data/wordle-official-1.txt");
-	private final HashMap<String, Integer> guessedWords;
-	private HashMap<Character, Integer> guessedLetters;
 
-	public Database() {
-		guessedWords = new HashMap<>();
-		guessedLetters = new HashMap<>();
-		initializeEmptyLetterTracking();
+	private File vocabFile = new File("data/wordle-official-1.txt");
+	private final HashMap<String, Integer> guessedWords = new HashMap<>();
+	private final HashMap<Character, Integer> guessedLetters = new HashMap<>();
+
+
+	public HashMap<String, Integer> getGuessedWords() {
+		return guessedWords;
+	}
+	public HashMap<Character, Integer> getGuessedLetters() {
+		return guessedLetters;
 	}
 
 	public File getFile() {
@@ -32,38 +35,48 @@ public class Database {
 		} else {
 			guessedWords.put(word, 1);
 		}
-		System.out.println(guessedWords.entrySet());
+		addLetters(word);
+		System.out.println(guessedWords);
 	}
 
-	public void updateLetters(String word) {
-		for (int i = 0; i < word.length(); i++) {
-			guessedLetters.replace(word.charAt(i), guessedLetters.get(word.charAt(i)) + 1);
+	public void addLetters(String word) {
+		for(int i = 0; i < word.length(); i++) {
+			char letter = word.charAt(i);
+			if (guessedLetters.containsKey(letter)) {
+				guessedLetters.put(letter, guessedLetters.get(letter) + 1);
+			} else {
+				guessedLetters.put(letter, 1);
+			}
 		}
-		//Checking if update was successful
-		System.out.println(guessedLetters.entrySet());
+		System.out.println(guessedLetters);
 	}
-
-	/**
-	 * Create and return an empty HashMap with letter usage details being at zero. Ideal
-	 * for creating a new user or resetting data from a pre-existing user.
-	 */
-	private void initializeEmptyLetterTracking() {
-		for (char letter : alphabet) {
-			guessedLetters.put(Character.toUpperCase(letter), 0);
-		}
-	}
-
 
 	public String getMostCommonGuessedWords() {
+		String mostCommonWord;
 		if(guessedWords.isEmpty()) {
-			return "No guesses have been recorded";
-		}
-		String mostCommonWord = guessedWords.keySet().iterator().next();
-		for(String word : guessedWords.keySet()) {
-			if(guessedWords.get(word) > guessedWords.get(mostCommonWord)) {
-				mostCommonWord = word;
+			mostCommonWord = "null";
+		} else {
+			mostCommonWord = guessedWords.keySet().iterator().next();
+			for (String word : guessedWords.keySet()) {
+				if (guessedWords.get(word) > guessedWords.get(mostCommonWord)) {
+					mostCommonWord = word;
+				}
 			}
 		}
 		return mostCommonWord;
+	}
+	public char getMostCommonGuessedLetter() {
+		char mostCommonLetter;
+		if(guessedLetters.isEmpty()) {
+			mostCommonLetter = '#';
+		} else {
+			mostCommonLetter = guessedLetters.keySet().iterator().next();
+			for(char letter : guessedLetters.keySet()) {
+				if(guessedLetters.get(letter) > guessedLetters.get(mostCommonLetter)) {
+					mostCommonLetter = letter;
+				}
+			}
+		}
+		return mostCommonLetter;
 	}
 }
