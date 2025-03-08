@@ -32,6 +32,7 @@ public class Database {
 		} else {
 			guessedWords.put(word, 1);
 		}
+		System.out.println(guessedWords.entrySet());
 	}
 
 	public void updateLetters(String word) {
