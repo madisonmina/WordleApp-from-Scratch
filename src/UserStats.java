@@ -108,7 +108,6 @@ public class UserStats {
 	}
 
 	public void updateMostCommonWords() {
-
 		if (mostWords != null) {
 			mostWords.setText(String.valueOf(database.getTopThreeGuessedWords()));
 		}

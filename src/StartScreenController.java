@@ -27,8 +27,8 @@ import java.io.IOException;
 public class StartScreenController {
 
     private File userFile;
-    public static UserStats userStats;
     public static User user;
+    public static Database ultimaData = new Database();
 
     @FXML
     public Label loggedInAsLabel;
