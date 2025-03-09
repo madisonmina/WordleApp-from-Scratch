@@ -27,7 +27,7 @@ public class UserStats {
 	private final char[] alphabet = "abcdefghijklmnopqrstuvwxyz".toCharArray();
 	private HashMap<Character, Integer> letterUsage;
 	static ArrayList<Integer> guess = new ArrayList<>();
-	private Database database;
+	private static Database database;
 
 	@FXML private Label avgGuesses;
 	@FXML private Label mostLetters;
@@ -38,20 +38,22 @@ public class UserStats {
 
 	@FXML
 	public void initialize() {
-		database = new Database();
+		if (database == null) {
+			database = new Database(); // Initialize database if not set
+		}
 		updateAverageLabel();
 		updateMostCommonWords();
 		updateMostCommonLetter();
-
-
 	}
 
-	public static void openWindows() {
+	public static void openWindows(Database wordleDatabase) {
 		if (statStage != null) {
 			statStage.toFront(); // Bring it to front if already open
+			database = wordleDatabase;
 			return;
 		}
 		try {
+			database = wordleDatabase;
 			Parent stat = FXMLLoader.load(UserStats.class.getResource("UserStats.fxml"));
 			statStage = new Stage();
 			statStage.setTitle("Stats");
@@ -69,9 +71,14 @@ public class UserStats {
 			statStage = null; // Ensure reference is cleared
 		}
 	}
-	public UserStats(){
+	public UserStats(Database database){
+		letterUsage = new HashMap<>();
+		this.database = database;
+	}
+	public UserStats() {
 		letterUsage = new HashMap<>();
 	}
+
 
 	public void calculateAverage(int count) {
 		// Assuming guess is a static list that stores guesses per game
@@ -101,17 +108,17 @@ public class UserStats {
 	}
 
 	public void updateMostCommonWords() {
-		String list = String.valueOf(database.getGuessedWords());
-		String mostCommonWord = database.getMostCommonGuessedWords();
-		mostWords.setText(list);
 
-
+		if (mostWords != null) {
+			mostWords.setText(String.valueOf(database.getTopThreeGuessedWords()));
+		}
 	}
 	public void updateMostCommonLetter() {
-		String list2 = String.valueOf(database.getGuessedLetters());
-		char mostCommonLetter = database.getMostCommonGuessedLetter();
-		mostLetters.setText(list2);
+		if (mostLetters != null) {
+			mostLetters.setText(String.valueOf(database.getTopThreeGuessedLetters()));
+		}
 	}
+
 
 	/**
 	 * Reads in the user statistics such as their win streak, successful games, total games count,
@@ -148,10 +155,10 @@ public class UserStats {
 	}
 
 
-	public static UserStats getInstance() {
-		if (instance == null) {
-			instance = new UserStats();
-		}
+	public static UserStats getInstance(Database database) {
+		//if (instance == null) {
+			instance = new UserStats(database);
+		//}
 		return instance;
 	}
 

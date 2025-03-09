@@ -79,7 +79,8 @@ public class WordleApp {
     private final TextField[][] textFields = new TextField[numRow][numCol];
 
     private final HashMap<Character, Button> letterMap = new HashMap<>();
-    private final Database database = new Database();
+    private Database database = new Database();
+    private UserStats userStats = new UserStats(database);
 
     private int currentRow = 0;
     private int currentPosition = 0;
@@ -122,6 +123,8 @@ public class WordleApp {
         displayGuesses();
         generateList(vocabList);
         generateReferenceWord();
+        userStats.updateMostCommonWords();
+        userStats.updateMostCommonLetter();
 
         User user = StartScreenController.user;
 
@@ -154,7 +157,7 @@ public class WordleApp {
 
     @FXML
     private void openWindow() {
-        UserStats.openWindows();
+        UserStats.openWindows(database);
     }
 
     @FXML
@@ -207,8 +210,10 @@ public class WordleApp {
                 loseAndReset();
             }
             database.addWord(guess);
-            database.getMostCommonGuessedWords();
-            database.getMostCommonGuessedLetter();
+            database.getTopThreeGuessedLetters();
+            database.getTopThreeGuessedWords();
+            userStats.updateMostCommonLetter();
+            userStats.updateMostCommonWords();
         } else if (guess.length() < 5) {
             wrongAnimation(textFields[currentRow]);
             showInvalidLengthPopup();
@@ -408,7 +413,7 @@ public class WordleApp {
         content.setStyle("-fx-font-family: 'Arial'; -fx-font-size: 14px; -fx-font-weight: bold;");
         alert.getDialogPane().setContent(content);
         alert.showAndWait();
-        UserStats stats = UserStats.getInstance();
+        UserStats stats = UserStats.getInstance(database);
         stats.calculateAverage(guessCounter);
         reset();
     }
@@ -428,7 +433,6 @@ public class WordleApp {
         Label content = new Label(message);
         content.setStyle("-fx-font-family: 'Arial'; -fx-font-size: 14px; -fx-font-weight: bold;");
         alert.getDialogPane().setContent(content);
-
         alert.showAndWait();
         reset();
     }
