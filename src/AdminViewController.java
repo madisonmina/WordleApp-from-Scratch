@@ -4,6 +4,8 @@ import javafx.scene.control.Button;
 import javafx.scene.control.ListView;
 import javafx.scene.control.TextField;
 
+import java.util.List;
+
 public class AdminViewController {
     @FXML
     private ListView<String> adminMostGuessedLetters;
@@ -31,6 +33,8 @@ public class AdminViewController {
         }
         //Perhaps have everything done in initialize button like setting least/most used letters/words
         //Replace the "wordleUI.fxml" code line in the start screen fxml controller with "AdminViewWindow.fxml" to test
+
+        updateLabel(WordleApp.database.getTopThreeGuessedWords());
     }
 
     public void adminSubmitButton(ActionEvent actionEvent) {
@@ -39,6 +43,10 @@ public class AdminViewController {
 
     public void close(ActionEvent actionEvent) {
         //TODO
+    }
+
+    public void updateLabel(List<String> words) {
+        adminMostGuessedWords.getItems().addAll(words);
     }
 
 

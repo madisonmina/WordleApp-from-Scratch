@@ -79,7 +79,7 @@ public class WordleApp {
     private final TextField[][] textFields = new TextField[numRow][numCol];
 
     private final HashMap<Character, Button> letterMap = new HashMap<>();
-    private Database database = new Database();
+    public static Database database = new Database();
     private UserStats userStats = new UserStats(database);
 
     private int currentRow = 0;
@@ -133,7 +133,11 @@ public class WordleApp {
         }
 
         adminToolsButton.setOnAction(event -> {
-
+            try {
+                Administrator.loadTools();
+            } catch (Exception e) {
+                System.out.println("bruh");
+            }
         });
     }
 
