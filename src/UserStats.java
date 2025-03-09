@@ -156,6 +156,7 @@ public class UserStats {
 
 
 	public static UserStats getInstance(Database database) {
+		//TODO: we need to talk about the 3 different instances of UserStats (open window, constructer, here)
 		//if (instance == null) {
 			instance = new UserStats(database);
 		//}
