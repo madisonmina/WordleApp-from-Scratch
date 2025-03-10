@@ -54,6 +54,9 @@ public class AdminViewController {
             Integer value = entry.getValue();
             adminLeastGuessedLetters.getItems().add(key + " : "  + value);
         }
+        
+        adminMostGuessedWords.getItems().addAll(StartScreenController.ultimaData.getTopThreeGuessedWords());
+        adminLeastGuessedWords.getItems().addAll(StartScreenController.ultimaData.getBottomThreeGuessedWords());
     }
 
     public static void openWindows() {
