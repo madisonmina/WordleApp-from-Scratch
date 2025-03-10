@@ -14,6 +14,8 @@ import java.util.Map;
 import java.util.stream.Collectors;
 import java.util.LinkedHashMap;
 
+import java.util.List;
+
 public class AdminViewController {
 
     private static Stage adminView;
@@ -52,6 +54,9 @@ public class AdminViewController {
             Integer value = entry.getValue();
             adminLeastGuessedLetters.getItems().add(key + " : "  + value);
         }
+        
+        adminMostGuessedWords.getItems().addAll(StartScreenController.ultimaData.getTopThreeGuessedWords());
+        adminLeastGuessedWords.getItems().addAll(StartScreenController.ultimaData.getBottomThreeGuessedWords());
     }
 
     public static void openWindows() {

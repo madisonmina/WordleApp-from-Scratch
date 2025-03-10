@@ -6,7 +6,12 @@
  * Created 2/14/2025
  */
 
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.stage.Stage;
 import java.io.File;
+import java.io.IOException;
 
 /**
  * Course SWE2410-121
@@ -27,5 +32,15 @@ public class Administrator extends User {
     public File changeVocab(File vocabFile) {
         //TODO
         return null;
+    }
+
+    public static void loadTools() throws IOException {
+        Parent stat = FXMLLoader.load(UserStats.class.getResource("AdminViewWindow.fxml"));
+        final Stage[] statStage = {new Stage()};
+        statStage[0].setTitle("Admin Tools");
+        statStage[0].setScene(new Scene(stat));
+        statStage[0].setOnCloseRequest(e -> statStage[0] = null);
+        statStage[0].show();
+        statStage[0].toFront();
     }
 }

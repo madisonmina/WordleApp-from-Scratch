@@ -506,5 +506,4 @@ public class WordleApp {
         }
         timeline.play();
     }
-
 }
