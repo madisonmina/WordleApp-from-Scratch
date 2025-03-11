@@ -29,9 +29,7 @@ public class StartScreenController {
     private File userFile;
     public static UserStats userStats;
     public static User user;
-
-    @FXML
-    public Label loggedInAsLabel;
+    private WordleApp wordleApp;
 
     @FXML
     public Label loggedInAsLabel;
@@ -43,6 +41,9 @@ public class StartScreenController {
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
         stage.setScene(scene);
         stage.show();
+    }
+    public void setWordleApp(WordleApp wordleApp) {
+        this.wordleApp = wordleApp;
     }
 
     /**
@@ -72,19 +73,23 @@ public class StartScreenController {
 
             //'Submit' button functionality
             submitButton.setOnAction(_ -> {
-                userInput[0] = inputField.getText().trim();
-                userFile = new File("data", userInput[0] + ".txt");
+                String username = inputField.getText().trim();
+                if (username.isEmpty()) {
+                    errorLabel.setText("Username cannot be empty.");
+                    return;
+                }
+                userFile = new File("data", username + ".txt");
                 if (userFile.exists()) {
-                    loggedInAsLabel.setText("Logged in as '"  + userInput[0] + "'");
                     loggedInAsLabel.setStyle("-fx-font-family: 'Arial'; -fx-font-weight: bold; -fx-font-size: 13px; ");
+                    loggedInAsLabel.setText("Logged in as '" + username + "'");
                     login.close();
                 } else {
-                    errorLabel.setText("User does not exist");
+                    errorLabel.setText("User does not exist.");
                     errorLabel.setStyle("-fx-font-family: 'Arial'; -fx-font-weight: bold; -fx-font-size: 13px; ");
                 }
-
-                if(userInput[0].equals("admin")){
-                    user = new Administrator();
+                if ("admin".equals(username)) {
+                    Stage currentStage = (Stage) loggedInAsLabel.getScene().getWindow();
+                    user = new Administrator(currentStage, wordleApp);
                 }
             });
 
