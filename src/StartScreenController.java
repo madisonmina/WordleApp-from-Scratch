@@ -27,7 +27,8 @@ import java.io.IOException;
 public class StartScreenController {
 
     private File userFile;
-    public static UserStats userStats;
+    public static User user;
+    public static Database ultimaData = new Database();
 
     @FXML
     public Label loggedInAsLabel;
@@ -55,11 +56,15 @@ public class StartScreenController {
             vbox.setAlignment(Pos.CENTER);
             vbox.setPadding(new Insets(10));
             Label loginLabel = new Label("Enter your username: ");
+            loginLabel.setStyle("-fx-font-family: 'Arial'; -fx-font-weight: bold; -fx-font-size: 13px; ");
             loginLabel.setWrapText(true);
             TextField inputField = new TextField();
             inputField.setPromptText("Type here");
+            inputField.setStyle("-fx-font-family: 'Arial'; -fx-font-weight: bold; -fx-font-size: 13px; ");
             Button submitButton = new Button("Submit");
+            submitButton.setStyle("-fx-font-family: 'Arial'; -fx-font-weight: bold; -fx-font-size: 13px; ");
             Label errorLabel = new Label();
+            errorLabel.setStyle("-fx-font-family: 'Arial'; -fx-font-weight: bold; -fx-font-size: 13px; ");
             errorLabel.setTextFill(Color.RED);
 
             //'Submit' button functionality
@@ -67,16 +72,20 @@ public class StartScreenController {
                 userInput[0] = inputField.getText().trim();
                 userFile = new File("data", userInput[0] + ".txt");
                 if (userFile.exists()) {
-                    userStats = new UserStats();
-                    userStats.readPlayerStats(userFile);
                     loggedInAsLabel.setText("Logged in as '"  + userInput[0] + "'");
+                    loggedInAsLabel.setStyle("-fx-font-family: 'Arial'; -fx-font-weight: bold; -fx-font-size: 13px; ");
                     login.close();
                 } else {
                     errorLabel.setText("User does not exist");
+                    errorLabel.setStyle("-fx-font-family: 'Arial'; -fx-font-weight: bold; -fx-font-size: 13px; ");
+                }
+
+                if(userInput[0].equals("admin")){
+                    user = new Administrator();
                 }
             });
 
-            Scene scene = new Scene(vbox, 300, 150);
+            Scene scene = new Scene(vbox, 300, 300);
             vbox.getChildren().addAll(loginLabel, inputField, submitButton, errorLabel);
             login.setScene(scene);
             login.showAndWait();

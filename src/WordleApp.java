@@ -1,35 +1,28 @@
 /*
-* Course: SWE2710 - 121
-* Spring 2025
-* Wordle Project
-* Name: Madison Mina
-* Created: 2/5/2025
-*/
+ * Course: SWE2710 - 121
+ * Spring 2025
+ * Wordle Project
+ * Name: Group 5
+ * Created: 2/5/2025
+ */
 
 import javafx.animation.*;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
-import javafx.scene.control.Alert;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
-import javafx.scene.control.TextField;
-import javafx.scene.layout.Background;
+import javafx.scene.control.*;
+import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
-import javafx.scene.layout.StackPane;
-import javafx.scene.layout.VBox;
+import javafx.stage.Modality;
 import javafx.stage.Stage;
 import java.io.File;
 import javafx.util.Duration;
 import java.io.FileNotFoundException;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Random;
-import java.util.Scanner;
+import java.io.IOException;
+import java.util.*;
 
 /**
  * Wordle App
@@ -42,7 +35,6 @@ public class WordleApp {
     private User user;
     private int wordGuessCounter;
     private int wordLength = 5;
-    private Database database;
     private File vocabList;
     private Stage statStage;
     private List<String> wordList;
@@ -72,12 +64,17 @@ public class WordleApp {
     @FXML
     private Button returns, hintButton, tripleBarButton;
 
+    @FXML
+    private Button adminToolsButton;
+
     private final int numCol = 5;
     private final int numRow = 6;
     private List<Button> buttons;
     private final TextField[][] textFields = new TextField[numRow][numCol];
 
     private final HashMap<Character, Button> letterMap = new HashMap<>();
+    private Database database = new Database();
+    private UserStats userStats = new UserStats(database);
 
     private int currentRow = 0;
     private int currentPosition = 0;
@@ -120,16 +117,18 @@ public class WordleApp {
         displayGuesses();
         generateList(vocabList);
         generateReferenceWord();
-    }
+        userStats.updateMostCommonWords();
+        userStats.updateMostCommonLetter();
 
-    /**
-     * Displays Stats
-     *
-     * @return Stats of the User
-     */
-    public String displayStats() {
-        //TODO
-        return null;
+        User user = StartScreenController.user;
+
+        if(user instanceof Administrator) {
+            adminToolsButton.setVisible(true);
+        }
+
+        adminToolsButton.setOnAction(_ -> {
+                AdminViewController.openWindows();
+        });
     }
 
     @FXML
@@ -152,20 +151,57 @@ public class WordleApp {
 
     @FXML
     private void openWindow() {
-        UserStats.openWindows();
+        UserStats.openWindows(database);
+    }
+
+    @FXML
+    public void exitGame(ActionEvent actionEvent) {
+        //You can probably format it better... - Juan
+        Stage stage = (Stage) ((javafx.scene.Node) actionEvent.getSource()).getScene().getWindow();
+        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+        alert.initModality(Modality.WINDOW_MODAL);
+        alert.initOwner(stage);
+        alert.setTitle("Confirm Exit");
+        alert.setHeaderText("Are You Sure You Want to Exit?");
+        alert.setContentText("Confirm to log out and return to the start screen.");
+
+        Optional<ButtonType> result = alert.showAndWait();
+        if (result.isPresent() && result.get() == ButtonType.OK) {
+            try {
+                FXMLLoader loader = new FXMLLoader(getClass().getResource("wordleStartScreen.fxml"));
+                Scene startScene = new Scene(loader.load());
+                stage.setScene(startScene);
+            } catch (IOException e) {
+                System.out.println(e);
+            }
+        }
     }
 
     @FXML
     private void handleEnterButtonClick() {
         String guess = getWord().toUpperCase();
-
         if(validateWord(guess)) {
             String answer = referenceWord;
             int[] colors = new int[]{0, 0, 0, 0, 0};
             for (int i = 0; i < wordLength; i++) {
-                String letter = guess.substring(i, i + 1);
-                if (letter.equals(referenceWord.substring(i, i + 1))) {
+                if (guess.charAt(i) == referenceWord.charAt(i)) {
                     colors[i] = 2;
+                    answer = answer.substring(0, i) + " " + answer.substring(i + 1);
+                }
+            }
+            for (int i = 0; i < wordLength; i++) {
+                if (colors[i] == 0) {
+                    char letter = guess.charAt(i);
+                    if (answer.contains(String.valueOf(letter))) {
+                        colors[i] = 1;  // Yellow
+                        answer = answer.replaceFirst(String.valueOf(letter), " ");
+                    }
+                }
+            }
+            for(int i = 0; i < wordLength; i++) {
+                String letter = guess.substring(i, i + 1);
+                if(answer.contains(letter) && colors[i] == 0) {
+                    colors[i] = 1;
                     answer = answer.replaceFirst(letter, " ");
                 }
             }
@@ -190,6 +226,16 @@ public class WordleApp {
             if (currentRow == 6) {
                 loseAndReset();
             }
+            System.out.println("Current Player Data:");
+            database.addWord(guess);
+            database.getTopThreeGuessedLetters();
+            database.getTopThreeGuessedWords();
+            userStats.updateMostCommonLetter();
+            userStats.updateMostCommonWords();
+
+            System.out.println("Global Data:");
+            StartScreenController.ultimaData.addWord(guess);
+
         } else if (guess.length() < 5) {
             wrongAnimation(textFields[currentRow]);
             showInvalidLengthPopup();
@@ -297,7 +343,6 @@ public class WordleApp {
 
     /**
      * Gets the letters from the Guess and turns it into a word
-     *
      * @return the word from the User's guess
      */
     public String getWord() {
@@ -310,7 +355,6 @@ public class WordleApp {
 
     /**
      * Sets the word
-     *
      * @param word word to be set
      */
     public void setWord(String word) {
@@ -321,18 +365,24 @@ public class WordleApp {
 
     /**
      * Shows the letters associated to the reference word
-     *
      * @param word word guessed by the User
      */
     public void usedLetters(String word, int[] colors) {
         for (int i = 0; i < wordLength; i++) {
-            String letter = word.substring(i, i + 1);
-            if(colors[i] == 1) {
-                letterMap.get(letter.charAt(0)).setBackground(Background.fill(Color.YELLOW));
-            } else if (colors[i] == 2) {
-                letterMap.get(letter.charAt(0)).setBackground(Background.fill(Color.GREEN));
-            } else {
-                letterMap.get(letter.charAt(0)).setBackground(Background.fill(Color.GRAY));
+            char letter = word.charAt(i);
+            Button button = letterMap.get(letter);
+            Background currentBackground = button.getBackground();
+            Color currentColor = null;
+            if (currentBackground != null && currentBackground.getFills().size() > 0) {
+                currentColor = (Color) currentBackground.getFills().get(0).getFill();
+            }
+
+            if (colors[i] == 2) {
+                button.setBackground(Background.fill(Color.GREEN));
+            } else if (colors[i] == 1 && currentColor != Color.GREEN) {
+                button.setBackground(Background.fill(Color.YELLOW));
+            } else if (colors[i] == 0 && currentColor != Color.GREEN && currentColor != Color.YELLOW) {
+                button.setBackground(Background.fill(Color.GRAY));
             }
         }
     }
@@ -385,6 +435,8 @@ public class WordleApp {
         content.setStyle("-fx-font-family: 'Arial'; -fx-font-size: 14px; -fx-font-weight: bold;");
         alert.getDialogPane().setContent(content);
         alert.showAndWait();
+        UserStats stats = UserStats.getInstance(database);
+        stats.calculateAverage(guessCounter);
         reset();
     }
 
@@ -403,7 +455,6 @@ public class WordleApp {
         Label content = new Label(message);
         content.setStyle("-fx-font-family: 'Arial'; -fx-font-size: 14px; -fx-font-weight: bold;");
         alert.getDialogPane().setContent(content);
-
         alert.showAndWait();
         reset();
     }
@@ -438,24 +489,20 @@ public class WordleApp {
     }
 
     public void flipAnimation(TextField[] row) {
-        Timeline timeline = new Timeline();  // Timeline to control delays
-        double delay = 0;  // Initial delay
-
+        Timeline timeline = new Timeline();
+        double delay = 0;
         for (TextField textField : row) {
             RotateTransition rotateTransition = new RotateTransition();
             rotateTransition.setNode(textField);
-            rotateTransition.setByAngle(360);  // Flip 180 degrees on the X-axis
-            rotateTransition.setAxis(javafx.geometry.Point3D.ZERO.add(1, 0, 0));  // Rotate along the X-axis
-            rotateTransition.setCycleCount(1);  // Do it once
-            rotateTransition.setDuration(Duration.seconds(0.7));  // Duration of the flip
-            rotateTransition.setAutoReverse(false);  // No reverse motion
+            rotateTransition.setByAngle(360);
+            rotateTransition.setAxis(javafx.geometry.Point3D.ZERO.add(1, 0, 0));
+            rotateTransition.setCycleCount(1);
+            rotateTransition.setDuration(Duration.seconds(0.7));
+            rotateTransition.setAutoReverse(false);
 
-            // Add delay for each TextField
             KeyFrame keyFrame = new KeyFrame(Duration.seconds(delay), e -> rotateTransition.play());
             timeline.getKeyFrames().add(keyFrame);
-
-            // Increase delay for the next TextField
-            delay += 0.2;  // 0.5 second delay between flips
+            delay += 0.2;
         }
         timeline.play();
     }
