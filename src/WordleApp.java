@@ -69,7 +69,7 @@ public class WordleApp {
     @FXML private Label guessLabel, guessDisplay;
 
     @FXML
-    private Button returns, hintButton, tripleBarButton;
+    private Button returns, tripleBarButton;
 
     @FXML
     private Button adminToolsButton;
