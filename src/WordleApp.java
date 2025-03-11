@@ -9,26 +9,20 @@
 import javafx.animation.*;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.geometry.Insets;
+import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
-import javafx.scene.control.Alert;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
+import javafx.stage.Modality;
 import javafx.stage.Stage;
 import java.io.File;
 import javafx.util.Duration;
 import java.io.FileNotFoundException;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Random;
-import java.util.Scanner;
+import java.io.IOException;
+import java.util.*;
 
 /**
  * Wordle App
@@ -132,8 +126,8 @@ public class WordleApp {
             adminToolsButton.setVisible(true);
         }
 
-        adminToolsButton.setOnAction(event -> {
-
+        adminToolsButton.setOnAction(_ -> {
+                AdminViewController.openWindows();
         });
     }
 
@@ -158,6 +152,29 @@ public class WordleApp {
     @FXML
     private void openWindow() {
         UserStats.openWindows(database);
+    }
+
+    @FXML
+    public void exitGame(ActionEvent actionEvent) {
+        //You can probably format it better... - Juan
+        Stage stage = (Stage) ((javafx.scene.Node) actionEvent.getSource()).getScene().getWindow();
+        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+        alert.initModality(Modality.WINDOW_MODAL);
+        alert.initOwner(stage);
+        alert.setTitle("Confirm Exit");
+        alert.setHeaderText("Are You Sure You Want to Exit?");
+        alert.setContentText("Confirm to log out and return to the start screen.");
+
+        Optional<ButtonType> result = alert.showAndWait();
+        if (result.isPresent() && result.get() == ButtonType.OK) {
+            try {
+                FXMLLoader loader = new FXMLLoader(getClass().getResource("wordleStartScreen.fxml"));
+                Scene startScene = new Scene(loader.load());
+                stage.setScene(startScene);
+            } catch (IOException e) {
+                System.out.println(e);
+            }
+        }
     }
 
     @FXML
@@ -209,11 +226,16 @@ public class WordleApp {
             if (currentRow == 6) {
                 loseAndReset();
             }
+            System.out.println("Current Player Data:");
             database.addWord(guess);
             database.getTopThreeGuessedLetters();
             database.getTopThreeGuessedWords();
             userStats.updateMostCommonLetter();
             userStats.updateMostCommonWords();
+
+            System.out.println("Global Data:");
+            StartScreenController.ultimaData.addWord(guess);
+
         } else if (guess.length() < 5) {
             wrongAnimation(textFields[currentRow]);
             showInvalidLengthPopup();

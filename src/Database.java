@@ -1,8 +1,5 @@
 import java.io.File;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 import java.util.stream.Collectors;
 
 /**
@@ -58,6 +55,15 @@ public class Database {
 		return guessedWords.entrySet()
 				.stream()
 				.sorted((e1, e2) -> e2.getValue().compareTo(e1.getValue()))
+				.limit(3)
+				.map(Map.Entry::getKey)
+				.collect(Collectors.toList());
+	}
+
+	public List<String> getBottomThreeGuessedWords() {
+		return guessedWords.entrySet()
+				.stream()
+				.sorted(Map.Entry.comparingByValue())
 				.limit(3)
 				.map(Map.Entry::getKey)
 				.collect(Collectors.toList());

@@ -27,7 +27,6 @@ import java.io.IOException;
 public class StartScreenController {
 
     private File userFile;
-    public static UserStats userStats;
     public static User user;
     private WordleApp wordleApp;
 
