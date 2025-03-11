@@ -147,7 +147,6 @@ public class UserStats {
 				System.out.println(letterUsage.entrySet());
 				letterUsage.put(alphabet[i], amount);
 			}
-			reader.close();
 		} catch (IOException e) {
 			throw new RuntimeException(e);
 		}

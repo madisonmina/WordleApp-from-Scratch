@@ -506,4 +506,11 @@ public class WordleApp {
         }
         timeline.play();
     }
+    public File getVocabList() {
+        return vocabList;
+    }
+
+    public void setVocabList(File vocabList) {
+        this.vocabList = vocabList;
+    }
 }
