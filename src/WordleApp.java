@@ -128,9 +128,7 @@ public class WordleApp {
             adminToolsButton.setVisible(true);
         }
 
-        adminToolsButton.setOnAction(_ -> {
-                AdminViewController.openWindows();
-        });
+        adminToolsButton.setOnAction(_ -> AdminViewController.openWindows());
     }
 
     @FXML
@@ -180,6 +178,8 @@ public class WordleApp {
                 System.out.println(e);
             }
         }
+        //Reset any administrator privileges
+        StartScreenController.user = null;
     }
 
     @FXML
@@ -244,7 +244,6 @@ public class WordleApp {
 
             System.out.println("Global Data:");
             StartScreenController.ultimaData.addWord(guess);
-
         } else if (guess.length() < 5) {
             wrongAnimation(textFields[currentRow]);
             showInvalidLengthPopup();
