@@ -36,6 +36,9 @@ public class WordleApp {
     private static int guessCounter = 0;
     private int hintCounter = 2;
 
+    private List<Pair<Character, Integer>> consonants = new ArrayList<>();
+    private List<Pair<Character, Integer>> vowels = new ArrayList<>();
+
     @FXML
     private Button Q, W, E, R, T, Y, U, I, O, P, A, S, D, F, G, H, J, K, L, Z, X, C, V, B, N, M;
     private String referenceWord;
@@ -138,6 +141,8 @@ public class WordleApp {
         adminToolsButton.setOnAction(_ ->
                 AdminViewController.openWindows()
         );
+
+        generateLetterLists();
     }
 
     @FXML
@@ -321,25 +326,42 @@ public class WordleApp {
         }
     }
 
-    @FXML
-    private void hintButtonClicked() {
-        List<Pair<Character, Integer>> consonants = new ArrayList<>();
-        List<Pair<Character, Integer>> vowels = new ArrayList<>();
-
+    private void generateLetterLists() {
+        vowels = new ArrayList<>();
+        consonants = new ArrayList<>();
         char[] chars = referenceWord.toCharArray();
 
         for (int i = 0; i < chars.length; i++) {
             char character = Character.toUpperCase(chars[i]);
             Button letter = letterMap.get(character);
-            if (!letter.getBackground().equals(Background.fill(Color.GREEN))) {
+            if ("AEIOU".contains(letter.getText()) && !vowels.contains(new Pair<>(character, i+1))) {
+                vowels.add(new Pair<>(character, i+1));
+            } else if (!consonants.contains(new Pair<>(character, i+1))) {
+                consonants.add(new Pair<>(character, i+1));
+            }
+
+        }
+    }
+
+    private void updateLetterLists() {
+        char[] chars = referenceWord.toCharArray();
+
+        for (int i = 0; i < chars.length; i++) {
+            char character = Character.toUpperCase(chars[i]);
+            Button letter = letterMap.get(character);
+            if (letter.getBackground().equals(Background.fill(Color.GREEN))) {
                 if ("AEIOU".contains(letter.getText())) {
-                    vowels.add(new Pair<>(character, i+1));
+                    vowels.remove(new Pair<>(character, i+1));
                 } else {
-                    consonants.add(new Pair<>(character, i+1));
+                    consonants.remove(new Pair<>(character, i+1));
                 }
             }
         }
+    }
 
+    @FXML
+    private void hintButtonClicked() {
+        updateLetterLists();
         Stage hint = new Stage();
         hint.setWidth(300.0);
         hint.setHeight(300.0);
@@ -364,8 +386,8 @@ public class WordleApp {
         hintDisplay.setAlignment(Pos.CENTER);
 
         if (hintCounter > 0) {
-            consonant.setOnAction(_ -> getConsonant(hint, consonants, hintDisplay));
-            vowel.setOnAction(_ -> getVowel(hint, vowels, hintDisplay));
+            consonant.setOnAction(_ -> getConsonant(hint, hintDisplay));
+            vowel.setOnAction(_ -> getVowel(hint, hintDisplay));
         } else {
             String noMoreHints = "You have used up all of your hints for this round";
             Text noMoreHintsLeft = new Text(noMoreHints);
@@ -377,10 +399,17 @@ public class WordleApp {
 
     }
 
-    private void getConsonant(Stage hint, List<Pair<Character, Integer>> consonant, HBox hintDisplay) {
-        --hintCounter;
-        int rand = random.nextInt(consonant.size());
-        String consonantString = "The Consonant '" + consonant.get(rand).getKey() + "' is at index " + consonant.get(rand).getValue();
+    private void getConsonant(Stage hint, HBox hintDisplay) {
+        String consonantString;
+        if (!consonants.isEmpty()) {
+            --hintCounter;
+            int rand = random.nextInt(consonants.size());
+            consonantString = "The Consonant '" + consonants.get(rand).getKey() +
+                    "' is at index " + consonants.get(rand).getValue();
+            consonants.remove(rand);
+        } else {
+            consonantString = "There are no more consonants for this round";
+        }
 
         Text consonantText = new Text(consonantString);
         hintDisplay.getChildren().add(consonantText);
@@ -389,17 +418,23 @@ public class WordleApp {
         hint.show();
     }
 
-    private void getVowel(Stage hint, List<Pair<Character, Integer>> vowels, HBox hintDisplay) {
-        --hintCounter;
-        int rand = random.nextInt(vowels.size());
-        String vowelString = "The Vowel '" + vowels.get(rand).getKey() + "' is at index " + vowels.get(rand).getValue();
+    private void getVowel(Stage hint, HBox hintDisplay) {
+        String vowelString;
+        if (!vowels.isEmpty()) {
+            --hintCounter;
+            int rand = random.nextInt(vowels.size());
+            vowelString = "The Vowel '" + vowels.get(rand).getKey() +
+                    "' is at index " + vowels.get(rand).getValue();
+            vowels.remove(rand);
+        } else {
+            vowelString = "There are no more vowels for this round";
+        }
 
         Text vowelText = new Text(vowelString);
         hintDisplay.getChildren().add(vowelText);
         Scene vowelScene = new Scene(hintDisplay);
         hint.setScene(vowelScene);
         hint.show();
-
     }
 
 

@@ -23,6 +23,9 @@ public class Main extends Application {
         stage.setTitle("Wordle Game");
         stage.setScene(scene);
         stage.show();
+    }
 
+    public static void main(String[] args) {
+        launch(args);
     }
 }
