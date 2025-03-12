@@ -77,4 +77,13 @@ public class Database {
 				.map(Map.Entry::getKey)
 				.collect(Collectors.toList());
 	}
+	public List<Character> getBottomThreeGuessedLetters() {
+		return guessedLetters.entrySet()
+				.stream()
+				.sorted(Map.Entry.comparingByValue())
+				.limit(3)
+				.map(Map.Entry::getKey)
+				.collect(Collectors.toList());
+	}
+
 }
