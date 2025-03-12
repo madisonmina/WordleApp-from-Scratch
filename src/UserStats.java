@@ -42,15 +42,17 @@ public class UserStats {
     @FXML
     private Button returns;
 
-    @FXML
-    public void initialize() {
-        if (database == null) {
-            database = new Database(); // Initialize database if not set
-        }
-        updateAverageLabel();
-        updateMostCommonWords();
-        updateMostCommonLetter();
-    }
+	@FXML
+	public void initialize() {
+		if (database == null) {
+			database = new Database(); // Initialize database if not set
+		}
+		updateAverageLabel();
+		updateMostCommonWords();
+		updateMostCommonLetter();
+		updateLeastCommonWords();
+		updateLeastCommonLetter();
+	}
 
     public static void openWindows(Database wordleDatabase) {
         if (statStage != null) {
@@ -116,52 +118,59 @@ public class UserStats {
         }
     }
 
-    public void updateMostCommonWords() {
-        if (mostWords != null) {
-            mostWords.setText(String.valueOf(database.getTopThreeGuessedWords()));
-        }
-    }
+	public void updateMostCommonWords() {
+		if (mostWords != null) {
+			mostWords.setText(String.valueOf(database.getTopThreeGuessedWords()));
+		}
+	}
+	public void updateMostCommonLetter() {
+		if (mostLetters != null) {
+			mostLetters.setText(String.valueOf(database.getTopThreeGuessedLetters()));
+		}
+	}
+	public void updateLeastCommonWords() {
+		if (leastWords != null) {
+			leastWords.setText(String.valueOf(database.getBottomThreeGuessedWords()));
+		}
+	}
+	public void updateLeastCommonLetter() {
+		if (leastLetters != null) {
+			leastLetters.setText(String.valueOf(database.getBottomThreeGuessedLetters()));
+		}
+	}
 
-    public void updateMostCommonLetter() {
-        if (mostLetters != null) {
-            mostLetters.setText(String.valueOf(database.getTopThreeGuessedLetters()));
-        }
-    }
-
-
-    /**
-     * Reads in the user statistics such as their win streak, successful games, total games count,
-     * and the amount of times each letter was used from their dedicated .txt file.
-     * The files will for now be in the following format (as of 2/27 @ 5:00 pm)
-     * It is also entirely possible this format of data storing will be scrapped in favor of a more
-     * easy, convenient solution. Such as having user information start from zero everytime the
-     * application is started up. - Juan
-     * #
-     * STREAK NUMBER
-     * SUCCESSFUL GAMES
-     * TOTAL GAMES
-     * LETTER COUNT (e.g. 0 0 0 0 1 0 0 1 0 0 0 2 0 0 1 0 0 0 0 0 0 0 0 0 0 1. This represents a user having
-     * only typed in 1 (E), 1 (H), 2 (L)s, and 1 (O) [hello]).
-     *
-     * @param file the txt file to read from.
-     */
-    public void readPlayerStats(File file) {
-        try {
-            Scanner reader = new Scanner(file);
-            streakCounter = Integer.parseInt(reader.next());
-            successGames = Integer.parseInt(reader.next());
-            totalGames = Integer.parseInt(reader.next());
-            for (int i = 0; i < 26; i++) {
-                int amount = Integer.parseInt(reader.next());
-                letterUsage.put(Character.toUpperCase(alphabet[i]), amount);
-                System.out.println(letterUsage.entrySet());
-                letterUsage.put(alphabet[i], amount);
-            }
-            reader.close();
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-    }
+	/**
+	 * Reads in the user statistics such as their win streak, successful games, total games count,
+	 * and the amount of times each letter was used from their dedicated .txt file.
+	 * The files will for now be in the following format (as of 2/27 @ 5:00 pm)
+	 * It is also entirely possible this format of data storing will be scrapped in favor of a more
+	 * easy, convenient solution. Such as having user information start from zero everytime the
+	 * application is started up. - Juan
+	 * #
+	 * STREAK NUMBER
+	 * SUCCESSFUL GAMES
+	 * TOTAL GAMES
+	 * LETTER COUNT (e.g. 0 0 0 0 1 0 0 1 0 0 0 2 0 0 1 0 0 0 0 0 0 0 0 0 0 1. This represents a user having
+	 * only typed in 1 (E), 1 (H), 2 (L)s, and 1 (O) [hello]).
+	 *
+	 * @param file the txt file to read from.
+	 */
+	public void readPlayerStats(File file) {
+		try {
+			Scanner reader = new Scanner(file);
+			streakCounter = Integer.parseInt(reader.next());
+			successGames = Integer.parseInt(reader.next());
+			totalGames = Integer.parseInt(reader.next());
+			for (int i = 0; i < 26; i++) {
+				int amount = Integer.parseInt(reader.next());
+				letterUsage.put(Character.toUpperCase(alphabet[i]), amount);
+				System.out.println(letterUsage.entrySet());
+				letterUsage.put(alphabet[i], amount);
+			}
+		} catch (IOException e) {
+			throw new RuntimeException(e);
+		}
+	}
 
 
     public static UserStats getInstance(Database database) {

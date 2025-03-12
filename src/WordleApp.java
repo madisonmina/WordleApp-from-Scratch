@@ -131,6 +131,8 @@ public class WordleApp {
         generateReferenceWord();
         userStats.updateMostCommonWords();
         userStats.updateMostCommonLetter();
+        userStats.updateLeastCommonWords();
+        userStats.updateLeastCommonLetter();
 
         User user = StartScreenController.user;
 
@@ -170,15 +172,18 @@ public class WordleApp {
 
     @FXML
     public void exitGame(ActionEvent actionEvent) {
-        //You can probably format it better... - Juan
         Stage stage = (Stage) ((javafx.scene.Node) actionEvent.getSource()).getScene().getWindow();
         Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
         alert.initModality(Modality.WINDOW_MODAL);
         alert.initOwner(stage);
         alert.setTitle("Confirm Exit");
-        alert.setHeaderText("Are You Sure You Want to Exit?");
-        alert.setContentText("Confirm to log out and return to the start screen.");
-
+        alert.setHeaderText(null);
+        String message = "Are you sure you want to exit? \n" +
+                "Confirm to log out and \n" +
+                "return to the start screen.";
+        Label content = new Label(message);
+        content.setStyle("-fx-font-family: 'Arial'; -fx-font-size: 13px; -fx-font-weight: bold;");
+        alert.getDialogPane().setContent(content);
         Optional<ButtonType> result = alert.showAndWait();
         if (result.isPresent() && result.get() == ButtonType.OK) {
             try {
@@ -244,8 +249,12 @@ public class WordleApp {
             database.addWord(guess);
             database.getTopThreeGuessedLetters();
             database.getTopThreeGuessedWords();
-            userStats.updateMostCommonLetter();
+            database.getBottomThreeGuessedLetters();
+            database.getBottomThreeGuessedWords();
             userStats.updateMostCommonWords();
+            userStats.updateMostCommonLetter();
+            userStats.updateLeastCommonWords();
+            userStats.updateLeastCommonLetter();
 
             System.out.println("Global Data:");
             StartScreenController.ultimaData.addWord(guess);
@@ -632,5 +641,12 @@ public class WordleApp {
             delay += 0.2;
         }
         timeline.play();
+    }
+    public File getVocabList() {
+        return vocabList;
+    }
+
+    public void setVocabList(File vocabList) {
+        this.vocabList = vocabList;
     }
 }
