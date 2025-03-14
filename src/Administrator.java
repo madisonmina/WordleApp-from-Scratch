@@ -11,6 +11,8 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 import java.io.File;
+import java.io.IOException;
+
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 
@@ -40,7 +42,7 @@ public class Administrator extends User {
 
         File selectedFile = fileChooser.showOpenDialog(stage);
         if (selectedFile != null) {
-            wordleApp.setVocabList(new File(String.valueOf(selectedFile)));
+            wordleApp.changeVocab(selectedFile);
         }
     }
     public Administrator(Stage stage, WordleApp wordleApp) {

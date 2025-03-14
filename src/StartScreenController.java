@@ -29,6 +29,7 @@ public class StartScreenController {
     private File userFile;
     public static User user;
     private WordleApp wordleApp;
+    public static Database ultimaData = new Database();
 
     @FXML
     public Label loggedInAsLabel;
@@ -100,5 +101,4 @@ public class StartScreenController {
             throw new RuntimeException(e);
         }
     }
-
 }
