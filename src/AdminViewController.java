@@ -15,6 +15,8 @@ import java.util.stream.Collectors;
 import java.util.LinkedHashMap;
 
 public class AdminViewController {
+    WordleApp wordleApp = new WordleApp();
+    Stage stage = new Stage();
 
     private static Stage adminView;
     @FXML
@@ -59,6 +61,7 @@ public class AdminViewController {
 
         adminMostGuessedWords.getItems().addAll(StartScreenController.ultimaData.getTopThreeGuessedWords());
         adminLeastGuessedWords.getItems().addAll(StartScreenController.ultimaData.getBottomThreeGuessedWords());
+        vocabFileInput.setText(wordleApp.getVocab());
     }
 
     public static void openWindows() {
@@ -87,6 +90,9 @@ public class AdminViewController {
     }
 
     public void adminSubmitButton(ActionEvent actionEvent) {
+        Administrator vocabController = new Administrator(stage, wordleApp);
+        vocabController.changeVocab();
+        vocabFileInput.setText(wordleApp.getVocab());
     }
 
 

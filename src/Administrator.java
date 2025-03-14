@@ -42,7 +42,7 @@ public class Administrator extends User {
 
         File selectedFile = fileChooser.showOpenDialog(stage);
         if (selectedFile != null) {
-            wordleApp.setVocabList(new File(String.valueOf(selectedFile)));
+            wordleApp.changeVocab(selectedFile);
         }
     }
     public Administrator(Stage stage, WordleApp wordleApp) {

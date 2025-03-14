@@ -75,6 +75,7 @@ public class WordleApp {
     private final HashMap<Character, Button> letterMap = new HashMap<>();
     private Database database = new Database();
     private UserStats userStats = new UserStats(database);
+    private String vocab;
 
     private int currentRow = 0;
     private int currentPosition = 0;
@@ -111,6 +112,7 @@ public class WordleApp {
         }
         enterButton.setBackground(Background.fill(Color.LIGHTGRAY));
         backButton.setBackground(Background.fill(Color.LIGHTGRAY));
+        vocab = "wordle-official-1.txt";
         vocabList = new File("data", "wordle-official-1.txt");
         wordGuessCounter = 0;
         wordList = new ArrayList<>();
@@ -409,6 +411,24 @@ public class WordleApp {
         }
         return false;
     }
+    public void changeVocab(File newVocab) {
+        if (newVocab.exists() && newVocab.isFile()) {
+            this.vocabList = newVocab;
+            if (wordList == null) {
+                wordList = new ArrayList<>();
+            }
+            vocab = String.valueOf(newVocab.getName());
+            reloadVocabulary(newVocab);
+        } else {
+            System.out.println("Error: New vocabulary file not found.");
+        }
+    }
+    public void reloadVocabulary(File newVocabFile) {
+        wordList.clear();
+        vocabList = newVocabFile;
+        generateList(newVocabFile);
+        generateReferenceWord();
+    }
 
     /**
      * Displays the number of Guesses
@@ -521,4 +541,8 @@ public class WordleApp {
     public void setVocabList(File vocabList) {
         this.vocabList = vocabList;
     }
+
+    public String getVocab() {return vocab;}
+
+    public void setVocab(String vocab) {this.vocab = vocab;}
 }
