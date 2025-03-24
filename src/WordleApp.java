@@ -545,4 +545,61 @@ public class WordleApp {
     public String getVocab() {return vocab;}
 
     public void setVocab(String vocab) {this.vocab = vocab;}
+
+
+
+    /// JUNIT TEST METHODS ///
+
+
+
+    /**
+     * JUnit Test Method Created Solely for Generating a Vocab List.
+     * Removed of JavaFX elements
+     *
+     * @param vocabList File path of the Dictionary
+     */
+    public void generateListTestVer(File vocabList) {
+        wordList = new ArrayList<>();
+        try (Scanner reader = new Scanner(vocabList)) {
+            while (reader.hasNextLine()) {
+                String line = reader.nextLine();
+                line = line.toUpperCase();
+                if (!line.isEmpty()) {
+                    wordList.add(line);
+                }
+            }
+        } catch (FileNotFoundException e) {
+            System.out.println("File Not Found");
+        }
+    }
+
+    /**
+     * JUnit Test method that allows entering words without any of the JavaFX elements.
+     * @param word the word to enter
+     */
+    public void enterWordTestVer(String word) {
+        if(getGuessCounterTestVer() != 6) {
+            validateWordTestVer(word);
+        }
+    }
+
+    /**
+     * JUnit Test method that allows the retrieval of the guess counter
+     * @return the guess counter
+     */
+    public int getGuessCounterTestVer() {
+        return guessCounter;
+    }
+
+    /**
+     * JUnit Test method for validating whether a word exists in the dictionary or not.
+     * Removed of JavaFX elements
+     *
+     * @param word Word guessed by User
+     */
+    public void validateWordTestVer(String word) {
+        if (isInList(word)) {
+            guessCounter++;
+        }
+    }
 }
