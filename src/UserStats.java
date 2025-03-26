@@ -44,6 +44,8 @@ public class UserStats {
 		updateAverageLabel();
 		updateMostCommonWords();
 		updateMostCommonLetter();
+		updateLeastCommonWords();
+		updateLeastCommonLetter();
 	}
 
 	public static void openWindows(Database wordleDatabase) {
@@ -117,7 +119,16 @@ public class UserStats {
 			mostLetters.setText(String.valueOf(database.getTopThreeGuessedLetters()));
 		}
 	}
-
+	public void updateLeastCommonWords() {
+		if (leastWords != null) {
+			leastWords.setText(String.valueOf(database.getBottomThreeGuessedWords()));
+		}
+	}
+	public void updateLeastCommonLetter() {
+		if (leastLetters != null) {
+			leastLetters.setText(String.valueOf(database.getBottomThreeGuessedLetters()));
+		}
+	}
 
 	/**
 	 * Reads in the user statistics such as their win streak, successful games, total games count,
@@ -147,7 +158,6 @@ public class UserStats {
 				System.out.println(letterUsage.entrySet());
 				letterUsage.put(alphabet[i], amount);
 			}
-			reader.close();
 		} catch (IOException e) {
 			throw new RuntimeException(e);
 		}

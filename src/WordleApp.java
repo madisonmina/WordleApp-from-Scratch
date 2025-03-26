@@ -75,6 +75,7 @@ public class WordleApp {
     private final HashMap<Character, Button> letterMap = new HashMap<>();
     private Database database = new Database();
     private UserStats userStats = new UserStats(database);
+    private String vocab;
 
     private int currentRow = 0;
     private int currentPosition = 0;
@@ -111,6 +112,7 @@ public class WordleApp {
         }
         enterButton.setBackground(Background.fill(Color.LIGHTGRAY));
         backButton.setBackground(Background.fill(Color.LIGHTGRAY));
+        vocab = "wordle-official-1.txt";
         vocabList = new File("data", "wordle-official-1.txt");
         wordGuessCounter = 0;
         wordList = new ArrayList<>();
@@ -119,6 +121,8 @@ public class WordleApp {
         generateReferenceWord();
         userStats.updateMostCommonWords();
         userStats.updateMostCommonLetter();
+        userStats.updateLeastCommonWords();
+        userStats.updateLeastCommonLetter();
 
         User user = StartScreenController.user;
 
@@ -126,9 +130,7 @@ public class WordleApp {
             adminToolsButton.setVisible(true);
         }
 
-        adminToolsButton.setOnAction(_ -> {
-                AdminViewController.openWindows();
-        });
+        adminToolsButton.setOnAction(_ -> AdminViewController.openWindows());
     }
 
     @FXML
@@ -156,15 +158,18 @@ public class WordleApp {
 
     @FXML
     public void exitGame(ActionEvent actionEvent) {
-        //You can probably format it better... - Juan
         Stage stage = (Stage) ((javafx.scene.Node) actionEvent.getSource()).getScene().getWindow();
         Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
         alert.initModality(Modality.WINDOW_MODAL);
         alert.initOwner(stage);
         alert.setTitle("Confirm Exit");
-        alert.setHeaderText("Are You Sure You Want to Exit?");
-        alert.setContentText("Confirm to log out and return to the start screen.");
-
+        alert.setHeaderText(null);
+        String message = "Are you sure you want to exit? \n" +
+                "Confirm to log out and \n" +
+                "return to the start screen.";
+        Label content = new Label(message);
+        content.setStyle("-fx-font-family: 'Arial'; -fx-font-size: 13px; -fx-font-weight: bold;");
+        alert.getDialogPane().setContent(content);
         Optional<ButtonType> result = alert.showAndWait();
         if (result.isPresent() && result.get() == ButtonType.OK) {
             try {
@@ -175,6 +180,8 @@ public class WordleApp {
                 System.out.println(e);
             }
         }
+        //Reset any administrator privileges
+        StartScreenController.user = null;
     }
 
     @FXML
@@ -230,12 +237,15 @@ public class WordleApp {
             database.addWord(guess);
             database.getTopThreeGuessedLetters();
             database.getTopThreeGuessedWords();
-            userStats.updateMostCommonLetter();
+            database.getBottomThreeGuessedLetters();
+            database.getBottomThreeGuessedWords();
             userStats.updateMostCommonWords();
+            userStats.updateMostCommonLetter();
+            userStats.updateLeastCommonWords();
+            userStats.updateLeastCommonLetter();
 
             System.out.println("Global Data:");
             StartScreenController.ultimaData.addWord(guess);
-
         } else if (guess.length() < 5) {
             wrongAnimation(textFields[currentRow]);
             showInvalidLengthPopup();
@@ -401,6 +411,24 @@ public class WordleApp {
         }
         return false;
     }
+    public void changeVocab(File newVocab) {
+        if (newVocab.exists() && newVocab.isFile()) {
+            this.vocabList = newVocab;
+            if (wordList == null) {
+                wordList = new ArrayList<>();
+            }
+            vocab = String.valueOf(newVocab.getName());
+            reloadVocabulary(newVocab);
+        } else {
+            System.out.println("Error: New vocabulary file not found.");
+        }
+    }
+    public void reloadVocabulary(File newVocabFile) {
+        wordList.clear();
+        vocabList = newVocabFile;
+        generateList(newVocabFile);
+        generateReferenceWord();
+    }
 
     /**
      * Displays the number of Guesses
@@ -505,5 +533,73 @@ public class WordleApp {
             delay += 0.2;
         }
         timeline.play();
+    }
+    public File getVocabList() {
+        return vocabList;
+    }
+
+    public void setVocabList(File vocabList) {
+        this.vocabList = vocabList;
+    }
+
+    public String getVocab() {return vocab;}
+
+    public void setVocab(String vocab) {this.vocab = vocab;}
+
+
+
+    /// JUNIT TEST METHODS ///
+
+
+
+    /**
+     * JUnit Test Method Created Solely for Generating a Vocab List.
+     * Removed of JavaFX elements
+     *
+     * @param vocabList File path of the Dictionary
+     */
+    public void generateListTestVer(File vocabList) {
+        wordList = new ArrayList<>();
+        try (Scanner reader = new Scanner(vocabList)) {
+            while (reader.hasNextLine()) {
+                String line = reader.nextLine();
+                line = line.toUpperCase();
+                if (!line.isEmpty()) {
+                    wordList.add(line);
+                }
+            }
+        } catch (FileNotFoundException e) {
+            System.out.println("File Not Found");
+        }
+    }
+
+    /**
+     * JUnit Test method that allows entering words without any of the JavaFX elements.
+     * @param word the word to enter
+     */
+    public void enterWordTestVer(String word) {
+        if(getGuessCounterTestVer() != 6) {
+            validateWordTestVer(word);
+        }
+    }
+
+    /**
+     * JUnit Test method that allows the retrieval of the guess counter
+     * @return the guess counter
+     */
+    public int getGuessCounterTestVer() {
+        return guessCounter;
+    }
+
+    /**
+     * JUnit Test method for validating whether a word exists in the dictionary or not.
+     * Removed of JavaFX elements
+     *
+     * @param word Word guessed by User
+     */
+    public void validateWordTestVer(String word) {
+        if (isInList(word)) {
+            guessCounter++;
+        }
     }
 }
