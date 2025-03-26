@@ -328,6 +328,7 @@ public class WordleApp {
      * @param vocabList File path of the Dictionary
      */
     private void generateList(File vocabList) {
+        wordList.clear();
         try (Scanner reader = new Scanner(vocabList)) {
             while (reader.hasNextLine()) {
                 String line = reader.nextLine();
@@ -414,17 +415,14 @@ public class WordleApp {
     public void changeVocab(File newVocab) {
         if (newVocab.exists() && newVocab.isFile()) {
             this.vocabList = newVocab;
-            if (wordList == null) {
-                wordList = new ArrayList<>();
-            }
-            vocab = String.valueOf(newVocab.getName());
+            wordList = new ArrayList<>();
+            vocab = newVocab.getName();
             reloadVocabulary(newVocab);
         } else {
             System.out.println("Error: New vocabulary file not found.");
         }
     }
     public void reloadVocabulary(File newVocabFile) {
-        wordList.clear();
         vocabList = newVocabFile;
         generateList(newVocabFile);
         generateReferenceWord();
