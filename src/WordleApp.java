@@ -35,7 +35,11 @@ public class WordleApp {
     private User user;
     private int wordGuessCounter;
     private int wordLength = 5;
-    private File vocabList;
+
+    //Default file attributes
+    private static File vocabFile = new File("data", "wordle-official-1.txt");
+    private static String vocab = "wordle-official-1.txt";
+
     private Stage statStage;
     private List<String> wordList;
 
@@ -75,7 +79,6 @@ public class WordleApp {
     private final HashMap<Character, Button> letterMap = new HashMap<>();
     private Database database = new Database();
     private UserStats userStats = new UserStats(database);
-    private String vocab;
 
     private int currentRow = 0;
     private int currentPosition = 0;
@@ -112,13 +115,12 @@ public class WordleApp {
         }
         enterButton.setBackground(Background.fill(Color.LIGHTGRAY));
         backButton.setBackground(Background.fill(Color.LIGHTGRAY));
-        vocab = "wordle-official-1.txt";
-        vocabList = new File("data", "wordle-official-1.txt");
         wordGuessCounter = 0;
-        wordList = new ArrayList<>();
         displayGuesses();
-        generateList(vocabList);
-        generateReferenceWord();
+        System.out.println(vocabFile);
+        //update vocab file if changed. Also set the reference word
+        reloadVocabulary(vocabFile);
+
         userStats.updateMostCommonWords();
         userStats.updateMostCommonLetter();
         userStats.updateLeastCommonWords();
@@ -176,12 +178,12 @@ public class WordleApp {
                 FXMLLoader loader = new FXMLLoader(getClass().getResource("wordleStartScreen.fxml"));
                 Scene startScene = new Scene(loader.load());
                 stage.setScene(startScene);
+                StartScreenController.user = null;
+                adminToolsButton.setVisible(false);
             } catch (IOException e) {
                 System.out.println(e);
             }
         }
-        //Reset any administrator privileges
-        StartScreenController.user = null;
     }
 
     @FXML
@@ -322,25 +324,6 @@ public class WordleApp {
         }
     }
 
-    /**
-     * Generates the List of possible words in the provided Dictionary
-     *
-     * @param vocabList File path of the Dictionary
-     */
-    private void generateList(File vocabList) {
-        wordList.clear();
-        try (Scanner reader = new Scanner(vocabList)) {
-            while (reader.hasNextLine()) {
-                String line = reader.nextLine();
-                line = line.toUpperCase();
-                if (!line.isEmpty()) {
-                    wordList.add(line);
-                }
-            }
-        } catch (FileNotFoundException e) {
-            System.out.println("File Not Found");
-        }
-    }
 
     /**
      * Generates a word for the Wordle round
@@ -412,19 +395,41 @@ public class WordleApp {
         }
         return false;
     }
+
+    /**
+     * Generates the List of possible words in the provided Dictionary
+     *
+     * @param vocabList File path of the Dictionary
+     */
+    private void generateList(File vocabList) {
+        wordList.clear();
+        try (Scanner reader = new Scanner(vocabList)) {
+            while (reader.hasNextLine()) {
+                String line = reader.nextLine();
+                if(!(line.startsWith("#"))) {
+                    line = line.toUpperCase();
+                    if (!line.isEmpty()) {
+                        wordList.add(line);
+                    }
+                }
+            }
+        } catch (FileNotFoundException e) {
+            System.out.println("File Not Found");
+        }
+    }
+
     public void changeVocab(File newVocab) {
         if (newVocab.exists() && newVocab.isFile()) {
-            this.vocabList = newVocab;
-            wordList = new ArrayList<>();
+            vocabFile = newVocab;
             vocab = newVocab.getName();
-            reloadVocabulary(newVocab);
         } else {
             System.out.println("Error: New vocabulary file not found.");
         }
     }
     public void reloadVocabulary(File newVocabFile) {
-        vocabList = newVocabFile;
-        generateList(newVocabFile);
+        wordList = new ArrayList<>();
+        vocabFile = newVocabFile;
+        generateList(vocabFile);
         generateReferenceWord();
     }
 
@@ -532,17 +537,19 @@ public class WordleApp {
         }
         timeline.play();
     }
-    public File getVocabList() {
-        return vocabList;
+    public File getVocabFile() {
+        return vocabFile;
     }
 
-    public void setVocabList(File vocabList) {
-        this.vocabList = vocabList;
+    public void setVocabFile(File vocabFile) {
+        WordleApp.vocabFile = vocabFile;
     }
 
     public String getVocab() {return vocab;}
 
-    public void setVocab(String vocab) {this.vocab = vocab;}
+    public void setVocab(String vocab) {
+        WordleApp.vocab = vocab;
+    }
 
 
 
