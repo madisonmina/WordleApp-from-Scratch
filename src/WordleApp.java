@@ -62,11 +62,7 @@ public class WordleApp {
     @FXML
     private Button enterButton, backButton;
 
-    @FXML private Label avgGuesses, mostLetters, mostWords, leastLetters, leastWords;
-    @FXML private Label guessLabel, guessDisplay;
-
-    @FXML
-    private Button returns, hintButton, tripleBarButton;
+    @FXML private Label guessDisplay;
 
     @FXML
     private Button adminToolsButton;
@@ -130,9 +126,8 @@ public class WordleApp {
 
         if(user instanceof Administrator) {
             adminToolsButton.setVisible(true);
+            adminToolsButton.setOnAction(_ -> AdminViewController.openWindows());
         }
-
-        adminToolsButton.setOnAction(_ -> AdminViewController.openWindows());
     }
 
     @FXML
@@ -180,6 +175,7 @@ public class WordleApp {
                 stage.setScene(startScene);
                 StartScreenController.user = null;
                 adminToolsButton.setVisible(false);
+                userStats.resetGuess();
             } catch (IOException e) {
                 System.out.println(e);
             }
@@ -312,7 +308,7 @@ public class WordleApp {
         popUpStage.setScene(popUpScene);
         popUpStage.show();
         PauseTransition pause = new PauseTransition(Duration.seconds(1.5));
-        pause.setOnFinished(event -> popUpStage.close());
+        pause.setOnFinished(_ -> popUpStage.close());
         pause.play();
     }
 
