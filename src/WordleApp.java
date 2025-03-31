@@ -249,11 +249,9 @@ public class WordleApp {
         } else if (guess.length() < 5) {
             wrongAnimation(textFields[currentRow]);
             showInvalidLengthPopup();
-            resetLine();
         } else {
             wrongAnimation(textFields[currentRow]);
             showInvalidWordPopup();
-            resetLine();
         }
     }
 
@@ -334,12 +332,14 @@ public class WordleApp {
                 line = line.toUpperCase();
                 if (!line.isEmpty()) {
                     wordList.add(line);
+
                 }
             }
         } catch (FileNotFoundException e) {
             System.out.println("File Not Found");
         }
     }
+
 
     /**
      * Generates a word for the Wordle round
@@ -602,4 +602,5 @@ public class WordleApp {
             guessCounter++;
         }
     }
+
 }
