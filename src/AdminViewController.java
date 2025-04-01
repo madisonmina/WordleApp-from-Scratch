@@ -18,7 +18,7 @@ public class AdminViewController {
     WordleApp wordleApp = new WordleApp();
     Stage stage = new Stage();
 
-    private static Stage adminView;
+    static Stage adminView;
     @FXML
     private ListView<String> adminMostGuessedLetters;
     @FXML
