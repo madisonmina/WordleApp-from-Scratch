@@ -62,11 +62,7 @@ public class WordleApp {
     @FXML
     private Button enterButton, backButton;
 
-    @FXML private Label avgGuesses, mostLetters, mostWords, leastLetters, leastWords;
-    @FXML private Label guessLabel, guessDisplay;
-
-    @FXML
-    private Button returns, hintButton, tripleBarButton;
+    @FXML private Label guessDisplay;
 
     @FXML
     private Button adminToolsButton;
@@ -130,9 +126,8 @@ public class WordleApp {
 
         if(user instanceof Administrator) {
             adminToolsButton.setVisible(true);
+            adminToolsButton.setOnAction(_ -> AdminViewController.openWindows());
         }
-
-        adminToolsButton.setOnAction(_ -> AdminViewController.openWindows());
     }
 
     @FXML
@@ -180,6 +175,7 @@ public class WordleApp {
                 stage.setScene(startScene);
                 StartScreenController.user = null;
                 adminToolsButton.setVisible(false);
+                userStats.resetGuess();
             } catch (IOException e) {
                 System.out.println(e);
             }
@@ -251,11 +247,9 @@ public class WordleApp {
         } else if (guess.length() < 5) {
             wrongAnimation(textFields[currentRow]);
             showInvalidLengthPopup();
-            resetLine();
         } else {
             wrongAnimation(textFields[currentRow]);
             showInvalidWordPopup();
-            resetLine();
         }
     }
 
@@ -312,7 +306,7 @@ public class WordleApp {
         popUpStage.setScene(popUpScene);
         popUpStage.show();
         PauseTransition pause = new PauseTransition(Duration.seconds(1.5));
-        pause.setOnFinished(event -> popUpStage.close());
+        pause.setOnFinished(_ -> popUpStage.close());
         pause.play();
     }
 
@@ -321,6 +315,26 @@ public class WordleApp {
         if (currentPosition > 0) {
             currentPosition--;
             textFields[currentRow][currentPosition].setText("");
+        }
+    }
+
+    /**
+     * Generates the List of possible words in the provided Dictionary
+     *
+     * @param vocabList File path of the Dictionary
+     */
+    private void generateList(File vocabList) {
+        try (Scanner reader = new Scanner(vocabList)) {
+            while (reader.hasNextLine()) {
+                String line = reader.nextLine();
+                line = line.toUpperCase();
+                if (!line.isEmpty()) {
+                    wordList.add(line);
+
+                }
+            }
+        } catch (FileNotFoundException e) {
+            System.out.println("File Not Found");
         }
     }
 
@@ -394,28 +408,6 @@ public class WordleApp {
             return true;
         }
         return false;
-    }
-
-    /**
-     * Generates the List of possible words in the provided Dictionary
-     *
-     * @param vocabList File path of the Dictionary
-     */
-    private void generateList(File vocabList) {
-        wordList.clear();
-        try (Scanner reader = new Scanner(vocabList)) {
-            while (reader.hasNextLine()) {
-                String line = reader.nextLine();
-                if(!(line.startsWith("#"))) {
-                    line = line.toUpperCase();
-                    if (!line.isEmpty()) {
-                        wordList.add(line);
-                    }
-                }
-            }
-        } catch (FileNotFoundException e) {
-            System.out.println("File Not Found");
-        }
     }
 
     public void changeVocab(File newVocab) {
@@ -607,4 +599,5 @@ public class WordleApp {
             guessCounter++;
         }
     }
+
 }

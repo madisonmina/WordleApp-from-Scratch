@@ -26,7 +26,7 @@ public class UserStats {
 	private static Stage statStage;
 	private final char[] alphabet = "abcdefghijklmnopqrstuvwxyz".toCharArray();
 	private HashMap<Character, Integer> letterUsage;
-	static ArrayList<Integer> guess = new ArrayList<>();
+	private static ArrayList<Integer> guess = new ArrayList<>();
 	private static Database database;
 
 	@FXML private Label avgGuesses;
@@ -128,6 +128,10 @@ public class UserStats {
 		if (leastLetters != null) {
 			leastLetters.setText(String.valueOf(database.getBottomThreeGuessedLetters()));
 		}
+	}
+
+	public void resetGuess() {
+		guess = new ArrayList<>();
 	}
 
 	/**
