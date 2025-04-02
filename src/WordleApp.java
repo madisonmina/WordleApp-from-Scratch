@@ -79,7 +79,6 @@ public class WordleApp {
     private final HashMap<Character, Button> letterMap = new HashMap<>();
     private Database database = new Database();
     private UserStats userStats = new UserStats(database);
-    private String vocab;
 
     private int currentRow = 0;
     private int currentPosition = 0;
@@ -117,6 +116,7 @@ public class WordleApp {
         enterButton.setBackground(Background.fill(Color.LIGHTGRAY));
         backButton.setBackground(Background.fill(Color.LIGHTGRAY));
         wordGuessCounter = 0;
+        guessCounter = 0;
         displayGuesses();
         System.out.println(vocabFile);
         //update vocab file if changed. Also set the reference word
@@ -415,27 +415,6 @@ public class WordleApp {
         return false;
     }
 
-    /**
-     * Generates the List of possible words in the provided Dictionary
-     *
-     * @param vocabList File path of the Dictionary
-     */
-    private void generateList(File vocabList) {
-        wordList.clear();
-        try (Scanner reader = new Scanner(vocabList)) {
-            while (reader.hasNextLine()) {
-                String line = reader.nextLine();
-                if(!(line.startsWith("#"))) {
-                    line = line.toUpperCase();
-                    if (!line.isEmpty()) {
-                        wordList.add(line);
-                    }
-                }
-            }
-        } catch (FileNotFoundException e) {
-            System.out.println("File Not Found");
-        }
-    }
 
     public void changeVocab(File newVocab) {
         if (newVocab.exists() && newVocab.isFile()) {
