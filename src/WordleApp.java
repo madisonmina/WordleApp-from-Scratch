@@ -112,6 +112,7 @@ public class WordleApp {
         enterButton.setBackground(Background.fill(Color.LIGHTGRAY));
         backButton.setBackground(Background.fill(Color.LIGHTGRAY));
         wordGuessCounter = 0;
+        guessCounter = 0;
         displayGuesses();
         System.out.println(vocabFile);
         //update vocab file if changed. Also set the reference word
