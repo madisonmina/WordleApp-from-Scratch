@@ -28,6 +28,7 @@ public class StartScreenController {
 
     private File userFile;
     public static User user;
+    private WordleApp wordleApp;
     public static Database ultimaData = new Database();
     public static String USERNAME;
 
@@ -41,6 +42,9 @@ public class StartScreenController {
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
         stage.setScene(scene);
         stage.show();
+    }
+    public void setWordleApp(WordleApp wordleApp) {
+        this.wordleApp = wordleApp;
     }
 
     /**
@@ -70,13 +74,19 @@ public class StartScreenController {
 
             //'Submit' button functionality
             submitButton.setOnAction(_ -> {
-                userInput[0] = inputField.getText().trim();
-                userFile = new File("data", userInput[0] + ".txt");
+                String username = inputField.getText().trim();
+                if (username.isEmpty()) {
+                    errorLabel.setText("Username cannot be empty.");
+                    return;
+                }
+                userFile = new File("data", username + ".txt");
                 if (userFile.exists()) {
-                    loggedInAsLabel.setText("Logged in as '"  + userInput[0] + "'");
                     loggedInAsLabel.setStyle("-fx-font-family: 'Arial'; -fx-font-weight: bold; -fx-font-size: 13px; ");
+                    loggedInAsLabel.setText("Logged in as '" + username + "'");
                     login.close();
                 } else {
+                    errorLabel.setText("User does not exist.");
+                    errorLabel.setStyle("-fx-font-family: 'Arial'; -fx-font-weight: bold; -fx-font-size: 13px; ");
                     try {
                         File newFile = new File("data", userInput[0] + ".txt");
                         newFile.createNewFile();
@@ -87,9 +97,9 @@ public class StartScreenController {
                         e.printStackTrace();
                     }
                 }
-
-                if(userInput[0].equals("admin")){
-                    user = new Administrator();
+                if ("admin".equals(username)) {
+                    Stage currentStage = (Stage) loggedInAsLabel.getScene().getWindow();
+                    user = new Administrator(currentStage, wordleApp);
                 }
 
                 USERNAME = userInput[0];
@@ -104,5 +114,4 @@ public class StartScreenController {
             throw new RuntimeException(e);
         }
     }
-
 }

@@ -87,4 +87,57 @@ public class Database {
 	public List<Character> getBottomThreeGuessedLettersADMIN() {
 		return Arrays.stream(history.getLeastCommonLettersAdmin()).toList();
 	}
+	public List<Character> getBottomThreeGuessedLetters() {
+		return guessedLetters.entrySet()
+				.stream()
+				.sorted(Map.Entry.comparingByValue())
+				.limit(3)
+				.map(Map.Entry::getKey)
+				.collect(Collectors.toList());
+	}
+
+	/**
+	 * Finds and returns the top n elements within a given hashmap based on the value component
+	 * @param map the hashmap containing the key-value pairs
+	 * @param amount number of top elements to return from the hashmap
+	 * @param <K> the parameter type associated with each key. In this context, what game data we're reading,
+	 * 'String' for word data, 'Character' for letter data.
+	 * @return a LinkedHashMap that contains the top n elements based on their value component,
+	 * the hashmap is linked from highest value, to lowest value.
+	 */
+	public <K> LinkedHashMap<K, Integer> getTopNElements(Map<K, Integer> map, int amount) {
+		return map.entrySet()
+				.stream()
+				.sorted(Map.Entry.comparingByValue(Comparator.reverseOrder()))
+				.limit(amount)
+				.collect(Collectors.toMap(
+						Map.Entry::getKey,
+						Map.Entry::getValue,
+						(e1, _) -> e1,
+						LinkedHashMap::new
+				));
+	}
+
+	/**
+	 * Finds and returns the bottom n elements within a given hashmap based on the value component
+	 * @param map the hashmap containing the key-value pairs
+	 * @param amount number of top elements to return from the hashmap
+	 * @param <K> the parameter type associated with each key. In this context, what game data we're reading,
+	 * 'String' for word data, 'Character' for letter data.
+	 * @return a LinkedHashMap that contains the bottom n elements based on their value component,
+	 * the hashmap is linked from lowest value, to highest value.
+	 */
+	public <K> LinkedHashMap<K, Integer> getBottomNElements(Map<K, Integer> map, int amount) {
+		return map.entrySet()
+				.stream()
+				.sorted(Map.Entry.comparingByValue())
+				.limit(amount)
+				.collect(Collectors.toMap(
+						Map.Entry::getKey,
+						Map.Entry::getValue,
+						(e1, _) -> e1,
+						LinkedHashMap::new
+				));
+	}
+
 }

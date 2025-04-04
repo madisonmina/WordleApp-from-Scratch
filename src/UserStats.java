@@ -49,38 +49,41 @@ public class UserStats {
 		updateLeastCommonLetters();
 	}
 
-	public static void openWindows(Database wordleDatabase) {
-		if (statStage != null) {
-			statStage.toFront(); // Bring it to front if already open
-			database = wordleDatabase;
-			return;
-		}
-		try {
-			database = wordleDatabase;
-			Parent stat = FXMLLoader.load(UserStats.class.getResource("UserStats.fxml"));
-			statStage = new Stage();
-			statStage.setTitle("Stats");
-			statStage.setScene(new Scene(stat));
-			statStage.setOnCloseRequest(e -> statStage = null);
-			statStage.show();
-			statStage.toFront();
-		} catch (IOException e) {
-			e.printStackTrace();
-		}
-	}
-	public void close(){
-		if (statStage != null) {
-			statStage.close();
-			statStage = null; // Ensure reference is cleared
-		}
-	}
-	public UserStats(Database database){
-		letterUsage = new HashMap<>();
-		this.database = database;
-	}
-	public UserStats() {
-		letterUsage = new HashMap<>();
-	}
+    public static void openWindows(Database wordleDatabase) {
+        if (statStage != null) {
+            statStage.toFront(); // Bring it to front if already open
+            database = wordleDatabase;
+            return;
+        }
+        try {
+            database = wordleDatabase;
+            Parent stat = FXMLLoader.load(UserStats.class.getResource("UserStats.fxml"));
+            statStage = new Stage();
+            statStage.setTitle("Stats");
+            statStage.setScene(new Scene(stat));
+            statStage.setOnCloseRequest(e -> statStage = null);
+            statStage.show();
+            statStage.toFront();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public void close() {
+        if (statStage != null) {
+            statStage.close();
+            statStage = null; // Ensure reference is cleared
+        }
+    }
+
+    public UserStats(Database database) {
+        letterUsage = new HashMap<>();
+        this.database = database;
+    }
+
+    public UserStats() {
+        letterUsage = new HashMap<>();
+    }
 
 
 	public void calculateAverage(int count) {
@@ -114,7 +117,6 @@ public class UserStats {
 		if (mostWords != null) {
 			mostWords.setText(String.valueOf(database.getTopThreeGuessedWords()));
 		}
-
 	}
 	public void updateMostCommonLetter() {
 		if (mostLetters != null) {
@@ -171,23 +173,24 @@ public class UserStats {
 	}
 
 
-	public static UserStats getInstance(Database database) {
-		//TODO: we need to talk about the 3 different instances of UserStats (open window, constructer, here)
-		//if (instance == null) {
-			instance = new UserStats(database);
-		//}
-		return instance;
-	}
+    public static UserStats getInstance(Database database) {
+        //TODO: we need to talk about the 3 different instances of UserStats (open window, constructer, here)
+        //if (instance == null) {
+        instance = new UserStats(database);
+        //}
+        return instance;
+    }
 
-	/**
-	 * Updates the user's stats everytime a valid word is entered
-	 * @param word word that is entered by the user after a successful guess
-	 */
-	public void updateLetterStats(String word) {
-		for (int i = 0; i < word.length(); i++) {
-			letterUsage.replace(word.charAt(i), letterUsage.get(word.charAt(i)) + 1);
-		}
-		//Checking if update was successful
-		System.out.println(letterUsage.entrySet());
-	}
+    /**
+     * Updates the user's stats everytime a valid word is entered
+     *
+     * @param word word that is entered by the user after a successful guess
+     */
+    public void updateLetterStats(String word) {
+        for (int i = 0; i < word.length(); i++) {
+            letterUsage.replace(word.charAt(i), letterUsage.get(word.charAt(i)) + 1);
+        }
+        //Checking if update was successful
+        System.out.println(letterUsage.entrySet());
+    }
 }

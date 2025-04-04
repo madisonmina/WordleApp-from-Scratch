@@ -10,16 +10,21 @@ import javafx.animation.*;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
+import javafx.scene.text.Text;
 import javafx.stage.Modality;
+import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import java.io.File;
 import javafx.util.Duration;
+import javafx.util.Pair;
+
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.util.*;
@@ -29,13 +34,22 @@ import java.util.*;
  */
 public class WordleApp {
     private static int guessCounter = 0;
+    private int hintCounter = 2;
+
+    private List<Pair<Character, Integer>> consonants = new ArrayList<>();
+    private List<Pair<Character, Integer>> vowels = new ArrayList<>();
+
     @FXML
     private Button Q, W, E, R, T, Y, U, I, O, P, A, S, D, F, G, H, J, K, L, Z, X, C, V, B, N, M;
     private String referenceWord;
     private User user;
     private int wordGuessCounter;
     private int wordLength = 5;
-    private File vocabList;
+
+    //Default file attributes
+    private static File vocabFile = new File("data", "wordle-official-1.txt");
+    private static String vocab = "wordle-official-1.txt";
+
     private Stage statStage;
     private List<String> wordList;
 
@@ -62,10 +76,12 @@ public class WordleApp {
     @FXML private Label guessLabel, guessDisplay;
 
     @FXML
-    private Button returns, hintButton, tripleBarButton;
+    private Button returns, tripleBarButton;
 
     @FXML
     private Button adminToolsButton;
+
+    private final Random random = new Random();
 
     private final int numCol = 5;
     private final int numRow = 6;
@@ -73,15 +89,14 @@ public class WordleApp {
     private final TextField[][] textFields = new TextField[numRow][numCol];
 
     private final HashMap<Character, Button> letterMap = new HashMap<>();
-    private Database database = new Database();
-    private UserStats userStats = new UserStats(database);
+    private final Database database = new Database();
+    private final UserStats userStats = new UserStats(database);
 
     private int currentRow = 0;
     private int currentPosition = 0;
 
     @FXML
     private void initialize() {
-        System.out.println("USERNAME: " + StartScreenController.USERNAME);
         window.setOnKeyReleased(this::handleKeyBoard);
 
         buttons = new ArrayList<>(Arrays.asList(Q, W, E, R, T, Y, U, I, O, P, A,
@@ -95,12 +110,12 @@ public class WordleApp {
             letterMap.put(letters.get(i), buttons.get(i));
         }
 
-        textFields[0] = new TextField[]{firstOne, firstTwo, firstThree, firstFour, firstFive};
-        textFields[1] = new TextField[]{secondOne, secondTwo, secondThree, secondFour, secondFive};
-        textFields[2] = new TextField[]{thirdOne, thirdTwo, thirdThree, thirdFour, thirdFive};
-        textFields[3] = new TextField[]{fourthOne, fourthTwo, fourthThree, fourthFour, fourthFive};
-        textFields[4] = new TextField[]{fifthOne, fifthTwo, fifthThree, fifthFour, fifthFive};
-        textFields[5] = new TextField[]{sixthOne, sixthTwo, sixthThree, sixthFour, sixthFive};
+        textFields[0] = new TextField[] {firstOne, firstTwo, firstThree, firstFour, firstFive};
+        textFields[1] = new TextField[] {secondOne, secondTwo, secondThree, secondFour, secondFive};
+        textFields[2] = new TextField[] {thirdOne, thirdTwo, thirdThree, thirdFour, thirdFive};
+        textFields[3] = new TextField[] {fourthOne, fourthTwo, fourthThree, fourthFour, fourthFive};
+        textFields[4] = new TextField[] {fifthOne, fifthTwo, fifthThree, fifthFour, fifthFive};
+        textFields[5] = new TextField[] {sixthOne, sixthTwo, sixthThree, sixthFour, sixthFive};
 
         for (TextField[] row : textFields) {
             for (TextField field : row) {
@@ -112,24 +127,24 @@ public class WordleApp {
         }
         enterButton.setBackground(Background.fill(Color.LIGHTGRAY));
         backButton.setBackground(Background.fill(Color.LIGHTGRAY));
-        vocabList = new File("data", "wordle-official-1.txt");
         wordGuessCounter = 0;
-        wordList = new ArrayList<>();
+        guessCounter = 0;
         displayGuesses();
-        generateList(vocabList);
-        generateReferenceWord();
+        System.out.println(vocabFile);
+        //update vocab file if changed. Also set the reference word
+        reloadVocabulary(vocabFile);
+
         userStats.updateMostCommonWords();
         userStats.updateMostCommonLetter();
+        userStats.updateLeastCommonWords();
+        userStats.updateLeastCommonLetter();
 
         User user = StartScreenController.user;
 
         if(user instanceof Administrator) {
             adminToolsButton.setVisible(true);
+            adminToolsButton.setOnAction(_ -> AdminViewController.openWindows());
         }
-
-        adminToolsButton.setOnAction(_ -> {
-                AdminViewController.openWindows();
-        });
     }
 
     @FXML
@@ -159,23 +174,29 @@ public class WordleApp {
 
     @FXML
     public void exitGame(ActionEvent actionEvent) {
-        //You can probably format it better... - Juan
         Stage stage = (Stage) ((javafx.scene.Node) actionEvent.getSource()).getScene().getWindow();
         Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
         alert.initModality(Modality.WINDOW_MODAL);
         alert.initOwner(stage);
         alert.setTitle("Confirm Exit");
-        alert.setHeaderText("Are You Sure You Want to Exit?");
-        alert.setContentText("Confirm to log out and return to the start screen.");
-
+        alert.setHeaderText(null);
+        String message = "Are you sure you want to exit? \n" +
+                "Confirm to log out and \n" +
+                "return to the start screen.";
+        Label content = new Label(message);
+        content.setStyle("-fx-font-family: 'Arial'; -fx-font-size: 13px; -fx-font-weight: bold;");
+        alert.getDialogPane().setContent(content);
         Optional<ButtonType> result = alert.showAndWait();
         if (result.isPresent() && result.get() == ButtonType.OK) {
             try {
                 FXMLLoader loader = new FXMLLoader(getClass().getResource("wordleStartScreen.fxml"));
                 Scene startScene = new Scene(loader.load());
                 stage.setScene(startScene);
+                StartScreenController.user = null;
+                adminToolsButton.setVisible(false);
+                userStats.resetGuess();
             } catch (IOException e) {
-                System.out.println(e);
+                System.out.println("Exiting Error");
             }
         }
         Database.history.updateData();
@@ -186,7 +207,7 @@ public class WordleApp {
         String guess = getWord().toUpperCase();
         if(validateWord(guess)) {
             String answer = referenceWord;
-            int[] colors = new int[]{0, 0, 0, 0, 0};
+            int[] colors = new int[] {0, 0, 0, 0, 0};
             for (int i = 0; i < wordLength; i++) {
                 if (guess.charAt(i) == referenceWord.charAt(i)) {
                     colors[i] = 2;
@@ -233,18 +254,21 @@ public class WordleApp {
             database.addWord(guess);
             database.getTopThreeGuessedLetters();
             database.getTopThreeGuessedWords();
-            userStats.updateMostCommonLetter();
+            database.getBottomThreeGuessedLetters();
+            database.getBottomThreeGuessedWords();
             userStats.updateMostCommonWords();
-            //StartScreenController.ultimaData.addWord(guess);
+            userStats.updateMostCommonLetter();
+            userStats.updateLeastCommonWords();
+            userStats.updateLeastCommonLetter();
 
+            System.out.println("Global Data:");
+            StartScreenController.ultimaData.addWord(guess);
         } else if (guess.length() < 5) {
             wrongAnimation(textFields[currentRow]);
             showInvalidLengthPopup();
-            resetLine();
         } else {
             wrongAnimation(textFields[currentRow]);
             showInvalidWordPopup();
-            resetLine();
         }
     }
 
@@ -284,7 +308,7 @@ public class WordleApp {
         popUpStage.setScene(popUpScene);
         popUpStage.show();
         PauseTransition pause = new PauseTransition(Duration.seconds(1.5));
-        pause.setOnFinished(event -> popUpStage.close());
+        pause.setOnFinished(_ -> popUpStage.close());
         pause.play();
     }
 
@@ -301,7 +325,7 @@ public class WordleApp {
         popUpStage.setScene(popUpScene);
         popUpStage.show();
         PauseTransition pause = new PauseTransition(Duration.seconds(1.5));
-        pause.setOnFinished(event -> popUpStage.close());
+        pause.setOnFinished(_ -> popUpStage.close());
         pause.play();
     }
 
@@ -312,6 +336,118 @@ public class WordleApp {
             textFields[currentRow][currentPosition].setText("");
         }
     }
+
+    private void generateLetterLists() {
+        vowels = new ArrayList<>();
+        consonants = new ArrayList<>();
+        char[] chars = referenceWord.toCharArray();
+
+        for (int i = 0; i < chars.length; i++) {
+            char character = Character.toUpperCase(chars[i]);
+            Button letter = letterMap.get(character);
+            if ("AEIOU".contains(letter.getText()) && !vowels.contains(new Pair<>(character, i+1))) {
+                vowels.add(new Pair<>(character, i+1));
+            } else if (!consonants.contains(new Pair<>(character, i+1))) {
+                consonants.add(new Pair<>(character, i+1));
+            }
+
+        }
+    }
+
+    private void updateLetterLists() {
+        char[] chars = referenceWord.toCharArray();
+
+        for (int i = 0; i < chars.length; i++) {
+            char character = Character.toUpperCase(chars[i]);
+            Button letter = letterMap.get(character);
+            if (letter.getBackground().equals(Background.fill(Color.GREEN))) {
+                if ("AEIOU".contains(letter.getText())) {
+                    vowels.remove(new Pair<>(character, i+1));
+                } else {
+                    consonants.remove(new Pair<>(character, i+1));
+                }
+            }
+        }
+    }
+
+    @FXML
+    private void hintButtonClicked() {
+        updateLetterLists();
+        Stage hint = new Stage();
+        hint.setWidth(300.0);
+        hint.setHeight(300.0);
+
+        VBox root = new VBox();
+
+        Text hintsLeft = new Text("You have " + hintCounter + " hints left");
+        Button consonant = new Button("Consonant Hint");
+        Button vowel = new Button("Vowel Hint");
+
+        root.getChildren().addAll(hintsLeft, consonant, vowel);
+        root.setAlignment(Pos.CENTER);
+        root.setSpacing(30.0);
+
+        Scene hintScene = new Scene(root);
+
+        hint.setTitle("Hint Window");
+        hint.setScene(hintScene);
+        hint.show();
+
+        HBox hintDisplay = new HBox();
+        hintDisplay.setAlignment(Pos.CENTER);
+
+        if (hintCounter > 0) {
+            consonant.setOnAction(_ -> getConsonant(hint, hintDisplay));
+            vowel.setOnAction(_ -> getVowel(hint, hintDisplay));
+        } else {
+            String noMoreHints = "You have used up all of your hints for this round";
+            Text noMoreHintsLeft = new Text(noMoreHints);
+            hintDisplay.getChildren().add(noMoreHintsLeft);
+            Scene noHints = new Scene(hintDisplay);
+            hint.setScene(noHints);
+            hint.show();
+        }
+
+    }
+
+    private void getConsonant(Stage hint, HBox hintDisplay) {
+        String consonantString;
+        if (!consonants.isEmpty()) {
+            --hintCounter;
+            int rand = random.nextInt(consonants.size());
+            consonantString = "The Consonant '" + consonants.get(rand).getKey() +
+                    "' is at index " + consonants.get(rand).getValue();
+            consonants.remove(rand);
+        } else {
+            consonantString = "There are no more consonants for this round";
+        }
+
+        Text consonantText = new Text(consonantString);
+        hintDisplay.getChildren().add(consonantText);
+        Scene consonantScene = new Scene(hintDisplay);
+        hint.setScene(consonantScene);
+        hint.show();
+    }
+
+    private void getVowel(Stage hint, HBox hintDisplay) {
+        String vowelString;
+        if (!vowels.isEmpty()) {
+            --hintCounter;
+            int rand = random.nextInt(vowels.size());
+            vowelString = "The Vowel '" + vowels.get(rand).getKey() +
+                    "' is at index " + vowels.get(rand).getValue();
+            vowels.remove(rand);
+        } else {
+            vowelString = "There are no more vowels for this round";
+        }
+
+        Text vowelText = new Text(vowelString);
+        hintDisplay.getChildren().add(vowelText);
+        Scene vowelScene = new Scene(hintDisplay);
+        hint.setScene(vowelScene);
+        hint.show();
+    }
+
 
     /**
      * Generates the List of possible words in the provided Dictionary
@@ -374,7 +510,7 @@ public class WordleApp {
             Button button = letterMap.get(letter);
             Background currentBackground = button.getBackground();
             Color currentColor = null;
-            if (currentBackground != null && currentBackground.getFills().size() > 0) {
+            if (currentBackground != null && !currentBackground.getFills().isEmpty()) {
                 currentColor = (Color) currentBackground.getFills().get(0).getFill();
             }
 
@@ -401,6 +537,21 @@ public class WordleApp {
             return true;
         }
         return false;
+    }
+
+    public void changeVocab(File newVocab) {
+        if (newVocab.exists() && newVocab.isFile()) {
+            vocabFile = newVocab;
+            vocab = newVocab.getName();
+        } else {
+            System.out.println("Error: New vocabulary file not found.");
+        }
+    }
+    public void reloadVocabulary(File newVocabFile) {
+        wordList = new ArrayList<>();
+        vocabFile = newVocabFile;
+        generateList(vocabFile);
+        generateReferenceWord();
     }
 
     /**
@@ -477,10 +628,11 @@ public class WordleApp {
         currentPosition = 0;
         currentRow = 0;
         guessCounter = 0;
+        hintCounter = 2;
         displayGuesses();
         initialize();
     }
-    public void wrongAnimation(TextField[] row) {
+    private void wrongAnimation(TextField[] row) {
         for (TextField textField : row) {
             TranslateTransition shake = new TranslateTransition(Duration.millis(50), textField);
             shake.setByX(10);
@@ -490,7 +642,7 @@ public class WordleApp {
         }
     }
 
-    public void flipAnimation(TextField[] row) {
+    private void flipAnimation(TextField[] row) {
         Timeline timeline = new Timeline();
         double delay = 0;
         for (TextField textField : row) {
@@ -508,4 +660,75 @@ public class WordleApp {
         }
         timeline.play();
     }
+    public File getVocabFile() {
+        return vocabFile;
+    }
+
+    public void setVocabFile(File vocabFile) {
+        WordleApp.vocabFile = vocabFile;
+    }
+
+    public String getVocab() {return vocab;}
+
+    public void setVocab(String vocab) {
+        WordleApp.vocab = vocab;
+    }
+
+
+
+    /// JUNIT TEST METHODS ///
+
+
+
+    /**
+     * JUnit Test Method Created Solely for Generating a Vocab List.
+     * Removed of JavaFX elements
+     *
+     * @param vocabList File path of the Dictionary
+     */
+    public void generateListTestVer(File vocabList) {
+        wordList = new ArrayList<>();
+        try (Scanner reader = new Scanner(vocabList)) {
+            while (reader.hasNextLine()) {
+                String line = reader.nextLine();
+                line = line.toUpperCase();
+                if (!line.isEmpty()) {
+                    wordList.add(line);
+                }
+            }
+        } catch (FileNotFoundException e) {
+            System.out.println("File Not Found");
+        }
+    }
+
+    /**
+     * JUnit Test method that allows entering words without any of the JavaFX elements.
+     * @param word the word to enter
+     */
+    public void enterWordTestVer(String word) {
+        if(getGuessCounterTestVer() != 6) {
+            validateWordTestVer(word);
+        }
+    }
+
+    /**
+     * JUnit Test method that allows the retrieval of the guess counter
+     * @return the guess counter
+     */
+    public int getGuessCounterTestVer() {
+        return guessCounter;
+    }
+
+    /**
+     * JUnit Test method for validating whether a word exists in the dictionary or not.
+     * Removed of JavaFX elements
+     *
+     * @param word Word guessed by User
+     */
+    public void validateWordTestVer(String word) {
+        if (isInList(word)) {
+            guessCounter++;
+        }
+    }
+
 }
