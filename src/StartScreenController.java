@@ -29,6 +29,7 @@ public class StartScreenController {
     private File userFile;
     public static User user;
     public static Database ultimaData = new Database();
+    public static String USERNAME;
 
     @FXML
     public Label loggedInAsLabel;
@@ -76,13 +77,23 @@ public class StartScreenController {
                     loggedInAsLabel.setStyle("-fx-font-family: 'Arial'; -fx-font-weight: bold; -fx-font-size: 13px; ");
                     login.close();
                 } else {
-                    errorLabel.setText("User does not exist");
-                    errorLabel.setStyle("-fx-font-family: 'Arial'; -fx-font-weight: bold; -fx-font-size: 13px; ");
+                    try {
+                        File newFile = new File("data", userInput[0] + ".txt");
+                        newFile.createNewFile();
+                        System.out.println("New User: " + userInput[0]);
+                        loggedInAsLabel.setText("Logged in as '" + userInput[0] + "'");
+                        login.close();
+                    } catch (IOException e) {
+                        e.printStackTrace();
+                    }
                 }
 
                 if(userInput[0].equals("admin")){
                     user = new Administrator();
                 }
+
+                USERNAME = userInput[0];
+                ultimaData.history.getData();
             });
 
             Scene scene = new Scene(vbox, 300, 300);

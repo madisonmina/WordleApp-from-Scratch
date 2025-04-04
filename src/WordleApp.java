@@ -81,6 +81,7 @@ public class WordleApp {
 
     @FXML
     private void initialize() {
+        System.out.println("USERNAME: " + StartScreenController.USERNAME);
         window.setOnKeyReleased(this::handleKeyBoard);
 
         buttons = new ArrayList<>(Arrays.asList(Q, W, E, R, T, Y, U, I, O, P, A,
@@ -151,6 +152,8 @@ public class WordleApp {
 
     @FXML
     private void openWindow() {
+        database.history.updateData();
+        database.history.getData();
         UserStats.openWindows(database);
     }
 
@@ -175,6 +178,7 @@ public class WordleApp {
                 System.out.println(e);
             }
         }
+        Database.history.updateData();
     }
 
     @FXML
@@ -193,7 +197,7 @@ public class WordleApp {
                 if (colors[i] == 0) {
                     char letter = guess.charAt(i);
                     if (answer.contains(String.valueOf(letter))) {
-                        colors[i] = 1;  // Yellow
+                        colors[i] = 1;
                         answer = answer.replaceFirst(String.valueOf(letter), " ");
                     }
                 }
@@ -226,15 +230,12 @@ public class WordleApp {
             if (currentRow == 6) {
                 loseAndReset();
             }
-            System.out.println("Current Player Data:");
             database.addWord(guess);
             database.getTopThreeGuessedLetters();
             database.getTopThreeGuessedWords();
             userStats.updateMostCommonLetter();
             userStats.updateMostCommonWords();
-
-            System.out.println("Global Data:");
-            StartScreenController.ultimaData.addWord(guess);
+            //StartScreenController.ultimaData.addWord(guess);
 
         } else if (guess.length() < 5) {
             wrongAnimation(textFields[currentRow]);
@@ -437,6 +438,7 @@ public class WordleApp {
         alert.showAndWait();
         UserStats stats = UserStats.getInstance(database);
         stats.calculateAverage(guessCounter);
+        database.addGuesses(guessCounter, 1);
         reset();
     }
 

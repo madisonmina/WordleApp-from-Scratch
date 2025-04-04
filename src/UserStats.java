@@ -28,6 +28,7 @@ public class UserStats {
 	private HashMap<Character, Integer> letterUsage;
 	static ArrayList<Integer> guess = new ArrayList<>();
 	private static Database database;
+	private History history = new History(StartScreenController.USERNAME);
 
 	@FXML private Label avgGuesses;
 	@FXML private Label mostLetters;
@@ -44,6 +45,8 @@ public class UserStats {
 		updateAverageLabel();
 		updateMostCommonWords();
 		updateMostCommonLetter();
+		updateLeastGuessedWords();
+		updateLeastCommonLetters();
 	}
 
 	public static void openWindows(Database wordleDatabase) {
@@ -87,13 +90,14 @@ public class UserStats {
 		for (int num : guess) {
 			total += num;
 		}
-		int average = total / guess.size();  // Calculate average
+		int average = total / guess.size();
 
 		Platform.runLater(() -> {
 			if (avgGuesses != null) {
 				avgGuesses.setText(String.valueOf(average));
 			}
 		});
+
 	}
 
 	public void updateAverageLabel() {
@@ -102,8 +106,7 @@ public class UserStats {
 			for (int num : guess) {
 				total += num;
 			}
-			int average = total / guess.size();
-			avgGuesses.setText(String.valueOf(average));
+			avgGuesses.setText("" + history.getAvgGuesses());
 		}
 	}
 
@@ -111,10 +114,24 @@ public class UserStats {
 		if (mostWords != null) {
 			mostWords.setText(String.valueOf(database.getTopThreeGuessedWords()));
 		}
+
 	}
 	public void updateMostCommonLetter() {
 		if (mostLetters != null) {
 			mostLetters.setText(String.valueOf(database.getTopThreeGuessedLetters()));
+			//mostLetters.setText(Arrays.toString(history.getMostCommonLetters()));
+		}
+	}
+
+	public void updateLeastCommonLetters() {
+		if(leastLetters != null) {
+			leastLetters.setText(String.valueOf(database.getBottomThreeGuessedLetters()));
+		}
+	}
+
+	public void updateLeastGuessedWords() {
+		if (leastWords != null) {
+			leastWords.setText(String.valueOf(database.getBottomThreeGuessedWords()));
 		}
 	}
 
