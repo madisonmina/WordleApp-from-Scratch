@@ -1,0 +1,5 @@
+# Dummy text file used for file changing tests
+# e.g. checking if the wordle app successfully changed and is reading from a new word file
+white
+black
+green

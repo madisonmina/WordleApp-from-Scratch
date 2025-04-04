@@ -45,7 +45,11 @@ public class WordleApp {
     private User user;
     private int wordGuessCounter;
     private int wordLength = 5;
-    private File vocabList;
+
+    //Default file attributes
+    private static File vocabFile = new File("data", "wordle-official-1.txt");
+    private static String vocab = "wordle-official-1.txt";
+
     private Stage statStage;
     private List<String> wordList;
 
@@ -123,12 +127,13 @@ public class WordleApp {
         }
         enterButton.setBackground(Background.fill(Color.LIGHTGRAY));
         backButton.setBackground(Background.fill(Color.LIGHTGRAY));
-        vocabList = new File("data", "wordle-official-1.txt");
         wordGuessCounter = 0;
-        wordList = new ArrayList<>();
+        guessCounter = 0;
         displayGuesses();
-        generateList(vocabList);
-        generateReferenceWord();
+        System.out.println(vocabFile);
+        //update vocab file if changed. Also set the reference word
+        reloadVocabulary(vocabFile);
+
         userStats.updateMostCommonWords();
         userStats.updateMostCommonLetter();
         userStats.updateLeastCommonWords();
@@ -138,13 +143,8 @@ public class WordleApp {
 
         if(user instanceof Administrator) {
             adminToolsButton.setVisible(true);
+            adminToolsButton.setOnAction(_ -> AdminViewController.openWindows());
         }
-
-        adminToolsButton.setOnAction(_ ->
-                AdminViewController.openWindows()
-        );
-
-        generateLetterLists();
     }
 
     @FXML
@@ -190,6 +190,9 @@ public class WordleApp {
                 FXMLLoader loader = new FXMLLoader(getClass().getResource("wordleStartScreen.fxml"));
                 Scene startScene = new Scene(loader.load());
                 stage.setScene(startScene);
+                StartScreenController.user = null;
+                adminToolsButton.setVisible(false);
+                userStats.resetGuess();
             } catch (IOException e) {
                 System.out.println("Exiting Error");
             }
@@ -258,15 +261,12 @@ public class WordleApp {
 
             System.out.println("Global Data:");
             StartScreenController.ultimaData.addWord(guess);
-
         } else if (guess.length() < 5) {
             wrongAnimation(textFields[currentRow]);
             showInvalidLengthPopup();
-            resetLine();
         } else {
             wrongAnimation(textFields[currentRow]);
             showInvalidWordPopup();
-            resetLine();
         }
     }
 
@@ -459,12 +459,14 @@ public class WordleApp {
                 line = line.toUpperCase();
                 if (!line.isEmpty()) {
                     wordList.add(line);
+
                 }
             }
         } catch (FileNotFoundException e) {
             System.out.println("File Not Found");
         }
     }
+
 
     /**
      * Generates a word for the Wordle round
@@ -535,6 +537,21 @@ public class WordleApp {
             return true;
         }
         return false;
+    }
+
+    public void changeVocab(File newVocab) {
+        if (newVocab.exists() && newVocab.isFile()) {
+            vocabFile = newVocab;
+            vocab = newVocab.getName();
+        } else {
+            System.out.println("Error: New vocabulary file not found.");
+        }
+    }
+    public void reloadVocabulary(File newVocabFile) {
+        wordList = new ArrayList<>();
+        vocabFile = newVocabFile;
+        generateList(vocabFile);
+        generateReferenceWord();
     }
 
     /**
@@ -642,11 +659,75 @@ public class WordleApp {
         }
         timeline.play();
     }
-    public File getVocabList() {
-        return vocabList;
+    public File getVocabFile() {
+        return vocabFile;
     }
 
-    public void setVocabList(File vocabList) {
-        this.vocabList = vocabList;
+    public void setVocabFile(File vocabFile) {
+        WordleApp.vocabFile = vocabFile;
     }
+
+    public String getVocab() {return vocab;}
+
+    public void setVocab(String vocab) {
+        WordleApp.vocab = vocab;
+    }
+
+
+
+    /// JUNIT TEST METHODS ///
+
+
+
+    /**
+     * JUnit Test Method Created Solely for Generating a Vocab List.
+     * Removed of JavaFX elements
+     *
+     * @param vocabList File path of the Dictionary
+     */
+    public void generateListTestVer(File vocabList) {
+        wordList = new ArrayList<>();
+        try (Scanner reader = new Scanner(vocabList)) {
+            while (reader.hasNextLine()) {
+                String line = reader.nextLine();
+                line = line.toUpperCase();
+                if (!line.isEmpty()) {
+                    wordList.add(line);
+                }
+            }
+        } catch (FileNotFoundException e) {
+            System.out.println("File Not Found");
+        }
+    }
+
+    /**
+     * JUnit Test method that allows entering words without any of the JavaFX elements.
+     * @param word the word to enter
+     */
+    public void enterWordTestVer(String word) {
+        if(getGuessCounterTestVer() != 6) {
+            validateWordTestVer(word);
+        }
+    }
+
+    /**
+     * JUnit Test method that allows the retrieval of the guess counter
+     * @return the guess counter
+     */
+    public int getGuessCounterTestVer() {
+        return guessCounter;
+    }
+
+    /**
+     * JUnit Test method for validating whether a word exists in the dictionary or not.
+     * Removed of JavaFX elements
+     *
+     * @param word Word guessed by User
+     */
+    public void validateWordTestVer(String word) {
+        if (isInList(word)) {
+            guessCounter++;
+        }
+    }
+
 }

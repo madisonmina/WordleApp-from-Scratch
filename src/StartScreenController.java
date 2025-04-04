@@ -101,5 +101,4 @@ public class StartScreenController {
             throw new RuntimeException(e);
         }
     }
-
 }
