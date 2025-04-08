@@ -34,6 +34,7 @@ public class UserStats {
 	@FXML private Label mostWords;
 	@FXML private Label leastLetters;
 	@FXML private Label leastWords;
+	@FXML private Label time;
 	@FXML private Button returns;
 
 	@FXML
@@ -46,6 +47,7 @@ public class UserStats {
 		updateMostCommonLetter();
 		updateLeastCommonWords();
 		updateLeastCommonLetter();
+		updateTime();
 	}
 
 	public static void openWindows(Database wordleDatabase) {
@@ -81,6 +83,11 @@ public class UserStats {
 		letterUsage = new HashMap<>();
 	}
 
+	public void updateTime(){
+		if (time != null) {
+			time.setText(String.valueOf(WordleApp.getTime()));
+		}
+	}
 
 	public void calculateAverage(int count) {
 		// Assuming guess is a static list that stores guesses per game
