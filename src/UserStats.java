@@ -47,6 +47,9 @@ public class UserStats {
 		updateMostCommonLetter();
 		updateLeastGuessedWords();
 		updateLeastCommonLetters();
+		updateLeastCommonWords();
+		updateLeastCommonLetter();
+		updateTime();
 	}
 
     public static void openWindows(Database wordleDatabase) {
@@ -85,6 +88,11 @@ public class UserStats {
         letterUsage = new HashMap<>();
     }
 
+	public void updateTime(){
+		if (time != null) {
+			time.setText(String.valueOf(WordleApp.getTime()));
+		}
+	}
 
 	public void calculateAverage(int count) {
 		// Assuming guess is a static list that stores guesses per game
@@ -121,7 +129,6 @@ public class UserStats {
 	public void updateMostCommonLetter() {
 		if (mostLetters != null) {
 			mostLetters.setText(String.valueOf(database.getTopThreeGuessedLetters()));
-			//mostLetters.setText(Arrays.toString(history.getMostCommonLetters()));
 		}
 	}
 
@@ -140,7 +147,6 @@ public class UserStats {
 	public void resetGuess() {
 		guess = new ArrayList<>();
 	}
-
 
 	/**
 	 * Reads in the user statistics such as their win streak, successful games, total games count,
