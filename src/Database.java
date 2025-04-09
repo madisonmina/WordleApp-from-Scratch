@@ -12,6 +12,7 @@ public class Database {
 	private File vocabFile = new File("data/wordle-official-1.txt");
 	private final HashMap<String, Integer> guessedWords = new HashMap<>();
 	private final HashMap<Character, Integer> guessedLetters = new HashMap<>();
+	public static History history = new History(StartScreenController.USERNAME);
 
 
 	public HashMap<String, Integer> getGuessedWords() {
@@ -36,7 +37,7 @@ public class Database {
 			guessedWords.put(word, 1);
 		}
 		addLetters(word);
-		System.out.println(guessedWords);
+		history.addWord(word);
 	}
 
 	public void addLetters(String word) {
@@ -47,43 +48,50 @@ public class Database {
 			} else {
 				guessedLetters.put(letter, 1);
 			}
+			history.addLetter(letter);
 		}
-		System.out.println(guessedLetters);
+	}
+
+	public void addGuesses(int guesses, int wins) {
+		history.incrementGuesses(guesses, wins);
 	}
 
 	public List<String> getTopThreeGuessedWords() {
-		return guessedWords.entrySet()
-				.stream()
-				.sorted((e1, e2) -> e2.getValue().compareTo(e1.getValue()))
-				.limit(3)
-				.map(Map.Entry::getKey)
-				.collect(Collectors.toList());
+		return Arrays.stream(history.getMostCommonGuesses()).toList();
+	}
+
+	public List<String> getTopThreeGuessedWordsADMIN() {
+		return Arrays.stream(history.getMostCommonGuessesAdmin()).toList();
 	}
 
 	public List<String> getBottomThreeGuessedWords() {
-		return guessedWords.entrySet()
-				.stream()
-				.sorted(Map.Entry.comparingByValue())
-				.limit(3)
-				.map(Map.Entry::getKey)
-				.collect(Collectors.toList());
+		return Arrays.stream(history.getLeastCommonGuesses()).toList();
+	}
+
+	public List<String> getBottomThreeGuessedWordsADMIN() {
+		return Arrays.stream(history.getLeastCommonGuessesAdmin()).toList();
 	}
 
 	public List<Character> getTopThreeGuessedLetters() {
-		return guessedLetters.entrySet()
-				.stream()
-				.sorted((e1, e2) -> e2.getValue().compareTo(e1.getValue()))
-				.limit(3)
-				.map(Map.Entry::getKey)
-				.collect(Collectors.toList());
+		return Arrays.stream(history.getMostCommonLetters()).toList();
 	}
+
+	public List<Character> getTopThreeGuessedLettersADMIN() {
+		return Arrays.stream(history.getMostCommonLettersAdmin()).toList();
+	}
+
 	public List<Character> getBottomThreeGuessedLetters() {
-		return guessedLetters.entrySet()
-				.stream()
-				.sorted(Map.Entry.comparingByValue())
-				.limit(3)
-				.map(Map.Entry::getKey)
-				.collect(Collectors.toList());
+		return Arrays.stream(history.getLeastCommonLetters()).toList();
+	}
+
+	public List<Character> getBottomThreeGuessedLettersADMIN() {
+		return Arrays.stream(history.getLeastCommonLettersAdmin()).toList();
+	}
+
+	public void resetMaps() {
+		guessedWords.clear();
+		guessedLetters.clear();
+		history.clearMaps();
 	}
 
 	/**

@@ -18,24 +18,25 @@ import java.util.*;
  */
 public class UserStats {
 
-    private List<Integer> guessesPerGame;
-    private int streakCounter;
-    private int successGames;
-    private int totalGames;
-    private static UserStats instance;
-    private static Stage statStage;
-    private final char[] alphabet = "abcdefghijklmnopqrstuvwxyz".toCharArray();
-    private HashMap<Character, Integer> letterUsage;
-    static ArrayList<Integer> guess = new ArrayList<>();
-    private static Database database;
+	private List<Integer> guessesPerGame;
+	private int streakCounter;
+	private int successGames;
+	private int totalGames;
+	private static UserStats instance;
+	private static Stage statStage;
+	private final char[] alphabet = "abcdefghijklmnopqrstuvwxyz".toCharArray();
+	private HashMap<Character, Integer> letterUsage;
+	static ArrayList<Integer> guess = new ArrayList<>();
+	private static Database database;
+	private History history = new History(StartScreenController.USERNAME);
 
 	@FXML private Label avgGuesses;
 	@FXML private Label mostLetters;
 	@FXML private Label mostWords;
 	@FXML private Label leastLetters;
 	@FXML private Label leastWords;
-	@FXML private Label time;
 	@FXML private Button returns;
+	@FXML private Label time;
 
 	@FXML
 	public void initialize() {
@@ -45,8 +46,8 @@ public class UserStats {
 		updateAverageLabel();
 		updateMostCommonWords();
 		updateMostCommonLetter();
-		updateLeastCommonWords();
-		updateLeastCommonLetter();
+		updateLeastGuessedWords();
+		updateLeastCommonLetters();
 		updateTime();
 	}
 
@@ -88,36 +89,36 @@ public class UserStats {
 
 	public void updateTime(){
 		if (time != null) {
-			time.setText(String.valueOf(WordleApp.getTime()));
+			time.setText(String.valueOf(WordleApp.getTime()) + " seconds");
 		}
 	}
 
-    public void calculateAverage(int count) {
-        // Assuming guess is a static list that stores guesses per game
-        guess.add(count);
-        int total = 0;
-        for (int num : guess) {
-            total += num;
-        }
-        int average = total / guess.size();  // Calculate average
+	public void calculateAverage(int count) {
+		// Assuming guess is a static list that stores guesses per game
+		guess.add(count);
+		int total = 0;
+		for (int num : guess) {
+			total += num;
+		}
+		int average = total / guess.size();
 
-        Platform.runLater(() -> {
-            if (avgGuesses != null) {
-                avgGuesses.setText(String.valueOf(average));
-            }
-        });
-    }
+		Platform.runLater(() -> {
+			if (avgGuesses != null) {
+				avgGuesses.setText(String.valueOf(average));
+			}
+		});
 
-    public void updateAverageLabel() {
-        if (!guess.isEmpty()) {
-            int total = 0;
-            for (int num : guess) {
-                total += num;
-            }
-            int average = total / guess.size();
-            avgGuesses.setText(String.valueOf(average));
-        }
-    }
+	}
+
+	public void updateAverageLabel() {
+		if (!guess.isEmpty()) {
+			int total = 0;
+			for (int num : guess) {
+				total += num;
+			}
+			avgGuesses.setText("" + history.getAvgGuesses());
+		}
+	}
 
 	public void updateMostCommonWords() {
 		if (mostWords != null) {
@@ -129,14 +130,16 @@ public class UserStats {
 			mostLetters.setText(String.valueOf(database.getTopThreeGuessedLetters()));
 		}
 	}
-	public void updateLeastCommonWords() {
-		if (leastWords != null) {
-			leastWords.setText(String.valueOf(database.getBottomThreeGuessedWords()));
+
+	public void updateLeastCommonLetters() {
+		if(leastLetters != null) {
+			leastLetters.setText(String.valueOf(database.getBottomThreeGuessedLetters()));
 		}
 	}
-	public void updateLeastCommonLetter() {
-		if (leastLetters != null) {
-			leastLetters.setText(String.valueOf(database.getBottomThreeGuessedLetters()));
+
+	public void updateLeastGuessedWords() {
+		if (leastWords != null) {
+			leastWords.setText(String.valueOf(database.getBottomThreeGuessedWords()));
 		}
 	}
 
@@ -172,6 +175,7 @@ public class UserStats {
 				System.out.println(letterUsage.entrySet());
 				letterUsage.put(alphabet[i], amount);
 			}
+			reader.close();
 		} catch (IOException e) {
 			throw new RuntimeException(e);
 		}
