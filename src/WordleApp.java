@@ -89,8 +89,6 @@ public class WordleApp {
     private final TextField[][] textFields = new TextField[numRow][numCol];
 
     private final HashMap<Character, Button> letterMap = new HashMap<>();
-    private final Database database = new Database();
-    private final UserStats userStats = new UserStats(database);
     private Database database = new Database();
     private UserStats userStats = new UserStats(database);
 
