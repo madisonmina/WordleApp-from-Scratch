@@ -384,9 +384,11 @@ public class WordleApp {
         VBox root = new VBox();
 
         Text hintsLeft = new Text("You have " + hintCounter + " hints left");
+        hintsLeft.setStyle("-fx-font-family: 'Arial'; -fx-font-weight: bold; -fx-font-size: 13px; ");
         Button consonant = new Button("Consonant Hint");
+        consonant.setStyle("-fx-font-family: 'Arial'; -fx-font-weight: bold; -fx-font-size: 13px; ");
         Button vowel = new Button("Vowel Hint");
-
+        vowel.setStyle("-fx-font-family: 'Arial'; -fx-font-weight: bold; -fx-font-size: 13px; ");
         root.getChildren().addAll(hintsLeft, consonant, vowel);
         root.setAlignment(Pos.CENTER);
         root.setSpacing(30.0);
@@ -406,6 +408,7 @@ public class WordleApp {
         } else {
             String noMoreHints = "You have used up all of your hints for this round";
             Text noMoreHintsLeft = new Text(noMoreHints);
+            noMoreHintsLeft.setStyle("-fx-font-family: 'Arial'; -fx-font-weight: bold; -fx-font-size: 13px; ");
             hintDisplay.getChildren().add(noMoreHintsLeft);
             Scene noHints = new Scene(hintDisplay);
             hint.setScene(noHints);

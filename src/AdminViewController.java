@@ -62,6 +62,9 @@ public class AdminViewController {
         adminMostGuessedWords.getItems().addAll(StartScreenController.ultimaData.getTopThreeGuessedWords());
         adminLeastGuessedWords.getItems().addAll(StartScreenController.ultimaData.getBottomThreeGuessedWords());
         vocabFileInput.setText(wordleApp.getVocab());
+        vocabFileInput.setEditable(false);
+        vocabFileInput.setStyle("-fx-font-family: 'Arial'; -fx-font-weight: bold; -fx-font-size: 13px; ");
+        vocabFileSubmitButton.setStyle("-fx-font-family: 'Arial'; -fx-font-weight: bold; -fx-font-size: 13px; ");
     }
 
     public static void openWindows() {
