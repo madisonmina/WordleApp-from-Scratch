@@ -100,7 +100,6 @@ public class WordleApp {
 
     @FXML
     private void initialize() {
-
         window.setOnKeyReleased(this::handleKeyBoard);
 
         buttons = new ArrayList<>(Arrays.asList(Q, W, E, R, T, Y, U, I, O, P, A,
@@ -140,8 +139,8 @@ public class WordleApp {
 
         userStats.updateMostCommonWords();
         userStats.updateMostCommonLetter();
-        userStats.updateLeastCommonWords();
-        userStats.updateLeastCommonLetter();
+        userStats.updateLeastGuessedWords();
+        userStats.updateLeastCommonLetters();
         userStats.updateTime();
 
         User user = StartScreenController.user;
@@ -173,6 +172,8 @@ public class WordleApp {
 
     @FXML
     private void openWindow() {
+        database.history.updateData();
+        database.history.getData();
         UserStats.openWindows(database);
     }
 
@@ -203,6 +204,7 @@ public class WordleApp {
                 System.out.println("Exiting Error");
             }
         }
+        Database.history.updateData();
     }
 
     @FXML
@@ -254,19 +256,7 @@ public class WordleApp {
             if (currentRow == 6) {
                 loseAndReset();
             }
-            System.out.println("Current Player Data:");
             database.addWord(guess);
-            database.getTopThreeGuessedLetters();
-            database.getTopThreeGuessedWords();
-            database.getBottomThreeGuessedLetters();
-            database.getBottomThreeGuessedWords();
-            userStats.updateMostCommonWords();
-            userStats.updateMostCommonLetter();
-            userStats.updateLeastCommonWords();
-            userStats.updateLeastCommonLetter();
-
-            System.out.println("Global Data:");
-            StartScreenController.ultimaData.addWord(guess);
         } else if (guess.length() < 5) {
             wrongAnimation(textFields[currentRow]);
             showInvalidLengthPopup();
@@ -468,14 +458,12 @@ public class WordleApp {
                 line = line.toUpperCase();
                 if (!line.isEmpty()) {
                     wordList.add(line);
-
                 }
             }
         } catch (FileNotFoundException e) {
             System.out.println("File Not Found");
         }
     }
-
 
     /**
      * Generates a word for the Wordle round
@@ -608,6 +596,7 @@ public class WordleApp {
         System.out.println("Time taken: " + bestTime + " ms");
         setTime(bestTime);
         long startTime = System.currentTimeMillis();
+        database.addGuesses(guessCounter, 1);
         reset();
     }
 
