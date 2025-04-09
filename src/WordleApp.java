@@ -136,8 +136,8 @@ public class WordleApp {
 
         userStats.updateMostCommonWords();
         userStats.updateMostCommonLetter();
-        userStats.updateLeastCommonWords();
-        userStats.updateLeastCommonLetter();
+        userStats.updateLeastGuessedWords();
+        userStats.updateLeastCommonLetters();
 
         User user = StartScreenController.user;
 
@@ -252,17 +252,6 @@ public class WordleApp {
                 loseAndReset();
             }
             database.addWord(guess);
-            database.getTopThreeGuessedLetters();
-            database.getTopThreeGuessedWords();
-            database.getBottomThreeGuessedLetters();
-            database.getBottomThreeGuessedWords();
-            userStats.updateMostCommonWords();
-            userStats.updateMostCommonLetter();
-            userStats.updateLeastCommonWords();
-            userStats.updateLeastCommonLetter();
-
-            System.out.println("Global Data:");
-            StartScreenController.ultimaData.addWord(guess);
         } else if (guess.length() < 5) {
             wrongAnimation(textFields[currentRow]);
             showInvalidLengthPopup();

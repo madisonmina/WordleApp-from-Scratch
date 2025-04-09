@@ -75,6 +75,8 @@ public class StartScreenController {
             //'Submit' button functionality
             submitButton.setOnAction(_ -> {
                 String username = inputField.getText().trim();
+                userInput[0] = username;
+                System.out.println("USERNAME: " + username);
                 if (username.isEmpty()) {
                     errorLabel.setText("Username cannot be empty.");
                     return;
@@ -88,6 +90,7 @@ public class StartScreenController {
                     errorLabel.setText("User does not exist.");
                     errorLabel.setStyle("-fx-font-family: 'Arial'; -fx-font-weight: bold; -fx-font-size: 13px; ");
                     try {
+                        ultimaData.resetMaps();
                         File newFile = new File("data", userInput[0] + ".txt");
                         newFile.createNewFile();
                         System.out.println("New User: " + userInput[0]);

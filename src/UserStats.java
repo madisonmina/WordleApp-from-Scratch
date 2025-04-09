@@ -137,6 +137,10 @@ public class UserStats {
 		}
 	}
 
+	public void resetGuess() {
+		guess = new ArrayList<>();
+	}
+
 
 	/**
 	 * Reads in the user statistics such as their win streak, successful games, total games count,

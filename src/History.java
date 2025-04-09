@@ -189,6 +189,17 @@ public class History {
         }
     }
 
+    public void clearMaps() {
+        guessMap.clear();
+        letterMap.clear();
+        guessMapADMIN.clear();
+        letterMapADMIN.clear();
+        guesses = 0;
+        games = 0;
+        guessesADMIN = 0;
+        gamesADMIN = 0;
+    }
+
     public double getAvgGuesses(){
         return avgGuesses;
     }
