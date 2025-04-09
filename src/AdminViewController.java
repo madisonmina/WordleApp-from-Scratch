@@ -18,7 +18,7 @@ public class AdminViewController {
     WordleApp wordleApp = new WordleApp();
     Stage stage = new Stage();
 
-    private static Stage adminView;
+    static Stage adminView;
     @FXML
     private ListView<String> adminMostGuessedLetters;
     @FXML
@@ -62,6 +62,9 @@ public class AdminViewController {
         adminMostGuessedWords.getItems().addAll(StartScreenController.ultimaData.getTopThreeGuessedWords());
         adminLeastGuessedWords.getItems().addAll(StartScreenController.ultimaData.getBottomThreeGuessedWords());
         vocabFileInput.setText(wordleApp.getVocab());
+        vocabFileInput.setEditable(false);
+        vocabFileInput.setStyle("-fx-font-family: 'Arial'; -fx-font-weight: bold; -fx-font-size: 13px; ");
+        vocabFileSubmitButton.setStyle("-fx-font-family: 'Arial'; -fx-font-weight: bold; -fx-font-size: 13px; ");
     }
 
     public static void openWindows() {
