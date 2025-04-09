@@ -36,6 +36,7 @@ public class UserStats {
 	@FXML private Label leastLetters;
 	@FXML private Label leastWords;
 	@FXML private Button returns;
+	@FXML private Label time;
 
 	@FXML
 	public void initialize() {
@@ -47,8 +48,6 @@ public class UserStats {
 		updateMostCommonLetter();
 		updateLeastGuessedWords();
 		updateLeastCommonLetters();
-		updateLeastCommonWords();
-		updateLeastCommonLetter();
 		updateTime();
 	}
 
