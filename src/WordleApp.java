@@ -94,9 +94,13 @@ public class WordleApp {
 
     private int currentRow = 0;
     private int currentPosition = 0;
+    long startTime;
+    long endTime;
+    static long bestTime = 0;
 
     @FXML
     private void initialize() {
+
         window.setOnKeyReleased(this::handleKeyBoard);
 
         buttons = new ArrayList<>(Arrays.asList(Q, W, E, R, T, Y, U, I, O, P, A,
@@ -138,6 +142,7 @@ public class WordleApp {
         userStats.updateMostCommonLetter();
         userStats.updateLeastCommonWords();
         userStats.updateLeastCommonLetter();
+        userStats.updateTime();
 
         User user = StartScreenController.user;
 
@@ -145,6 +150,7 @@ public class WordleApp {
             adminToolsButton.setVisible(true);
             adminToolsButton.setOnAction(_ -> AdminViewController.openWindows());
         }
+        long startTime = System.currentTimeMillis();
     }
 
     @FXML
@@ -475,6 +481,7 @@ public class WordleApp {
         Random random = new Random();
         int randomNumber = random.nextInt(wordList.size());
         referenceWord = wordList.get(randomNumber);
+        long startTime = System.currentTimeMillis();
         System.out.println(referenceWord);
     }
 
@@ -578,6 +585,7 @@ public class WordleApp {
      * Resets the Game
      */
     public void winAndReset() {
+        UserStats user = new UserStats();
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
         alert.setTitle("Congratulations!");
         alert.setHeaderText(null);
@@ -589,6 +597,14 @@ public class WordleApp {
         alert.showAndWait();
         UserStats stats = UserStats.getInstance(database);
         stats.calculateAverage(guessCounter);
+        long endTime = System.currentTimeMillis();
+        long duration = endTime - startTime;
+        if(bestTime == 0 || duration < bestTime){
+            bestTime = duration;
+        }
+        System.out.println("Time taken: " + bestTime + " ms");
+        setTime(bestTime);
+        long startTime = System.currentTimeMillis();
         reset();
     }
 
@@ -599,6 +615,7 @@ public class WordleApp {
      * Resets the Game
      */
     public void loseAndReset() {
+        UserStats user = new UserStats();
         Alert alert = new Alert(Alert.AlertType.WARNING);
         alert.setTitle("You Lost!");
         alert.setHeaderText(null);
@@ -608,6 +625,13 @@ public class WordleApp {
         content.setStyle("-fx-font-family: 'Arial'; -fx-font-size: 14px; -fx-font-weight: bold;");
         alert.getDialogPane().setContent(content);
         alert.showAndWait();
+        long endTime = System.currentTimeMillis();
+        long duration = endTime - startTime;
+        if(bestTime == 0 || duration > bestTime){
+            bestTime = duration;
+        }
+        System.out.println("Time taken: " + bestTime + " ms");
+        setTime(bestTime);
         reset();
     }
 
@@ -629,6 +653,7 @@ public class WordleApp {
         guessCounter = 0;
         hintCounter = 2;
         displayGuesses();
+        long startTime = System.currentTimeMillis();
         initialize();
     }
     private void wrongAnimation(TextField[] row) {
@@ -671,6 +696,12 @@ public class WordleApp {
 
     public void setVocab(String vocab) {
         WordleApp.vocab = vocab;
+    }
+
+    public static Long getTime(){return bestTime;}
+
+    public void setTime(long bestTime){
+        WordleApp.bestTime = bestTime;
     }
 
 
