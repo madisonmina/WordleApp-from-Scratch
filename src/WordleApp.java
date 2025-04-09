@@ -472,7 +472,7 @@ public class WordleApp {
         Random random = new Random();
         int randomNumber = random.nextInt(wordList.size());
         referenceWord = wordList.get(randomNumber);
-        long startTime = System.currentTimeMillis();
+        startTime = System.currentTimeMillis();
         System.out.println(referenceWord);
     }
 

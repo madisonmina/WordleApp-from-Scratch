@@ -89,7 +89,7 @@ public class UserStats {
 
 	public void updateTime(){
 		if (time != null) {
-			time.setText(String.valueOf(WordleApp.getTime()));
+			time.setText(String.valueOf(WordleApp.getTime()) + " seconds");
 		}
 	}
 
