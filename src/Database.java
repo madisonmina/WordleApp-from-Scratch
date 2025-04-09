@@ -87,13 +87,11 @@ public class Database {
 	public List<Character> getBottomThreeGuessedLettersADMIN() {
 		return Arrays.stream(history.getLeastCommonLettersAdmin()).toList();
 	}
-	public List<Character> getBottomThreeGuessedLetters() {
-		return guessedLetters.entrySet()
-				.stream()
-				.sorted(Map.Entry.comparingByValue())
-				.limit(3)
-				.map(Map.Entry::getKey)
-				.collect(Collectors.toList());
+
+	public void resetMaps() {
+		guessedWords.clear();
+		guessedLetters.clear();
+		history.clearMaps();
 	}
 
 	/**
