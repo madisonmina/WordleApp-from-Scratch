@@ -1,24 +1,37 @@
-import org.junit.jupiter.api.*;
+/*
+ * Class for All JUnit Testing
+ */
+
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import java.io.File;
 import java.util.LinkedHashMap;
 
+/**
+ * Wordle Tests
+ */
 public class WordleTests {
 
-    private static WordleApp wordleApp;
-    private static final File file = new File("data", "wordle-official-1.txt");
+    private static final File FILE = new File("data", "wordle-official-1.txt");
 
+    /**
+     * Generating the List of Words from the provided file
+     */
     @BeforeEach
     public void initialize() {
-        wordleApp = new WordleApp();
-        wordleApp.generateListTestVer(file);
+        JUnitTests.generateListTestVer(FILE);
     }
 
+    /**
+     * Database Testing
+     */
     @Test
     public void databaseClassTests() {
         Database database = new Database();
         LinkedHashMap<String, Integer> leastUsedWordsTest = new LinkedHashMap<>();
-        LinkedHashMap<Character, Integer>leastUsedLettersTest = new LinkedHashMap<>();
+        LinkedHashMap<Character, Integer> leastUsedLettersTest = new LinkedHashMap<>();
 
         //Test that the database class has no words
         Assertions.assertEquals(leastUsedWordsTest, database.getTopNElements(database.getGuessedWords(), 0));
@@ -85,29 +98,33 @@ public class WordleTests {
     }
 
 
+
+    /**
+     * Test for Enter Guess Test
+     */
     @Test
     public void enterGuessesTest() {
         //Start with zero guesses, make sure not null
-        Assertions.assertEquals(0, wordleApp.getGuessCounterTestVer());
+        Assertions.assertEquals(0, JUnitTests.getGuessCounterTestVer());
 
         //Enter two successful guesses
-        wordleApp.enterWordTestVer("ADMIN");
-        wordleApp.enterWordTestVer("HELLO");
-        Assertions.assertEquals(2, wordleApp.getGuessCounterTestVer());
+        JUnitTests.enterWordTestVer("ADMIN");
+        JUnitTests.enterWordTestVer("HELLO");
+        Assertions.assertEquals(2, JUnitTests.getGuessCounterTestVer());
 
         //Enter unsuccessful guess, counter should be the same
-        wordleApp.enterWordTestVer("AEIOU");
-        Assertions.assertEquals(2, wordleApp.getGuessCounterTestVer());
+        JUnitTests.enterWordTestVer("AEIOU");
+        Assertions.assertEquals(2, JUnitTests.getGuessCounterTestVer());
 
         //Max out guess counter
-        wordleApp.enterWordTestVer("ADMIN");
-        wordleApp.enterWordTestVer("HELLO");
-        wordleApp.enterWordTestVer("FLAME");
-        wordleApp.enterWordTestVer("HELLO");
-        Assertions.assertEquals(6, wordleApp.getGuessCounterTestVer());
+        JUnitTests.enterWordTestVer("ADMIN");
+        JUnitTests.enterWordTestVer("HELLO");
+        JUnitTests.enterWordTestVer("FLAME");
+        JUnitTests.enterWordTestVer("HELLO");
+        Assertions.assertEquals(6, JUnitTests.getGuessCounterTestVer());
 
         //Cannot enter anymore guesses
-        wordleApp.enterWordTestVer("ADMIN");
-        Assertions.assertEquals(6, wordleApp.getGuessCounterTestVer());
+        JUnitTests.enterWordTestVer("ADMIN");
+        Assertions.assertEquals(6, JUnitTests.getGuessCounterTestVer());
     }
 }
