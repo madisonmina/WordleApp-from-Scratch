@@ -27,6 +27,8 @@ import javafx.util.Pair;
 
 import java.io.FileNotFoundException;
 import java.io.IOException;
+import java.io.PrintWriter;
+import java.nio.file.Path;
 import java.util.*;
 
 /**
@@ -66,6 +68,20 @@ public class WordleApp {
 
     @FXML
     private Button Q, W, E, R, T, Y, U, I, O, P, A, S, D, F, G, H, J, K, L, Z, X, C, V, B, N, M;
+    private String referenceWord;
+    private User user;
+    private int wordGuessCounter;
+    private int wordLength = 5;
+
+    //Default file attributes
+    private static File vocabFile = new File("data", "wordle-official-1.txt");
+    private static String vocab = "wordle-official-1.txt";
+
+    private File logFile;
+
+    private Stage statStage;
+    private List<String> wordList;
+    private List<String> actionsLog;
 
     @FXML
     private VBox window;
@@ -143,6 +159,17 @@ public class WordleApp {
 
         User user = StartScreenController.user;
 
+        //Initialize a log file if it is null, usually when the program is first ran
+        if (logFile == null && actionsLog == null) {
+           logFile = new File("data", "log_file.txt");
+           actionsLog = new LinkedList<>();
+           addActionDone("# START OF NEW WORDLE SESSION #");
+           writeToLogFile();
+        } else {
+            addActionDone("# NEW WORDLE ROUND #");
+            writeToLogFile();
+        }
+
         if(user instanceof Administrator) {
             adminToolsButton.setVisible(true);
             adminToolsButton.setOnAction(_ -> AdminViewController.openWindows());
@@ -161,7 +188,6 @@ public class WordleApp {
         if (currentPosition < numCol) {
             Button clickedButton = (Button) event.getSource();
             String letter = clickedButton.getText();
-
             addLetterToTextField(letter);
         }
     }
@@ -266,6 +292,24 @@ public class WordleApp {
             }
 
             database.addWord(guess);
+            database.getTopThreeGuessedLetters();
+            database.getTopThreeGuessedWords();
+            database.getBottomThreeGuessedLetters();
+            database.getBottomThreeGuessedWords();
+            userStats.updateMostCommonWords();
+            userStats.updateMostCommonLetter();
+            userStats.updateLeastCommonWords();
+            userStats.updateLeastCommonLetter();
+
+            System.out.println("Global Data:");
+            StartScreenController.ultimaData.addWord(guess);
+
+            //add to log file for admin use
+            addActionDone("PRESSED ENTER");
+            writeToLogFile();
+        } else if (guess.length() < 5) {
+            wrongAnimation(textFields[currentRow]);
+            showInvalidLengthPopup();
         } else {
             Animations.wrongAnimation(textFields[currentRow]);
             showInvalidWordPopup();
@@ -282,6 +326,8 @@ public class WordleApp {
                 String letter = event.getCode().getChar();
                 if (letter.matches("[a-zA-Z]") && currentPosition < 5) {
                     // System.out.println(letter);
+                    addActionDone("PRESSED " + letter);
+                    writeToLogFile();
                     addLetterToTextField(letter);
                 }
             }
@@ -430,6 +476,22 @@ public class WordleApp {
         Scene vowelScene = new Scene(hintDisplay);
         hint.setScene(vowelScene);
         hint.show();
+    }
+
+
+    private void addActionDone(String action) {
+        actionsLog.add(action);
+    }
+
+    private void writeToLogFile() {
+        try (PrintWriter writer = new PrintWriter(logFile)) {
+            for (String action : actionsLog) {
+                writer.println(action);
+            }
+        }
+        catch (FileNotFoundException e) {
+            System.out.println("Log File Not Found.");
+        }
     }
 
     /**
