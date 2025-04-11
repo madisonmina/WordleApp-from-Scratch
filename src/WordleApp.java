@@ -278,10 +278,9 @@ public class WordleApp {
             database.getBottomThreeGuessedWords();
             userStats.updateMostCommonWords();
             userStats.updateMostCommonLetter();
-            userStats.updateLeastCommonWords();
-            userStats.updateLeastCommonLetter();
+            userStats.updateLeastGuessedWords();
+            userStats.updateLeastCommonLetters();
 
-            System.out.println("Global Data:");
             StartScreenController.ultimaData.addWord(guess);
 
             //add to log file for admin use
@@ -361,6 +360,8 @@ public class WordleApp {
             currentPosition--;
             textFields[currentRow][currentPosition].setText("");
         }
+        addActionDone("PRESSED BACKSPACE");
+        writeToLogFile();
     }
 
     private void generateLetterLists() {
@@ -477,11 +478,17 @@ public class WordleApp {
         hint.show();
     }
 
-
+    /**
+     * Record an action the user has done on the wordle app to a list
+     * @param action label of what the user has done (e.g. "PRESSED ENTER", "PRESSED BACKSPACE")
+     */
     private void addActionDone(String action) {
         actionsLog.add(action);
     }
 
+    /**
+     * Write every recorded action into a log file
+     */
     private void writeToLogFile() {
         try (PrintWriter writer = new PrintWriter(logFile)) {
             for (String action : actionsLog) {
@@ -489,7 +496,7 @@ public class WordleApp {
             }
         }
         catch (FileNotFoundException e) {
-            System.out.println("Log File Not Found.");
+            System.out.println("Error while writing to log file.");
         }
     }
 
