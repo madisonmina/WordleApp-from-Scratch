@@ -27,6 +27,8 @@ import javafx.util.Pair;
 
 import java.io.FileNotFoundException;
 import java.io.IOException;
+import java.io.PrintWriter;
+import java.nio.file.Path;
 import java.util.*;
 
 /**
@@ -50,8 +52,11 @@ public class WordleApp {
     private static File vocabFile = new File("data", "wordle-official-1.txt");
     private static String vocab = "wordle-official-1.txt";
 
+    private File logFile;
+
     private Stage statStage;
     private List<String> wordList;
+    private List<String> actionsLog;
 
     @FXML
     private VBox window;
@@ -100,7 +105,6 @@ public class WordleApp {
 
     @FXML
     private void initialize() {
-
         window.setOnKeyReleased(this::handleKeyBoard);
 
         buttons = new ArrayList<>(Arrays.asList(Q, W, E, R, T, Y, U, I, O, P, A,
@@ -140,11 +144,22 @@ public class WordleApp {
 
         userStats.updateMostCommonWords();
         userStats.updateMostCommonLetter();
-        userStats.updateLeastCommonWords();
-        userStats.updateLeastCommonLetter();
+        userStats.updateLeastGuessedWords();
+        userStats.updateLeastCommonLetters();
         userStats.updateTime();
 
         User user = StartScreenController.user;
+
+        //Initialize a log file if it is null, usually when the program is first ran
+        if (logFile == null && actionsLog == null) {
+           logFile = new File("data", "log_file.txt");
+           actionsLog = new LinkedList<>();
+           addActionDone("# START OF NEW WORDLE SESSION #");
+           writeToLogFile();
+        } else {
+            addActionDone("# NEW WORDLE ROUND #");
+            writeToLogFile();
+        }
 
         if(user instanceof Administrator) {
             adminToolsButton.setVisible(true);
@@ -158,7 +173,6 @@ public class WordleApp {
         if (currentPosition < numCol) {
             Button clickedButton = (Button) event.getSource();
             String letter = clickedButton.getText();
-
             addLetterToTextField(letter);
         }
 
@@ -173,6 +187,8 @@ public class WordleApp {
 
     @FXML
     private void openWindow() {
+        database.history.updateData();
+        database.history.getData();
         UserStats.openWindows(database);
     }
 
@@ -203,6 +219,7 @@ public class WordleApp {
                 System.out.println("Exiting Error");
             }
         }
+        Database.history.updateData();
     }
 
     @FXML
@@ -254,7 +271,6 @@ public class WordleApp {
             if (currentRow == 6) {
                 loseAndReset();
             }
-            System.out.println("Current Player Data:");
             database.addWord(guess);
             database.getTopThreeGuessedLetters();
             database.getTopThreeGuessedWords();
@@ -267,6 +283,10 @@ public class WordleApp {
 
             System.out.println("Global Data:");
             StartScreenController.ultimaData.addWord(guess);
+
+            //add to log file for admin use
+            addActionDone("PRESSED ENTER");
+            writeToLogFile();
         } else if (guess.length() < 5) {
             wrongAnimation(textFields[currentRow]);
             showInvalidLengthPopup();
@@ -286,6 +306,8 @@ public class WordleApp {
                 String letter = event.getCode().getChar();
                 if (letter.matches("[a-zA-Z]") && currentPosition < 5) {
                     // System.out.println(letter);
+                    addActionDone("PRESSED " + letter);
+                    writeToLogFile();
                     addLetterToTextField(letter);
                 }
             }
@@ -456,6 +478,21 @@ public class WordleApp {
     }
 
 
+    private void addActionDone(String action) {
+        actionsLog.add(action);
+    }
+
+    private void writeToLogFile() {
+        try (PrintWriter writer = new PrintWriter(logFile)) {
+            for (String action : actionsLog) {
+                writer.println(action);
+            }
+        }
+        catch (FileNotFoundException e) {
+            System.out.println("Log File Not Found.");
+        }
+    }
+
     /**
      * Generates the List of possible words in the provided Dictionary
      *
@@ -468,14 +505,12 @@ public class WordleApp {
                 line = line.toUpperCase();
                 if (!line.isEmpty()) {
                     wordList.add(line);
-
                 }
             }
         } catch (FileNotFoundException e) {
             System.out.println("File Not Found");
         }
     }
-
 
     /**
      * Generates a word for the Wordle round
