@@ -649,8 +649,6 @@ public class WordleApp {
         }
         System.out.println("Time taken: " + bestTime + " ms");
         setTime(bestTime);
-        long startTime = System.currentTimeMillis();
-        database.addGuesses(guessCounter, 1);
         reset();
     }
 
