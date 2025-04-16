@@ -21,7 +21,7 @@ import javafx.stage.Stage;
  * Fall 2024-2025
  * Class Administrator Purpose: Administrator class extending User
  *
- * @author vanget
+ * @author Josiah R.
  * @version created on 2/14/2025 10:10 AM
  */
 public class Administrator extends User {
@@ -42,11 +42,11 @@ public class Administrator extends User {
 
         File selectedFile = fileChooser.showOpenDialog(stage);
         if (selectedFile != null) {
-            Vocabulary.changeVocab(selectedFile);
+            Vocabulary.changeVocab(this.wordleApp, selectedFile);
         }
     }
     public Administrator(Stage stage, WordleApp wordleApp) {
-        this.stage = stage;// Store the stage reference
+        this.stage = stage; // Store the stage reference
         this.wordleApp = wordleApp; //store the wordleApp reference
     }
 

@@ -46,7 +46,7 @@ public class UserStats {
     private Label time;
 
     @FXML
-    public void initialize() {
+    private void initialize() {
         if (database == null) {
             database = new Database(); // Initialize database if not set
         }
@@ -66,7 +66,7 @@ public class UserStats {
         }
         try {
             database = wordleDatabase;
-            Parent stat = FXMLLoader.load(UserStats.class.getResource("UserStats.fxml"));
+            Parent stat = FXMLLoader.load(Objects.requireNonNull(UserStats.class.getResource("UserStats.fxml")));
             statStage = new Stage();
             statStage.setTitle("Stats");
             statStage.setScene(new Scene(stat));

@@ -106,6 +106,4 @@ public class AdminViewController {
         vocabController.changeVocab();
         vocabFileInput.setText(wordleApp.getVocab());
     }
-
-
 }

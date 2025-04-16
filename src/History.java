@@ -162,7 +162,7 @@ public class History {
     }
 
     public void addWord(String word) {
-        if(guessMap.containsKey(word)){
+        if(guessMap.containsKey(word)) {
             guessMap.compute(word, (k, value) -> value + 1);
         } else {
             guessMap.put(word, 1);

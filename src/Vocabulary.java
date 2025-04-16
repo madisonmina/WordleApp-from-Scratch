@@ -2,7 +2,7 @@
  * Course: SWE2410-121
  * Fall 2024-2025
  * File header contains class Vocabulary
- * Name: vanget
+ * Name: Group 5
  * Created 4/9/2025
  */
 
@@ -15,7 +15,7 @@ import java.util.Random;
  * Fall 2024-2025
  * Class Vocabulary Purpose: Store all methods for Vocabulary
  *
- * @author vanget
+ * @author Group 5
  * @version created on 4/9/2025 6:38 PM
  */
 public class Vocabulary {
@@ -23,10 +23,10 @@ public class Vocabulary {
      * Changes the current Vocabulary File
      * @param newVocab New Vocabulary File to Use
      */
-    public static void changeVocab(File newVocab) {
+    public static void changeVocab(WordleApp app, File newVocab) {
         if (newVocab.exists() && newVocab.isFile()) {
-            WordleApp.vocabFile = newVocab;
-            WordleApp.vocab = newVocab.getName();
+            app.setVocabFile(newVocab);
+            app.setVocab(newVocab.getName());
         } else {
             System.out.println("Error: New vocabulary file not found.");
         }
@@ -36,10 +36,10 @@ public class Vocabulary {
      * Reloads the Vocabulary File
      * @param newVocabFile the new vocabulary file to use
      */
-    public static void reloadVocabulary(File newVocabFile) {
+    public static void reloadVocabulary(WordleApp app, File newVocabFile) {
         WordleApp.wordList = new ArrayList<>();
-        WordleApp.vocabFile = newVocabFile;
-        WordleApp.generateList(WordleApp.vocabFile);
+        app.setVocabFile(newVocabFile);
+        WordleApp.generateList(app.getVocabFile());
         generateReferenceWord();
     }
 

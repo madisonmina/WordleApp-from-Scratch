@@ -6,7 +6,6 @@
  * Created: 2/5/2025
  */
 
-import javafx.animation.*;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -22,7 +21,6 @@ import javafx.stage.Modality;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import java.io.File;
-import javafx.util.Duration;
 import javafx.util.Pair;
 
 import java.io.FileNotFoundException;
@@ -35,28 +33,25 @@ import java.util.*;
  */
 public class WordleApp {
     //Default file attributes
-    static File vocabFile = new File("data", "wordle-official-1.txt");
-    static String vocab = "wordle-official-1.txt";
+    private File vocabFile = new File("data", "wordle-official-1.txt");
+    private String vocab = "wordle-official-1.txt";
 
     static long startTime;
-    long endTime;
     static long bestTime = 0;
     static int guessCounter = 0;
     static List<String> wordList;
-
     static String referenceWord;
 
     private int hintCounter = 2;
     private int wordGuessCounter;
     private int currentRow = 0;
     private int currentPosition = 0;
-    private boolean hardMode = false;
-    private List<Button> buttons;
-
     private final int wordLength = 5;
     private final int numCol = 5;
     private final int numRow = 6;
-    private final Random random = new Random();
+    private boolean hardMode = false;
+    private List<Button> buttons;
+
     private final TextField[][] textFields = new TextField[numRow][numCol];
     private final HashMap<Character, Button> letterMap = new HashMap<>();
     private final Database database = new Database();
@@ -90,14 +85,9 @@ public class WordleApp {
     @FXML
     private Button enterButton, backButton;
 
-    @FXML private Label avgGuesses, mostLetters, mostWords, leastLetters, leastWords;
-    @FXML private Label guessLabel, guessDisplay;
+    @FXML private Label guessDisplay;
 
-    @FXML
-    private Button returns, tripleBarButton;
-
-    @FXML
-    private Button adminToolsButton;
+    @FXML private Button adminToolsButton;
 
     @FXML
     private void initialize() {
@@ -136,7 +126,7 @@ public class WordleApp {
         displayGuesses();
         // System.out.println(vocabFile);
         //update vocab file if changed. Also set the reference word
-        Vocabulary.reloadVocabulary(vocabFile);
+        Vocabulary.reloadVocabulary(this, vocabFile);
         generateLetterLists();
 
         userStats.updateMostCommonWords();
@@ -149,10 +139,10 @@ public class WordleApp {
 
         //Initialize a log file if it is null, usually when the program is first ran
         if (logFile == null && actionsLog == null) {
-           logFile = new File("data", "log_file.txt");
-           actionsLog = new LinkedList<>();
-           addActionDone("# START OF NEW WORDLE SESSION #");
-           writeToLogFile();
+            logFile = new File("data", "log_file.txt");
+            actionsLog = new LinkedList<>();
+            addActionDone("# START OF NEW WORDLE SESSION #");
+            writeToLogFile();
         } else {
             addActionDone("# NEW WORDLE ROUND #");
             writeToLogFile();
@@ -273,10 +263,10 @@ public class WordleApp {
             currentRow++;
             currentPosition = 0;
             if (guess.equals(referenceWord)) {
-                winAndReset();
+                PopUpScreen.resultAndReset(this, 1, startTime, bestTime);
             }
             if (currentRow == 6) {
-                loseAndReset();
+                PopUpScreen.resultAndReset(this, 0, startTime, bestTime);
             }
 
             database.addWord(guess);
@@ -296,10 +286,10 @@ public class WordleApp {
             writeToLogFile();
         } else if (guess.length() < 5) {
             Animations.wrongAnimation(textFields[currentRow]);
-            showInvalidLengthPopup();
+            PopUpScreen.showInvalidPopUp(0);
         } else {
             Animations.wrongAnimation(textFields[currentRow]);
-            showInvalidWordPopup();
+            PopUpScreen.showInvalidPopUp(1);
         }
     }
 
@@ -326,40 +316,6 @@ public class WordleApp {
             textField.setText("");
         }
         currentPosition = 0;
-    }
-
-    private void showInvalidWordPopup() {
-        Label popUpLabel = new Label("NOT IN WORD LIST");
-        popUpLabel.setTextFill(Color.BLACK); // Set text color
-        popUpLabel.setStyle("-fx-font-family: 'Arial'; -fx-font-weight: bold; -fx-font-size: 13px; " +
-                "-fx-background-color: LIGHTGRAY; -fx-padding: 10;");
-        StackPane popUpPane = new StackPane(popUpLabel);
-        Scene popUpScene = new Scene(popUpPane, 150, 50);
-        Stage popUpStage = new Stage();
-        popUpStage.setX(557);
-        popUpStage.setY(100);
-        popUpStage.setScene(popUpScene);
-        popUpStage.show();
-        PauseTransition pause = new PauseTransition(Duration.seconds(1.5));
-        pause.setOnFinished(_ -> popUpStage.close());
-        pause.play();
-    }
-
-    private void showInvalidLengthPopup() {
-        Label popUpLabel = new Label("NOT ENOUGH LETTERS");
-        popUpLabel.setTextFill(Color.BLACK); // Set text color
-        popUpLabel.setStyle("-fx-font-family: 'Arial'; -fx-font-weight: bold; -fx-font-size: 13px; " +
-                "-fx-background-color: LIGHTGRAY; -fx-padding: 10;");
-        StackPane popUpPane = new StackPane(popUpLabel);
-        Scene popUpScene = new Scene(popUpPane, 190, 50);
-        Stage popUpStage = new Stage();
-        popUpStage.setX(540);
-        popUpStage.setY(100);
-        popUpStage.setScene(popUpScene);
-        popUpStage.show();
-        PauseTransition pause = new PauseTransition(Duration.seconds(1.5));
-        pause.setOnFinished(_ -> popUpStage.close());
-        pause.play();
     }
 
     @FXML
@@ -433,8 +389,8 @@ public class WordleApp {
         hintDisplay.setAlignment(Pos.CENTER);
 
         if (hintCounter > 0) {
-            consonant.setOnAction(_ -> getConsonant(hint, hintDisplay));
-            vowel.setOnAction(_ -> getVowel(hint, hintDisplay));
+            consonant.setOnAction(_ -> Hint.getHint(this, 0, hint, hintDisplay, consonants));
+            vowel.setOnAction(_ -> Hint.getHint(this, 1, hint, hintDisplay, vowels));
         } else {
             String noMoreHints = "You have used up all of your hints for this round";
             Text noMoreHintsLeft = new Text(noMoreHints);
@@ -444,44 +400,6 @@ public class WordleApp {
             hint.setScene(noHints);
             hint.show();
         }
-    }
-
-    private void getConsonant(Stage hint, HBox hintDisplay) {
-        String consonantString;
-        if (!consonants.isEmpty()) {
-            --hintCounter;
-            int rand = random.nextInt(consonants.size());
-            consonantString = "The Consonant '" + consonants.get(rand).getKey() +
-                    "' is at Spot " + consonants.get(rand).getValue();
-            consonants.remove(rand);
-        } else {
-            consonantString = "There are no more consonants for this round";
-        }
-
-        Text consonantText = new Text(consonantString);
-        hintDisplay.getChildren().add(consonantText);
-        Scene consonantScene = new Scene(hintDisplay);
-        hint.setScene(consonantScene);
-        hint.show();
-    }
-
-    private void getVowel(Stage hint, HBox hintDisplay) {
-        String vowelString;
-        if (!vowels.isEmpty()) {
-            --hintCounter;
-            int rand = random.nextInt(vowels.size());
-            vowelString = "The Vowel '" + vowels.get(rand).getKey() +
-                    "' is at Spot " + vowels.get(rand).getValue();
-            vowels.remove(rand);
-        } else {
-            vowelString = "There are no more vowels for this round";
-        }
-
-        Text vowelText = new Text(vowelString);
-        hintDisplay.getChildren().add(vowelText);
-        Scene vowelScene = new Scene(hintDisplay);
-        hint.setScene(vowelScene);
-        hint.show();
     }
 
     /**
@@ -500,8 +418,7 @@ public class WordleApp {
             for (String action : actionsLog) {
                 writer.println(action);
             }
-        }
-        catch (FileNotFoundException e) {
+        } catch (FileNotFoundException e) {
             System.out.println("Error while writing to log file.");
         }
     }
@@ -596,7 +513,6 @@ public class WordleApp {
 
     /**
      * Verifies that the word exists
-     *
      * @param guessedWord word guessed by user
      * @return true if word exists in the list
      */
@@ -604,58 +520,8 @@ public class WordleApp {
         return wordList.contains(guessedWord);
     }
 
-    /**
-     * Winner Method
-     * Called when correct guess has been made
-     * Displays A Winner Window
-     * Resets the Game
-     */
-    public void winAndReset() {
-        Alert alert = new Alert(Alert.AlertType.INFORMATION);
-        alert.setTitle("Congratulations!");
-        alert.setHeaderText(null);
-        String message = "You guessed the word correctly!\n" +
-                "Play again?";
-        Label content = new Label(message);
-        content.setStyle("-fx-font-family: 'Arial'; -fx-font-size: 14px; -fx-font-weight: bold;");
-        alert.getDialogPane().setContent(content);
-        alert.showAndWait();
-        UserStats stats = UserStats.getInstance(database);
-        stats.calculateAverage(guessCounter);
-        long endTime = System.currentTimeMillis();
-        long duration = endTime - startTime;
-        if(bestTime == 0 || duration < bestTime){
-            bestTime = duration;
-        }
-        System.out.println("Time taken: " + bestTime + " ms");
-        setTime(bestTime);
-        reset();
-    }
-
-    /**
-     * Lose Method
-     * Called when all 6 guesses have been made
-     * Displays A Loser Window
-     * Resets the Game
-     */
-    public void loseAndReset() {
-        Alert alert = new Alert(Alert.AlertType.WARNING);
-        alert.setTitle("You Lost!");
-        alert.setHeaderText(null);
-        String message = "The word was " + referenceWord + ". \n" +
-                "Play again?";
-        Label content = new Label(message);
-        content.setStyle("-fx-font-family: 'Arial'; -fx-font-size: 14px; -fx-font-weight: bold;");
-        alert.getDialogPane().setContent(content);
-        alert.showAndWait();
-        long endTime = System.currentTimeMillis();
-        long duration = endTime - startTime;
-        if(bestTime == 0 || duration > bestTime){
-            bestTime = duration;
-        }
-        System.out.println("Time taken: " + bestTime + " ms");
-        setTime(bestTime);
-        reset();
+    public String getReferenceWord() {
+        return referenceWord;
     }
 
     /**
@@ -670,7 +536,6 @@ public class WordleApp {
         for (Button button : buttons) {
             button.setBackground(Background.fill(Color.LIGHTGRAY));
         }
-
         currentPosition = 0;
         currentRow = 0;
         guessCounter = 0;
@@ -679,12 +544,18 @@ public class WordleApp {
         initialize();
     }
 
+    public void useHint() {
+        if (hintCounter != 0) {
+            --hintCounter;
+        }
+    }
+
     public File getVocabFile() {
         return vocabFile;
     }
 
     public void setVocabFile(File vocabFile) {
-        WordleApp.vocabFile = vocabFile;
+        this.vocabFile = vocabFile;
     }
 
     public String getVocab() {
@@ -692,14 +563,14 @@ public class WordleApp {
     }
 
     public void setVocab(String vocab) {
-        WordleApp.vocab = vocab;
+        this.vocab = vocab;
     }
 
     public static Long getTime(){
         return bestTime;
     }
 
-    public void setTime(long bestTime){
-        WordleApp.bestTime = bestTime;
+    public void setTime(long time){
+        bestTime = time;
     }
 }
