@@ -5,6 +5,7 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.ListView;
 import javafx.stage.Stage;
 
 import java.io.File;
@@ -30,10 +31,14 @@ public class UserStats {
     private static Database database;
 
 	@FXML private Label avgGuesses;
-	@FXML private Label mostLetters;
-	@FXML private Label mostWords;
-	@FXML private Label leastLetters;
-	@FXML private Label leastWords;
+	@FXML private Label mostLettersLabel;
+	@FXML private Label leastLettersLabel;
+	@FXML private Label mostWordsLabel;
+	@FXML private Label leastWordsLabel;
+	@FXML private ListView<String> mostLetters;
+	@FXML private ListView<String> mostWords;
+	@FXML private ListView<String> leastLetters;
+	@FXML private ListView<String> leastWords;
 	@FXML private Label time;
 	@FXML private Button returns;
 
@@ -43,11 +48,36 @@ public class UserStats {
 			database = new Database(); // Initialize database if not set
 		}
 		updateAverageLabel();
-		updateMostCommonWords();
-		updateMostCommonLetter();
-		updateLeastCommonWords();
-		updateLeastCommonLetter();
+//		updateMostCommonWords();
+//		updateMostCommonLetter();
+//		updateLeastCommonWords();
+//		updateLeastCommonLetter();
 		updateTime();
+		Map<Character, Integer> mostGuessedLetters =
+				StartScreenController
+						.ultimaData
+						.getTopNElements(StartScreenController.ultimaData.getGuessedLetters(), 9);
+		for (Map.Entry<Character, Integer> entry : mostGuessedLetters.entrySet()) {
+			String key = String.valueOf(entry.getKey());
+			Integer value = entry.getValue();
+			mostLetters.getItems().add(key + " : "  + value);
+		}
+
+		Map<Character, Integer> leastGuessedLetters =
+				StartScreenController
+						.ultimaData
+						.getBottomNElements(StartScreenController.ultimaData.getGuessedLetters(), 9);
+		for (Map.Entry<Character, Integer> entry : leastGuessedLetters.entrySet()) {
+			String key = String.valueOf(entry.getKey());
+			Integer value = entry.getValue();
+			leastLetters.getItems().add(key + " : "  + value);
+		}
+		if(mostWords != null) {
+			mostWords.getItems().addAll(StartScreenController.ultimaData.getTopThreeGuessedWords());
+		}
+		if(leastWords != null) {
+			leastWords.getItems().addAll(StartScreenController.ultimaData.getBottomThreeGuessedWords());
+		}
 	}
 
     public static void openWindows(Database wordleDatabase) {
@@ -115,30 +145,33 @@ public class UserStats {
                 total += num;
             }
             int average = total / guess.size();
-            avgGuesses.setText(String.valueOf(average));
+			if (avgGuesses != null) {
+				avgGuesses.setText(String.valueOf(average));
+			}
         }
     }
 
-	public void updateMostCommonWords() {
-		if (mostWords != null) {
-			mostWords.setText(String.valueOf(database.getTopThreeGuessedWords()));
-		}
-	}
-	public void updateMostCommonLetter() {
-		if (mostLetters != null) {
-			mostLetters.setText(String.valueOf(database.getTopThreeGuessedLetters()));
-		}
-	}
-	public void updateLeastCommonWords() {
-		if (leastWords != null) {
-			leastWords.setText(String.valueOf(database.getBottomThreeGuessedWords()));
-		}
-	}
-	public void updateLeastCommonLetter() {
-		if (leastLetters != null) {
-			leastLetters.setText(String.valueOf(database.getBottomThreeGuessedLetters()));
-		}
-	}
+//	public void updateMostCommonWords() {
+//		if (mostWords != null) {
+//			mostWords.setText(String.valueOf(database.getTopThreeGuessedWords()));
+//		}
+//
+//	}
+//	public void updateMostCommonLetter() {
+//		if (mostLetters != null) {
+//			mostLetters.setText(String.valueOf(database.getTopThreeGuessedLetters()));
+//		}
+//	}
+//	public void updateLeastCommonWords() {
+//		if (leastWords != null) {
+//			leastWords.setText(String.valueOf(database.getBottomThreeGuessedWords()));
+//		}
+//	}
+//	public void updateLeastCommonLetter() {
+//		if (leastLetters != null) {
+//			leastLetters.setText(String.valueOf(database.getBottomThreeGuessedLetters()));
+//		}
+//	}
 
 	public void resetGuess() {
 		guess = new ArrayList<>();
@@ -179,23 +212,8 @@ public class UserStats {
 
 
     public static UserStats getInstance(Database database) {
-        //TODO: we need to talk about the 3 different instances of UserStats (open window, constructer, here)
-        //if (instance == null) {
         instance = new UserStats(database);
-        //}
         return instance;
     }
 
-    /**
-     * Updates the user's stats everytime a valid word is entered
-     *
-     * @param word word that is entered by the user after a successful guess
-     */
-    public void updateLetterStats(String word) {
-        for (int i = 0; i < word.length(); i++) {
-            letterUsage.replace(word.charAt(i), letterUsage.get(word.charAt(i)) + 1);
-        }
-        //Checking if update was successful
-        System.out.println(letterUsage.entrySet());
-    }
 }
