@@ -24,16 +24,20 @@ import javafx.stage.Stage;
 import java.io.File;
 import java.io.IOException;
 
+/**
+ * Start Screen Controller Class
+ */
 public class StartScreenController {
 
     private File userFile;
-    public static User user;
     private WordleApp wordleApp;
+
+    public static User user;
     public static Database ultimaData = new Database();
     public static String USERNAME;
 
     @FXML
-    public Label loggedInAsLabel;
+    private Label loggedInAsLabel;
 
     @FXML
     private void beginWordle(ActionEvent event) throws IOException {

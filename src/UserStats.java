@@ -18,38 +18,45 @@ import java.util.*;
  */
 public class UserStats {
 
-	private List<Integer> guessesPerGame;
-	private int streakCounter;
-	private int successGames;
-	private int totalGames;
-	private static UserStats instance;
-	private static Stage statStage;
-	private final char[] alphabet = "abcdefghijklmnopqrstuvwxyz".toCharArray();
-	private HashMap<Character, Integer> letterUsage;
-	static ArrayList<Integer> guess = new ArrayList<>();
-	private static Database database;
-	private History history = new History(StartScreenController.USERNAME);
+    private List<Integer> guessesPerGame;
+    private int streakCounter;
+    private int successGames;
+    private int totalGames;
+    private static UserStats instance;
+    private static Stage statStage;
+    private final char[] alphabet = "abcdefghijklmnopqrstuvwxyz".toCharArray();
+    private HashMap<Character, Integer> letterUsage;
+    static ArrayList<Integer> guess = new ArrayList<>();
+    private static Database database;
+    private History history = new History(StartScreenController.USERNAME);
 
-	@FXML private Label avgGuesses;
-	@FXML private Label mostLetters;
-	@FXML private Label mostWords;
-	@FXML private Label leastLetters;
-	@FXML private Label leastWords;
-	@FXML private Button returns;
-	@FXML private Label time;
+    @FXML
+    private Label avgGuesses;
+    @FXML
+    private Label mostLetters;
+    @FXML
+    private Label mostWords;
+    @FXML
+    private Label leastLetters;
+    @FXML
+    private Label leastWords;
+    @FXML
+    private Button returns;
+    @FXML
+    private Label time;
 
-	@FXML
-	public void initialize() {
-		if (database == null) {
-			database = new Database(); // Initialize database if not set
-		}
-		updateAverageLabel();
-		updateMostCommonWords();
-		updateMostCommonLetter();
-		updateLeastGuessedWords();
-		updateLeastCommonLetters();
-		updateTime();
-	}
+    @FXML
+    public void initialize() {
+        if (database == null) {
+            database = new Database(); // Initialize database if not set
+        }
+        updateAverageLabel();
+        updateMostCommonWords();
+        updateMostCommonLetter();
+        updateLeastGuessedWords();
+        updateLeastCommonLetters();
+        updateTime();
+    }
 
     public static void openWindows(Database wordleDatabase) {
         if (statStage != null) {
@@ -87,99 +94,100 @@ public class UserStats {
         letterUsage = new HashMap<>();
     }
 
-	public void updateTime(){
-		if (time != null) {
-			time.setText(String.valueOf(WordleApp.getTime()) + " seconds");
-		}
-	}
+    public void updateTime() {
+        if (time != null) {
+            time.setText(String.valueOf(WordleApp.getTime()) + " seconds");
+        }
+    }
 
-	public void calculateAverage(int count) {
-		// Assuming guess is a static list that stores guesses per game
-		guess.add(count);
-		int total = 0;
-		for (int num : guess) {
-			total += num;
-		}
-		int average = total / guess.size();
+    public void calculateAverage(int count) {
+        // Assuming guess is a static list that stores guesses per game
+        guess.add(count);
+        int total = 0;
+        for (int num : guess) {
+            total += num;
+        }
+        int average = total / guess.size();
 
-		Platform.runLater(() -> {
-			if (avgGuesses != null) {
-				avgGuesses.setText(String.valueOf(average));
-			}
-		});
+        Platform.runLater(() -> {
+            if (avgGuesses != null) {
+                avgGuesses.setText(String.valueOf(average));
+            }
+        });
 
-	}
+    }
 
-	public void updateAverageLabel() {
-		if (!guess.isEmpty()) {
-			int total = 0;
-			for (int num : guess) {
-				total += num;
-			}
-			avgGuesses.setText("" + history.getAvgGuesses());
-		}
-	}
+    public void updateAverageLabel() {
+        if (!guess.isEmpty()) {
+            int total = 0;
+            for (int num : guess) {
+                total += num;
+            }
+            avgGuesses.setText("" + history.getAvgGuesses());
+        }
+    }
 
-	public void updateMostCommonWords() {
-		if (mostWords != null) {
-			mostWords.setText(String.valueOf(database.getTopThreeGuessedWords()));
-		}
-	}
-	public void updateMostCommonLetter() {
-		if (mostLetters != null) {
-			mostLetters.setText(String.valueOf(database.getTopThreeGuessedLetters()));
-		}
-	}
+    public void updateMostCommonWords() {
+        if (mostWords != null) {
+            mostWords.setText(String.valueOf(database.getTopThreeGuessedWords()));
+        }
+    }
 
-	public void updateLeastCommonLetters() {
-		if(leastLetters != null) {
-			leastLetters.setText(String.valueOf(database.getBottomThreeGuessedLetters()));
-		}
-	}
+    public void updateMostCommonLetter() {
+        if (mostLetters != null) {
+            mostLetters.setText(String.valueOf(database.getTopThreeGuessedLetters()));
+        }
+    }
 
-	public void updateLeastGuessedWords() {
-		if (leastWords != null) {
-			leastWords.setText(String.valueOf(database.getBottomThreeGuessedWords()));
-		}
-	}
+    public void updateLeastCommonLetters() {
+        if (leastLetters != null) {
+            leastLetters.setText(String.valueOf(database.getBottomThreeGuessedLetters()));
+        }
+    }
 
-	public void resetGuess() {
-		guess = new ArrayList<>();
-	}
+    public void updateLeastGuessedWords() {
+        if (leastWords != null) {
+            leastWords.setText(String.valueOf(database.getBottomThreeGuessedWords()));
+        }
+    }
 
-	/**
-	 * Reads in the user statistics such as their win streak, successful games, total games count,
-	 * and the amount of times each letter was used from their dedicated .txt file.
-	 * The files will for now be in the following format (as of 2/27 @ 5:00 pm)
-	 * It is also entirely possible this format of data storing will be scrapped in favor of a more
-	 * easy, convenient solution. Such as having user information start from zero everytime the
-	 * application is started up. - Juan
-	 * #
-	 * STREAK NUMBER
-	 * SUCCESSFUL GAMES
-	 * TOTAL GAMES
-	 * LETTER COUNT (e.g. 0 0 0 0 1 0 0 1 0 0 0 2 0 0 1 0 0 0 0 0 0 0 0 0 0 1. This represents a user having
-	 * only typed in 1 (E), 1 (H), 2 (L)s, and 1 (O) [hello]).
-	 *
-	 * @param file the txt file to read from.
-	 */
-	public void readPlayerStats(File file) {
-		try {
-			Scanner reader = new Scanner(file);
-			streakCounter = Integer.parseInt(reader.next());
-			successGames = Integer.parseInt(reader.next());
-			totalGames = Integer.parseInt(reader.next());
-			for (int i = 0; i < 26; i++) {
-				int amount = Integer.parseInt(reader.next());
-				letterUsage.put(Character.toUpperCase(alphabet[i]), amount);
-				System.out.println(letterUsage.entrySet());
-				letterUsage.put(alphabet[i], amount);
-			}
-			reader.close();
-		} catch (IOException e) {
-			throw new RuntimeException(e);
-		}
-	}
+    public void resetGuess() {
+        guess = new ArrayList<>();
+    }
+
+    /**
+     * Reads in the user statistics such as their win streak, successful games, total games count,
+     * and the amount of times each letter was used from their dedicated .txt file.
+     * The files will for now be in the following format (as of 2/27 @ 5:00 pm)
+     * It is also entirely possible this format of data storing will be scrapped in favor of a more
+     * easy, convenient solution. Such as having user information start from zero everytime the
+     * application is started up. - Juan
+     * #
+     * STREAK NUMBER
+     * SUCCESSFUL GAMES
+     * TOTAL GAMES
+     * LETTER COUNT (e.g. 0 0 0 0 1 0 0 1 0 0 0 2 0 0 1 0 0 0 0 0 0 0 0 0 0 1. This represents a user having
+     * only typed in 1 (E), 1 (H), 2 (L)s, and 1 (O) [hello]).
+     *
+     * @param file the txt file to read from.
+     */
+    public void readPlayerStats(File file) {
+        try {
+            Scanner reader = new Scanner(file);
+            streakCounter = Integer.parseInt(reader.next());
+            successGames = Integer.parseInt(reader.next());
+            totalGames = Integer.parseInt(reader.next());
+            for (int i = 0; i < 26; i++) {
+                int amount = Integer.parseInt(reader.next());
+                letterUsage.put(Character.toUpperCase(alphabet[i]), amount);
+                System.out.println(letterUsage.entrySet());
+                letterUsage.put(alphabet[i], amount);
+            }
+            reader.close();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
 
 
     public static UserStats getInstance(Database database) {
