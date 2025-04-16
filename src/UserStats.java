@@ -46,7 +46,7 @@ public class UserStats {
     private Label time;
 
     @FXML
-    private void initialize() {
+    public void initialize() {
         if (database == null) {
             database = new Database(); // Initialize database if not set
         }

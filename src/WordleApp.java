@@ -341,6 +341,7 @@ public class WordleApp {
             } else if (!consonants.contains(new Pair<>(character, i+1))) {
                 consonants.add(new Pair<>(character, i+1));
             }
+
         }
     }
 
