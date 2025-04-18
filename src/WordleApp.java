@@ -81,6 +81,9 @@ public class WordleApp {
     @FXML
     private Button adminToolsButton;
 
+    @FXML
+    private Button AIButton;
+
     private final Random random = new Random();
 
     private final int numCol = 5;
@@ -148,6 +151,8 @@ public class WordleApp {
         if(user instanceof Administrator) {
             adminToolsButton.setVisible(true);
             adminToolsButton.setOnAction(_ -> AdminViewController.openWindows());
+            AIButton.setVisible(true);
+            AIButton.setOnAction(_ -> AdminViewController.runAlgorithm(this));
         }
         long startTime = System.currentTimeMillis();
     }
@@ -208,7 +213,7 @@ public class WordleApp {
     }
 
     @FXML
-    private void handleEnterButtonClick() {
+    public void handleEnterButtonClick() {
         String guess = getWord().toUpperCase();
         if(validateWord(guess)) {
             String answer = referenceWord;
@@ -473,6 +478,7 @@ public class WordleApp {
         int randomNumber = random.nextInt(wordList.size());
         referenceWord = wordList.get(randomNumber);
         startTime = System.currentTimeMillis();
+        AdminViewController.setReferenceWord(referenceWord);
         System.out.println(referenceWord);
     }
 
@@ -676,6 +682,13 @@ public class WordleApp {
         }
         timeline.play();
     }
+
+    public void fillWord(String word) {
+        for(int i = 0; i < 5; i++) {
+            addLetterToTextField(word.substring(i, i+1));
+        }
+    }
+
     public File getVocabFile() {
         return vocabFile;
     }

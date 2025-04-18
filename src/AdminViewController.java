@@ -9,12 +9,11 @@ import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 
 import java.io.IOException;
-import java.util.Comparator;
-import java.util.Map;
+import java.util.*;
 import java.util.stream.Collectors;
-import java.util.LinkedHashMap;
 
 public class AdminViewController {
+    static String[] args = new String[1];
     WordleApp wordleApp = new WordleApp();
     Stage stage = new Stage();
 
@@ -107,5 +106,44 @@ public class AdminViewController {
         vocabFileInput.setText(wordleApp.getVocab());
     }
 
+    public static void runAlgorithm(WordleApp app) {
+        try {
+            PythonInvoker.setWordleApp(app);
+            PythonInvoker.main(args);
+        } catch (Exception e) {
+            System.out.println("Error running algorithm");
+        }
+    }
+
+    public static void setReferenceWord(String word) {
+        args[0] = word;
+    }
+
+//    public static void sendResults(Map<String, Object> results) {
+//        try {
+//            System.out.println("Starting sendResults method...");
+//            boolean successful = (boolean) results.get("success");
+//            int guesses = (int) results.get("attempts");
+//            List<String> guessOrder = (List<String>) results.get("guesses");
+//
+//            System.out.println("Got values: success=" + successful + ", attempts=" + guesses);
+//            System.out.println("wordleApp is null? " + (wordleApp == null));
+//
+//            for(int i = 0; i < guesses; i++) {
+//                String word = guessOrder.get(i);
+//                System.out.println("About to fill word: " + word);
+//                if (wordleApp != null) {
+//                    wordleApp.fillWord(word);
+//                    System.out.println("Successfully filled word: " + word);
+//                } else {
+//                    System.out.println("ERROR: Cannot fill word because wordleApp is null");
+//                }
+//            }
+//            System.out.println("Completed sendResults method");
+//        } catch (Exception e) {
+//            System.out.println("Exception in sendResults: " + e.getMessage());
+//            e.printStackTrace();
+//        }
+//    }
 
 }
