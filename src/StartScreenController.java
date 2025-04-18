@@ -24,22 +24,29 @@ import javafx.stage.Stage;
 import java.io.File;
 import java.io.IOException;
 
+/**
+ * Start Screen Controller Class
+ */
 public class StartScreenController {
 
     private File userFile;
-    public static User user;
     private WordleApp wordleApp;
+
+    public static User user;
     public static Database ultimaData = new Database();
     public static String USERNAME;
 
     @FXML
-    public Label loggedInAsLabel;
+    private Label loggedInAsLabel;
 
     @FXML
     private void beginWordle(ActionEvent event) throws IOException {
         Parent mainScreen = FXMLLoader.load(getClass().getResource("wordleUI.fxml"));
         Scene scene = new Scene(mainScreen);
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+        stage.setOnCloseRequest(_ -> {
+
+        });
         stage.setScene(scene);
         stage.show();
     }
