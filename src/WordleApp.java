@@ -102,6 +102,9 @@ public class WordleApp {
     private Button adminToolsButton;
 
     @FXML
+    private Button AIButton;
+
+    @FXML
     private void initialize() {
         window.setOnKeyReleased(this::handleKeyBoard);
 
@@ -163,6 +166,8 @@ public class WordleApp {
         if(user instanceof Administrator) {
             adminToolsButton.setVisible(true);
             adminToolsButton.setOnAction(_ -> AdminViewController.openWindows());
+            AIButton.setVisible(true);
+            AIButton.setOnAction(_ -> AdminViewController.runAlgorithm(this));
         }
         startTime = System.currentTimeMillis();
     }
@@ -228,7 +233,7 @@ public class WordleApp {
     }
 
     @FXML
-    private void handleEnterButtonClick() {
+    public void handleEnterButtonClick() {
         String guess = getWord().toUpperCase();
         if(validateWord(guess)) {
             String answer = referenceWord;
@@ -280,7 +285,6 @@ public class WordleApp {
             if (currentRow == 6) {
                 loseAndReset();
             }
-
             database.addWord(guess);
             database.getTopThreeGuessedLetters();
             database.getTopThreeGuessedWords();
@@ -526,6 +530,18 @@ public class WordleApp {
     }
 
     /**
+     * Generates a word for the Wordle round
+     */
+    private void generateReferenceWord() {
+        Random random = new Random();
+        int randomNumber = random.nextInt(wordList.size());
+        referenceWord = wordList.get(randomNumber);
+        startTime = System.currentTimeMillis();
+        AdminViewController.setReferenceWord(referenceWord);
+        System.out.println(referenceWord);
+    }
+
+    /**
      * Gets the letters from the Guess and turns it into a word
      * @return the word from the User's guess
      */
@@ -678,6 +694,12 @@ public class WordleApp {
         hintCounter = 2;
         displayGuesses();
         initialize();
+    }
+
+    public void fillWord(String word) {
+        for(int i = 0; i < wordLength; i++) {
+            addLetterToTextField(word.substring(i, i+1));
+        }
     }
 
     public File getVocabFile() {

@@ -51,6 +51,7 @@ public class Vocabulary {
         int randomNumber = random.nextInt(WordleApp.wordList.size());
         WordleApp.referenceWord = WordleApp.wordList.get(randomNumber);
         WordleApp.startTime = System.currentTimeMillis();
+        AdminViewController.setReferenceWord(WordleApp.referenceWord);
         System.out.println(WordleApp.referenceWord);
     }
 }
