@@ -27,7 +27,10 @@ import javafx.util.Pair;
 
 import java.io.FileNotFoundException;
 import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 import java.util.*;
+import java.util.stream.Collectors;
 
 /**
  * Wordle App
@@ -97,6 +100,7 @@ public class WordleApp {
     long startTime;
     long endTime;
     static long bestTime = 0;
+    private WordleApp wordleApp;
 
     @FXML
     private void initialize() {
@@ -140,8 +144,8 @@ public class WordleApp {
 
         userStats.updateMostCommonWords();
         userStats.updateMostCommonLetter();
-        userStats.updateLeastCommonWords();
-        userStats.updateLeastCommonLetter();
+        userStats.updateLeastGuessedWords();
+        userStats.updateLeastCommonLetters();
         userStats.updateTime();
 
         User user = StartScreenController.user;
@@ -262,8 +266,8 @@ public class WordleApp {
             database.getBottomThreeGuessedWords();
             userStats.updateMostCommonWords();
             userStats.updateMostCommonLetter();
-            userStats.updateLeastCommonWords();
-            userStats.updateLeastCommonLetter();
+            userStats.updateLeastGuessedWords();
+            userStats.updateLeastCommonLetters();
 
             System.out.println("Global Data:");
             StartScreenController.ultimaData.addWord(guess);
@@ -471,6 +475,20 @@ public class WordleApp {
 
                 }
             }
+            try{
+                Set<String> exclusions = Files.lines(Paths.get("data/exclusion.txt"))
+                        .map(String::toUpperCase)
+                        .collect(Collectors.toSet());
+                for(int i = 0; i < wordList.size();){
+                    if(exclusions.contains(wordList.get(i))){
+                        wordList.remove(i);
+                    }else{
+                        i++;
+                    }
+                }
+            } catch (IOException e) {
+                System.out.println("Exclusion File Not Found");
+            }
         } catch (FileNotFoundException e) {
             System.out.println("File Not Found");
         }
@@ -484,8 +502,19 @@ public class WordleApp {
         Random random = new Random();
         int randomNumber = random.nextInt(wordList.size());
         referenceWord = wordList.get(randomNumber);
-        startTime = System.currentTimeMillis();
-        System.out.println(referenceWord);
+        try{
+            Set<String> exclusions = Files.lines(Paths.get("data/exclusion.txt"))
+                    .map(String::toUpperCase)
+                    .collect(Collectors.toSet());
+            if(exclusions.contains(referenceWord)){
+                generateReferenceWord();
+            }else{
+                startTime = System.currentTimeMillis();
+                System.out.println(referenceWord);
+            }
+        } catch (IOException e) {
+            System.out.println("Exclusions File Not Found");
+        }
     }
 
     /**

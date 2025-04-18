@@ -8,7 +8,10 @@ import javafx.scene.control.ListView;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 
+import java.io.FileWriter;
 import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 import java.util.Comparator;
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -33,6 +36,10 @@ public class AdminViewController {
     private TextField vocabFileInput;
     @FXML
     private Button vocabFileSubmitButton;
+    @FXML
+    private TextField exclusionInput;
+    @FXML
+    private Button exclusionButton;
 
 
     @FXML
@@ -65,6 +72,8 @@ public class AdminViewController {
         vocabFileInput.setEditable(false);
         vocabFileInput.setStyle("-fx-font-family: 'Arial'; -fx-font-weight: bold; -fx-font-size: 13px; ");
         vocabFileSubmitButton.setStyle("-fx-font-family: 'Arial'; -fx-font-weight: bold; -fx-font-size: 13px; ");
+        exclusionInput.setStyle("-fx-font-family: 'Arial'; -fx-font-weight: bold; -fx-font-size: 13px; ");
+        exclusionButton.setStyle("-fx-font-family: 'Arial'; -fx-font-weight: bold; -fx-font-size: 13px; ");
     }
 
     public static void openWindows() {
@@ -96,6 +105,20 @@ public class AdminViewController {
         Administrator vocabController = new Administrator(stage, wordleApp);
         vocabController.changeVocab();
         vocabFileInput.setText(wordleApp.getVocab());
+    }
+
+    public void adminExcludeButton()throws IOException{
+        String word = exclusionInput.getText().trim();
+        if(Files.lines(Paths.get("data/exclusion.txt"))
+                .noneMatch(line -> line.equals(word))){
+            try {
+                FileWriter writer = new FileWriter("data/exclusion.txt", true);
+                writer.write(word + "\n");
+                writer.close();
+            } catch (IOException e) {
+                System.out.println("Text File not Found");
+            }
+        }
     }
 
 
