@@ -696,6 +696,12 @@ public class WordleApp {
         initialize();
     }
 
+    public void fillWord(String word) {
+        for(int i = 0; i < wordLength; i++) {
+            addLetterToTextField(word.substring(i, i+1));
+        }
+    }
+
     public File getVocabFile() {
         return vocabFile;
     }
