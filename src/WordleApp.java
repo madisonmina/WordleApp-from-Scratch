@@ -141,10 +141,10 @@ public class WordleApp {
         Vocabulary.reloadVocabulary(vocabFile);
         generateLetterLists();
 
-        userStats.updateMostCommonWords();
-        userStats.updateMostCommonLetter();
-        userStats.updateLeastGuessedWords();
-        userStats.updateLeastCommonLetters();
+//        userStats.updateMostCommonWords();
+//        userStats.updateMostCommonLetter();
+//        userStats.updateLeastCommonWords();
+//        userStats.updateLeastCommonLetter();
         userStats.updateTime();
 
         User user = StartScreenController.user;
@@ -286,10 +286,10 @@ public class WordleApp {
             database.getTopThreeGuessedWords();
             database.getBottomThreeGuessedLetters();
             database.getBottomThreeGuessedWords();
-            userStats.updateMostCommonWords();
-            userStats.updateMostCommonLetter();
-            userStats.updateLeastGuessedWords();
-            userStats.updateLeastCommonLetters();
+//            userStats.updateMostCommonWords();
+//            userStats.updateMostCommonLetter();
+//            userStats.updateLeastCommonWords();
+//            userStats.updateLeastCommonLetter();
 
             StartScreenController.ultimaData.addWord(guess);
 
