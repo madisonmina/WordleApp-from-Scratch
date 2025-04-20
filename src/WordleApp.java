@@ -69,10 +69,10 @@ public class WordleApp {
     private Button Q, W, E, R, T, Y, U, I, O, P, A, S, D, F, G, H, J, K, L, Z, X, C, V, B, N, M;
     private User user;
 
-
     private File logFile;
     private Stage statStage;
-
+    private File logFile;
+    private Stage statStage;
     private List<String> actionsLog;
 
     @FXML
@@ -102,6 +102,9 @@ public class WordleApp {
 
     @FXML
     private Button adminToolsButton;
+
+    @FXML
+    private Button AIButton;
 
     @FXML
     private void initialize() {
@@ -143,10 +146,10 @@ public class WordleApp {
         Vocabulary.reloadVocabulary(vocabFile);
         generateLetterLists();
 
-        userStats.updateMostCommonWords();
-        userStats.updateMostCommonLetter();
-        userStats.updateLeastGuessedWords();
-        userStats.updateLeastCommonLetters();
+//        userStats.updateMostCommonWords();
+//        userStats.updateMostCommonLetter();
+//        userStats.updateLeastCommonWords();
+//        userStats.updateLeastCommonLetter();
         userStats.updateTime();
 
         User user = StartScreenController.user;
@@ -165,6 +168,8 @@ public class WordleApp {
         if(user instanceof Administrator) {
             adminToolsButton.setVisible(true);
             adminToolsButton.setOnAction(_ -> AdminViewController.openWindows());
+            AIButton.setVisible(true);
+            AIButton.setOnAction(_ -> AdminViewController.runAlgorithm(this));
         }
         startTime = System.currentTimeMillis();
     }
@@ -230,7 +235,7 @@ public class WordleApp {
     }
 
     @FXML
-    private void handleEnterButtonClick() {
+    public void handleEnterButtonClick() {
         String guess = getWord().toUpperCase();
         if(validateWord(guess)) {
             String answer = referenceWord;
@@ -282,16 +287,15 @@ public class WordleApp {
             if (currentRow == 6) {
                 loseAndReset();
             }
-
             database.addWord(guess);
             database.getTopThreeGuessedLetters();
             database.getTopThreeGuessedWords();
             database.getBottomThreeGuessedLetters();
             database.getBottomThreeGuessedWords();
-            userStats.updateMostCommonWords();
-            userStats.updateMostCommonLetter();
-            userStats.updateLeastGuessedWords();
-            userStats.updateLeastCommonLetters();
+//            userStats.updateMostCommonWords();
+//            userStats.updateMostCommonLetter();
+//            userStats.updateLeastCommonWords();
+//            userStats.updateLeastCommonLetter();
 
             StartScreenController.ultimaData.addWord(guess);
 
@@ -330,6 +334,22 @@ public class WordleApp {
             textField.setText("");
         }
         currentPosition = 0;
+    }
+    private void showInvalidLengthPopup() {
+        Label popUpLabel = new Label("NOT ENOUGH LETTERS");
+        popUpLabel.setTextFill(Color.BLACK); // Set text color
+        popUpLabel.setStyle("-fx-font-family: 'Arial'; -fx-font-weight: bold; -fx-font-size: 13px; " +
+                "-fx-background-color: LIGHTGRAY; -fx-padding: 10;");
+        StackPane popUpPane = new StackPane(popUpLabel);
+        Scene popUpScene = new Scene(popUpPane, 150, 50);
+        Stage popUpStage = new Stage();
+        popUpStage.setX(557);
+        popUpStage.setY(100);
+        popUpStage.setScene(popUpScene);
+        popUpStage.show();
+        PauseTransition pause = new PauseTransition(Duration.seconds(1.5));
+        pause.setOnFinished(_ -> popUpStage.close());
+        pause.play();
     }
 
     private void showInvalidWordPopup() {
@@ -529,6 +549,18 @@ public class WordleApp {
     }
 
     /**
+     * Generates a word for the Wordle round
+     */
+    private void generateReferenceWord() {
+        Random random = new Random();
+        int randomNumber = random.nextInt(wordList.size());
+        referenceWord = wordList.get(randomNumber);
+        startTime = System.currentTimeMillis();
+        AdminViewController.setReferenceWord(referenceWord);
+        System.out.println(referenceWord);
+    }
+
+    /**
      * Gets the letters from the Guess and turns it into a word
      * @return the word from the User's guess
      */
@@ -681,6 +713,12 @@ public class WordleApp {
         hintCounter = 2;
         displayGuesses();
         initialize();
+    }
+
+    public void fillWord(String word) {
+        for(int i = 0; i < wordLength; i++) {
+            addLetterToTextField(word.substring(i, i+1));
+        }
     }
 
     public File getVocabFile() {

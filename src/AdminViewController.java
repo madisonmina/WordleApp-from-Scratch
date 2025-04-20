@@ -9,12 +9,11 @@ import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 
 import java.io.IOException;
-import java.util.Comparator;
-import java.util.Map;
+import java.util.*;
 import java.util.stream.Collectors;
-import java.util.LinkedHashMap;
 
 public class AdminViewController {
+    static String[] args = new String[1];
     WordleApp wordleApp = new WordleApp();
     Stage stage = new Stage();
 
@@ -107,5 +106,17 @@ public class AdminViewController {
         vocabFileInput.setText(wordleApp.getVocab());
     }
 
+    public static void runAlgorithm(WordleApp app) {
+        try {
+            PythonInvoker.setWordleApp(app);
+            PythonInvoker.main(args);
+        } catch (Exception e) {
+            System.out.println("Error running algorithm");
+            e.printStackTrace();
+        }
+    }
 
+    public static void setReferenceWord(String word) {
+        args[0] = word;
+    }
 }
