@@ -116,6 +116,19 @@ public class AdminViewController {
             e.printStackTrace();
         }
     }
+        public void adminExcludeButton()throws IOException{
+        String word = exclusionInput.getText().trim();
+        if(Files.lines(Paths.get("data/exclusion.txt"))
+                .noneMatch(line -> line.equals(word))){
+            try {
+                FileWriter writer = new FileWriter("data/exclusion.txt", true);
+                writer.write(word + "\n");
+                writer.close();
+            } catch (IOException e) {
+                System.out.println("Text File not Found");
+            }
+        }
+    }
 
     public static void setReferenceWord(String word) {
         args[0] = word;
