@@ -22,16 +22,13 @@ public class Numberle {
     public Numberle() {
         equationsFile = new File("data", "math-official.txt");
         readData();
-        generateReferenceEquation();
     }
 
-    public boolean equationExists(String equation) {
-        if(equation.length() == referenceEquation.length()) {
-            return equationOptions.contains(equation);
-        }
-        return false;
-    }
-
+    /**
+     * Check if an equation contains an '=' sign
+     * @param equation the equation to check
+     * @return true if the equation contains an '=' sign, false otherwise
+     */
     public boolean containsEqualSign(String equation) {
         boolean containsEquals = false;
         int counter = 0;
@@ -53,7 +50,9 @@ public class Numberle {
      */
     public boolean isEquationValid(String equation) {
         String[] parts = equation.split("=");
-        if (parts.length != 2) return false;
+        if (parts.length != 2) {
+            return false;
+        }
 
         double left = 0 + parseExpression(parts[0].trim());
         double right = 0 + parseExpression(parts[1].trim());
@@ -74,7 +73,6 @@ public class Numberle {
         Random random = new Random();
         int randomNumber = random.nextInt(equationOptions.size());
         referenceEquation = equationOptions.get(randomNumber);
-        System.out.println(referenceEquation);
     }
 
     /**
@@ -97,45 +95,68 @@ public class Numberle {
     /**
      * Method that evaluates one side of the expression. Follows PEMDAS rules by doing any multiplication/division
      * first, from left to right, before doing any addition/subtraction, from left to right.
-     * @param expr the mathematical expression to evaluate
+     * @param expression the mathematical expression to evaluate
      * @return the value of the expression.
      */
-    private static double parseExpression(String expr) {
-        java.util.List<Double> numbers = new java.util.ArrayList<>();
-        java.util.List<Character> ops = new java.util.ArrayList<>();
+    private  double parseExpression(String expression) {
+        List<Double> numbers = new ArrayList<>();
+        List<Character> operations = new ArrayList<>();
 
-        // Multiplication and division first, from left to right
+
         int i = 0;
-        while (i < expr.length()) {
+        while (i < expression.length()) {
+            // Handle negative numbers at the start or after operators
+            boolean isNegative = false;
+            if (expression.charAt(i) == '-') {
+                if (i == 0 || "+-*/".indexOf(expression.charAt(i - 1)) != -1) {
+                    isNegative = true;
+                    i++;
+                }
+            }
+
+            // Parse number
             int j = i;
-            while (j < expr.length() && (Character.isDigit(expr.charAt(j)) || expr.charAt(j) == '.')) j++;
-            double num = Double.parseDouble(expr.substring(i, j));
+            while (j < expression.length() && (Character.isDigit(expression.charAt(j))
+                    || expression.charAt(j) == '.')) j++;
+            double num = Double.parseDouble(expression.substring(i, j));
+            if (isNegative) num = -num;
             i = j;
 
-            if (i < expr.length() && (expr.charAt(i) == '*' || expr.charAt(i) == '/')) {
-                char op = expr.charAt(i++);
+            // Do multiplication and division first, from left to right
+            while (i < expression.length() && (expression.charAt(i) == '*' || expression.charAt(i) == '/')) {
+                char op = expression.charAt(i++);
+                boolean nextIsNegative = false;
+                if (expression.charAt(i) == '-') {
+                    nextIsNegative = true;
+                    i++;
+                }
                 int k = i;
-                while (k < expr.length() && (Character.isDigit(expr.charAt(k)) || expr.charAt(k) == '.')) k++;
-                double next = Double.parseDouble(expr.substring(i, k));
+                while (k < expression.length() && (Character.isDigit(expression.charAt(k))
+                        || expression.charAt(k) == '.')) k++;
+
+                double next = Double.parseDouble(expression.substring(i, k));
+                if (nextIsNegative) next = -next;
+
                 num = (op == '*') ? num * next : num / next;
                 i = k;
             }
 
             numbers.add(num);
-            if (i < expr.length() && (expr.charAt(i) == '+' || expr.charAt(i) == '-')) {
-                ops.add(expr.charAt(i++));
+            if (i < expression.length() && (expression.charAt(i) == '+' || expression.charAt(i) == '-')) {
+                operations.add(expression.charAt(i++));
             }
         }
 
-        //Addition and subtraction next, from left to right.
+        // Do addition and subtraction, from left to right now
         double result = numbers.getFirst();
-        for (int x = 0; x < ops.size(); x++) {
-            if (ops.get(x) == '+') {
+        for (int x = 0; x < operations.size(); x++) {
+            if (operations.get(x) == '+') {
                 result += numbers.get(x + 1);
             } else {
                 result -= numbers.get(x + 1);
             }
         }
+
         return result;
     }
 }

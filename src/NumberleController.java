@@ -24,6 +24,7 @@ import javafx.util.Duration;
 
 import java.io.IOException;
 import java.util.*;
+import java.util.regex.Pattern;
 
 public class NumberleController {
     static int guessCounter;
@@ -33,7 +34,7 @@ public class NumberleController {
     private int currentRow = 0;
     private int currentPosition = 0;
 
-    private Random random = new Random();
+    private final Random random = new Random();
 
     private final Numberle model = new Numberle();
 
@@ -45,6 +46,8 @@ public class NumberleController {
 
     @FXML
     private VBox window;
+    @FXML
+    private Label guessDisplay;
 
     @FXML
     private TextField firstOne, firstTwo, firstThree, firstFour, firstFive, firstSix, firstSeven, firstEight;
@@ -112,6 +115,8 @@ public class NumberleController {
 
         model.generateReferenceEquation();
         mathRefEquation = model.getReferenceEquation();
+        System.out.println("Game Equation: " + mathRefEquation);
+        displayGuesses();
     }
 
     private void handleKeyBoard(KeyEvent event) {
@@ -122,7 +127,7 @@ public class NumberleController {
             case BACK_SPACE -> handleBackButtonClick();
             default -> {
                 String input = event.getText();
-                if (input.matches("[0-9+\\-*]") && currentPosition < mathLength) {
+                if (input.matches("[0-9+\\-*/=]") && currentPosition < mathLength) {
                     addLetterToTextField(input);
                 }
             }
@@ -147,12 +152,13 @@ public class NumberleController {
 
     @FXML
     private void handleEnterButtonClick() {
-        String guess = getEquation().toUpperCase();
-        if(guess.length() < mathLength) {
+        String guess = getEquationGuessed();
+        System.out.println(guess);
+        if(guess.length() == mathLength) {
             if(model.containsEqualSign(guess)) {
                 if(model.isEquationValid(guess)) {
                     String answer = mathRefEquation;
-                    int[] colors = new int[] {0, 0, 0, 0, 0};
+                    int[] colors = new int[] {0, 0, 0, 0, 0, 0, 0, 0};
                     for (int i = 0; i < mathLength; i++) {
                         if (guess.charAt(i) == mathRefEquation.charAt(i)) {
                             colors[i] = 2;
@@ -164,7 +170,7 @@ public class NumberleController {
                             char letter = guess.charAt(i);
                             if (answer.contains(String.valueOf(letter))) {
                                 colors[i] = 1;  // Yellow
-                                answer = answer.replaceFirst(String.valueOf(letter), " ");
+                                answer = answer.replaceFirst(Pattern.quote(String.valueOf(letter)), " ");
                             }
                         }
                     }
@@ -172,9 +178,10 @@ public class NumberleController {
                         String letter = guess.substring(i, i + 1);
                         if(answer.contains(letter) && colors[i] == 0) {
                             colors[i] = 1;
-                            answer = answer.replaceFirst(letter, " ");
+                            answer = answer.replaceFirst(Pattern.quote(letter), " ");
                         }
                     }
+
                     for (int i = 0; i < mathLength; i++) {
                         if (colors[i] == 0) {
                             textFields[currentRow][i].setBackground(Background.fill(Color.GRAY));
@@ -188,21 +195,23 @@ public class NumberleController {
                     setEquation(guess);
                     usedElements(guess, colors);
                     mathGuessCounter++;
+                    guessCounter++;
                     currentRow++;
                     currentPosition = 0;
+                    displayGuesses();
                     if (guess.equals(mathRefEquation)) {
                         winAndReset();
                     }
-                    if (currentRow == 8) {
+                    if (currentRow == 6) {
                         loseAndReset();
                     }
                 } else {
                     Animations.wrongAnimation(textFields[currentRow]);
-                    showPopup("THE LEFT SIDE IS NOT EQUAL TO THE RIGHT");
+                    showPopup("NOT EQUAL");
                 }
             } else {
                 Animations.wrongAnimation(textFields[currentRow]);
-                showPopup("NO " + '=' + " SIGN");
+                showPopup("NO " + "=" + " SIGN");
             }
         } else {
             Animations.wrongAnimation(textFields[currentRow]);
@@ -222,7 +231,7 @@ public class NumberleController {
      * Gets the elements from the Guess and turns it into an equation
      * @return the equation from the User's guess
      */
-    private String getEquation() {
+    private String getEquationGuessed() {
         String equation = "";
         for (int i = 0; i < mathLength; i++) {
             equation += textFields[mathGuessCounter][i].getText();
@@ -246,7 +255,7 @@ public class NumberleController {
      * @param input equation guessed by the User
      * @param colors colors to change
      */
-    public void usedElements(String input, int[] colors) {
+    private void usedElements(String input, int[] colors) {
         for (int i = 0; i < mathLength; i++) {
             char operation = input.charAt(i);
             Button button = mathMap.get(operation);
@@ -265,6 +274,37 @@ public class NumberleController {
                 button.setBackground(Background.fill(Color.GRAY));
             }
         }
+    }
+
+    /**
+     * Displays the number of Guesses
+     */
+    public void displayGuesses() {
+        guessDisplay.setText(String.valueOf(mathGuessCounter));
+    }
+
+    /**
+     * Create a popup telling the game's rules.
+     */
+    @FXML
+    private void infoButtonClick() {
+        Label popUpLabel = new Label("""
+                The guess is accepted only with the correct equation.
+                Each guess must contain one “=”.
+                You can only use numbers 0-9 and + - * / = signs.
+                The equation must have an integer to the right of the "=".
+                Guesses are not commutative (a+b=c and b+a=c are different answers).
+                """);
+        popUpLabel.setTextFill(Color.BLACK); // Set text color
+        popUpLabel.setStyle("-fx-font-family: 'Arial'; -fx-font-weight: bold; -fx-font-size: 13px; " +
+                "-fx-background-color: LIGHTGRAY; -fx-padding: 10;");
+        StackPane popUpPane = new StackPane(popUpLabel);
+        Scene popUpScene = new Scene(popUpPane, 467, 110);
+        Stage popUpStage = new Stage();
+        popUpStage.setX(557);
+        popUpStage.setY(100);
+        popUpStage.setScene(popUpScene);
+        popUpStage.show();
     }
 
     private void showPopup(String message) {
@@ -290,7 +330,7 @@ public class NumberleController {
      * Displays A Winner Window
      * Resets the Game
      */
-    public void winAndReset() {
+    private void winAndReset() {
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
         alert.setTitle("Congratulations!");
         alert.setHeaderText(null);
@@ -309,7 +349,7 @@ public class NumberleController {
      * Displays A Loser Window
      * Resets the Game
      */
-    public void loseAndReset() {
+    private void loseAndReset() {
         Alert alert = new Alert(Alert.AlertType.WARNING);
         alert.setTitle("You Lost!");
         alert.setHeaderText(null);
@@ -325,7 +365,7 @@ public class NumberleController {
     /**
      * Resets the Wordle Game
      */
-    public void reset() {
+    private void reset() {
         for (TextField[] row : textFields) {
             for (TextField field : row) {
                 field.setText("");
@@ -338,7 +378,7 @@ public class NumberleController {
         currentPosition = 0;
         currentRow = 0;
         guessCounter = 0;
-        //displayGuesses();
+        displayGuesses();
         initialize();
     }
 
@@ -369,5 +409,4 @@ public class NumberleController {
             }
         }
     }
-
 }
