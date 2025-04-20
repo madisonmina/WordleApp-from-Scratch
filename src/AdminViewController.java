@@ -15,9 +15,9 @@ import java.nio.file.Paths;
 import java.util.Comparator;
 import java.util.Map;
 import java.util.stream.Collectors;
-import java.util.LinkedHashMap;
 
 public class AdminViewController {
+    static String[] args = new String[1];
     WordleApp wordleApp = new WordleApp();
     Stage stage = new Stage();
 
@@ -107,19 +107,17 @@ public class AdminViewController {
         vocabFileInput.setText(wordleApp.getVocab());
     }
 
-    public void adminExcludeButton()throws IOException{
-        String word = exclusionInput.getText().trim();
-        if(Files.lines(Paths.get("data/exclusion.txt"))
-                .noneMatch(line -> line.equals(word))){
-            try {
-                FileWriter writer = new FileWriter("data/exclusion.txt", true);
-                writer.write(word + "\n");
-                writer.close();
-            } catch (IOException e) {
-                System.out.println("Text File not Found");
-            }
+    public static void runAlgorithm(WordleApp app) {
+        try {
+            PythonInvoker.setWordleApp(app);
+            PythonInvoker.main(args);
+        } catch (Exception e) {
+            System.out.println("Error running algorithm");
+            e.printStackTrace();
         }
     }
 
-
+    public static void setReferenceWord(String word) {
+        args[0] = word;
+    }
 }
