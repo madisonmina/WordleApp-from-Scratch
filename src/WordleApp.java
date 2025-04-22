@@ -75,8 +75,6 @@ public class WordleApp {
 
     private File logFile;
     private Stage statStage;
-    private File logFile;
-    private Stage statStage;
     private List<String> actionsLog;
 
     @FXML
