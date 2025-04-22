@@ -27,6 +27,7 @@ public class Vocabulary {
         if (newVocab.exists() && newVocab.isFile()) {
             app.setVocabFile(newVocab);
             app.setVocab(newVocab.getName());
+            app.reset();
         } else {
             System.out.println("Error: New vocabulary file not found.");
         }

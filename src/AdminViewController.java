@@ -1,3 +1,4 @@
+
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -13,7 +14,7 @@ import java.util.Objects;
 
 public class AdminViewController {
     static String[] args = new String[1];
-    WordleApp wordleApp = new WordleApp();
+    static WordleApp wordleApp;
     Stage stage = new Stage();
 
     static Stage adminView;
@@ -104,7 +105,7 @@ public class AdminViewController {
     }
 
     public void adminSubmitButton() {
-        Administrator vocabController = new Administrator(stage, wordleApp);
+        Administrator vocabController = new Administrator(stage);
         vocabController.changeVocab();
         vocabFileInput.setText(wordleApp.getVocab());
     }
@@ -124,5 +125,9 @@ public class AdminViewController {
 
     public static void setReferenceWord(String word) {
         args[0] = word;
+    }
+
+    static void setWordleApp(WordleApp app) {
+        wordleApp = app;
     }
 }

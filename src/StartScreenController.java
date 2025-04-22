@@ -32,7 +32,7 @@ import java.util.Objects;
 public class StartScreenController {
 
     private File userFile;
-    private WordleApp wordleApp;
+//    private WordleApp wordleApp;
 
     public static User user;
     public static Database ultimaData = new Database();
@@ -53,7 +53,7 @@ public class StartScreenController {
         stage.show();
     }
     public void setWordleApp(WordleApp wordleApp) {
-        this.wordleApp = wordleApp;
+//        this.wordleApp = wordleApp;
     }
 
     /**
@@ -115,7 +115,7 @@ public class StartScreenController {
                 }
                 if ("admin".equals(username)) {
                     Stage currentStage = (Stage) loggedInAsLabel.getScene().getWindow();
-                    user = new Administrator(currentStage, wordleApp);
+                    user = new Administrator(currentStage);
                 }
 
                 USERNAME = userInput[0];

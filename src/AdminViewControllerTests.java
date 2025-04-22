@@ -10,7 +10,7 @@ public class AdminViewControllerTests {
     public void initialize(){
         wordleApp = new WordleApp();
         controller = new AdminViewController();
-        controller.wordleApp = wordleApp;
+        AdminViewController.wordleApp = wordleApp;
     }
     @Test
     void testOpenWindows() {

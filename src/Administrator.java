@@ -26,7 +26,7 @@ import javafx.stage.FileChooser;
  */
 public class Administrator extends User {
     private final Stage stage;
-    private final WordleApp wordleApp;
+    private static WordleApp wordleApp;
 
     public void changeVocab() {
         FileChooser fileChooser = new FileChooser();
@@ -35,12 +35,21 @@ public class Administrator extends User {
 
         File selectedFile = fileChooser.showOpenDialog(stage);
         if (selectedFile != null) {
-            Vocabulary.changeVocab(this.wordleApp, selectedFile);
+            Vocabulary.changeVocab(wordleApp, selectedFile);
         }
     }
-    public Administrator(Stage stage, WordleApp wordleApp) {
-        this.stage = stage; // Store the stage reference
-        this.wordleApp = wordleApp; //store the wordleApp reference
+
+    public Administrator(Stage stage) {
+        this.stage = stage;
+    }
+
+//    public Administrator(Stage stage, WordleApp wordleApp) {
+//        this.stage = stage; // Store the stage reference
+//        this.wordleApp = wordleApp; //store the wordleApp reference
+//    }
+
+    static void setWordleApp(WordleApp app) {
+        wordleApp = app;
     }
 
     public static void loadTools() throws IOException {

@@ -75,6 +75,9 @@ public class WordleApp {
 
     @FXML
     private void initialize() {
+        Administrator.setWordleApp(this);
+        AdminViewController.setWordleApp(this);
+
         window.setOnKeyReleased(this::handleKeyBoard);
 
         buttons = new ArrayList<>(Arrays.asList(Q, W, E, R, T, Y, U, I, O, P, A,
