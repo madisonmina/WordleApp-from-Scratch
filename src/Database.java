@@ -5,7 +5,6 @@ import java.util.stream.Collectors;
 /**
  * @author vanget
  * @version 1.0
- * @created 13-Feb-2025 11:13:59 AM
  */
 public class Database {
 
@@ -103,7 +102,7 @@ public class Database {
      * @param <K>    the parameter type associated with each key. In this context, what game data we're reading,
      *               'String' for word data, 'Character' for letter data.
      * @return a LinkedHashMap that contains the top n elements based on their value component,
-     * the hashmap is linked from highest value, to lowest value.
+     * the hashmap is linked from the highest value, to the lowest value.
      */
     public <K> LinkedHashMap<K, Integer> getTopNElements(Map<K, Integer> map, int amount) {
         return map.entrySet()
@@ -126,7 +125,7 @@ public class Database {
      * @param <K>    the parameter type associated with each key. In this context, what game data we're reading,
      *               'String' for word data, 'Character' for letter data.
      * @return a LinkedHashMap that contains the bottom n elements based on their value component,
-     * the hashmap is linked from lowest value, to highest value.
+     * the hashmap is linked from the lowest value, to the highest value.
      */
     public <K> LinkedHashMap<K, Integer> getBottomNElements(Map<K, Integer> map, int amount) {
         return map.entrySet()

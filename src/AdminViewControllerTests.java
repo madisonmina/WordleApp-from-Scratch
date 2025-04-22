@@ -29,7 +29,7 @@ public class AdminViewControllerTests {
     void testAdminSubmitButton() {
         // Simulate changing the vocab file
         String initialVocab = wordleApp.getVocab();
-        controller.adminSubmitButton(null);
+        controller.adminSubmitButton();
         String updatedVocab = wordleApp.getVocab();
 
         // Check if the vocab file was changed (assuming WordleApp updates it)

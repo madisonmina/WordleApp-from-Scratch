@@ -1,14 +1,15 @@
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ListView;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 
 import java.io.IOException;
+import java.util.Objects;
 
 public class AdminViewController {
     static String[] args = new String[1];
@@ -32,7 +33,7 @@ public class AdminViewController {
     private Button vocabFileSubmitButton;
 
     private History history = new History(StartScreenController.USERNAME);
-    private Database database = new Database();
+    private final Database database = new Database();
 
     @FXML
     public void initialize() {
@@ -79,7 +80,7 @@ public class AdminViewController {
             return;
         }
         try {
-            Parent admin = FXMLLoader.load(AdminViewController.class.getResource("fxml_files/AdminViewWindow.fxml"));
+            Parent admin = FXMLLoader.load(Objects.requireNonNull(AdminViewController.class.getResource("fxml_files/AdminViewWindow.fxml")));
             adminView = new Stage();
             adminView.setTitle("Administrator");
             adminView.setScene(new Scene(admin));
@@ -87,7 +88,11 @@ public class AdminViewController {
             adminView.show();
             adminView.toFront();
         } catch (IOException e) {
-            e.printStackTrace();
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("Window Load Error");
+            alert.setHeaderText("Failed to Open Admin View");
+            alert.setContentText("An error occurred while trying to open the Administrator window.\n\n" + e.getMessage());
+            alert.showAndWait();
         }
     }
 
@@ -98,7 +103,7 @@ public class AdminViewController {
         }
     }
 
-    public void adminSubmitButton(ActionEvent actionEvent) {
+    public void adminSubmitButton() {
         Administrator vocabController = new Administrator(stage, wordleApp);
         vocabController.changeVocab();
         vocabFileInput.setText(wordleApp.getVocab());
@@ -109,8 +114,11 @@ public class AdminViewController {
             PythonInvoker.setWordleApp(app);
             PythonInvoker.main(args);
         } catch (Exception e) {
-            System.out.println("Error running algorithm");
-            e.printStackTrace();
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("Algorithm Error");
+            alert.setHeaderText("Failed to Run Algorithm");
+            alert.setContentText("An unexpected error occurred while running the algorithm.\n\n" + e.getMessage());
+            alert.showAndWait();
         }
     }
 

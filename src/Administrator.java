@@ -2,7 +2,7 @@
  * Course: SWE2410-121
  * Fall 2024-2025
  * File header contains class Administrator
- * Name: vanget
+ * Name: Group 5
  * Created 2/14/2025
  */
 
@@ -12,6 +12,7 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 import java.io.File;
 import java.io.IOException;
+import java.util.Objects;
 
 import javafx.stage.FileChooser;
 
@@ -24,15 +25,8 @@ import javafx.stage.FileChooser;
  * @version created on 2/14/2025 10:10 AM
  */
 public class Administrator extends User {
-    private File vocabFile;
-    private Stage stage;
-    private WordleApp wordleApp;
-
-
-    public File autoPickWord() {
-        //TODO
-        return null;
-    }
+    private final Stage stage;
+    private final WordleApp wordleApp;
 
     public void changeVocab() {
         FileChooser fileChooser = new FileChooser();
@@ -50,7 +44,7 @@ public class Administrator extends User {
     }
 
     public static void loadTools() throws IOException {
-        Parent stat = FXMLLoader.load(UserStats.class.getResource("fxml_files/AdminViewWindow.fxml"));
+        Parent stat = FXMLLoader.load(Objects.requireNonNull(UserStats.class.getResource("fxml_files/AdminViewWindow.fxml")));
         final Stage[] statStage = {new Stage()};
         statStage[0].setTitle("Admin Tools");
         statStage[0].setScene(new Scene(stat));

@@ -28,7 +28,7 @@ import java.util.Optional;
  * Fall 2024-2025
  * Class PopUp CLass Purpose: Display different pop-up screens based on user actions
  *
- * @author vanget
+ * @author Group 5
  * @version created on 4/16/2025 10:16 AM
  */
 public class PopUpScreen {

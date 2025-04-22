@@ -2,7 +2,7 @@
  * Course: SWE2710 - 121
  * Spring 2025
  * Wordle Project
- * Name: Juan Otapa-Melgar
+ * Name: Group 5
  * Created: 2/23/2025
  */
 
@@ -14,6 +14,7 @@ import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
@@ -23,6 +24,7 @@ import javafx.stage.Stage;
 
 import java.io.File;
 import java.io.IOException;
+import java.util.Objects;
 
 /**
  * Start Screen Controller Class
@@ -41,7 +43,7 @@ public class StartScreenController {
 
     @FXML
     private void beginWordle(ActionEvent event) throws IOException {
-        Parent mainScreen = FXMLLoader.load(getClass().getResource("fxml_files/wordleUI.fxml"));
+        Parent mainScreen = FXMLLoader.load(Objects.requireNonNull(getClass().getResource("fxml_files/wordleUI.fxml")));
         Scene scene = new Scene(mainScreen);
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
         stage.setOnCloseRequest(_ -> {
@@ -104,7 +106,11 @@ public class StartScreenController {
                         loggedInAsLabel.setText("Logged in as '" + userInput[0] + "'");
                         login.close();
                     } catch (IOException e) {
-                        e.printStackTrace();
+                        Alert alert = new Alert(Alert.AlertType.ERROR);
+                        alert.setTitle("File Error");
+                        alert.setHeaderText("Unable to create user file");
+                        alert.setContentText("An error occurred while creating the user file. Please try again.\n\n" + e.getMessage());
+                        alert.showAndWait();
                     }
                 }
                 if ("admin".equals(username)) {
@@ -113,7 +119,7 @@ public class StartScreenController {
                 }
 
                 USERNAME = userInput[0];
-                ultimaData.history.getData();
+                Database.history.getData();
             });
 
             Scene scene = new Scene(vbox, 300, 300);

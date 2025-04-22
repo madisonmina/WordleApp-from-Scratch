@@ -2,7 +2,7 @@
  * Course: SWE2410-121
  * Fall 2024-2025
  * File header contains class JUnitTests
- * Name: vanget
+ * Name: Group 5
  * Created 4/9/2025
  */
 
@@ -20,7 +20,7 @@ import java.util.Scanner;
  * @version created on 4/9/2025 6:27 PM
  */
 public class JUnitTests {
-    /// JUNIT TEST METHODS ///
+    // JUNIT TEST METHODS //
 
     /**
      * JUnit Test Method Created Solely for Generating a Vocab List.

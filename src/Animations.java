@@ -2,7 +2,7 @@
  * Course: SWE2410-121
  * Fall 2024-2025
  * File header contains class Animations
- * Name: vanget
+ * Name: Group 5
  * Created 4/9/2025
  */
 
@@ -44,7 +44,7 @@ public class Animations {
             rotateTransition.setDuration(Duration.seconds(0.7));
             rotateTransition.setAutoReverse(false);
 
-            KeyFrame keyFrame = new KeyFrame(Duration.seconds(delay), e -> rotateTransition.play());
+            KeyFrame keyFrame = new KeyFrame(Duration.seconds(delay), _ -> rotateTransition.play());
             timeline.getKeyFrames().add(keyFrame);
             delay += 0.2;
         }
