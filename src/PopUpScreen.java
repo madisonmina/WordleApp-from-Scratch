@@ -7,18 +7,26 @@
  */
 
 import javafx.animation.PauseTransition;
+import javafx.event.ActionEvent;
+import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
 import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
+import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.util.Duration;
+
+import java.io.IOException;
+import java.util.Optional;
 
 /**
  * Course SWE2410-121
  * Fall 2024-2025
- * Class EndScreen Purpose: Display different outcomes based on user performance
+ * Class PopUp CLass Purpose: Display different pop-up screens based on user actions
  *
  * @author vanget
  * @version created on 4/16/2025 10:16 AM
@@ -61,5 +69,34 @@ public class PopUpScreen {
         PauseTransition pause = new PauseTransition(Duration.seconds(1.5));
         pause.setOnFinished(_ -> popUpStage.close());
         pause.play();
+    }
+
+    public static void exitPopUp(ActionEvent actionEvent, Button adminToolsButton, UserStats userStats) {
+        Stage stage = (Stage) ((javafx.scene.Node) actionEvent.getSource()).getScene().getWindow();
+        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+        alert.initModality(Modality.WINDOW_MODAL);
+        alert.initOwner(stage);
+        alert.setTitle("Confirm Exit");
+        alert.setHeaderText(null);
+        String message = """
+                Are you sure you want to exit?\s
+                Confirm to log out and\s
+                return to the start screen.""";
+        Label content = new Label(message);
+        content.setStyle("-fx-font-family: 'Arial'; -fx-font-size: 13px; -fx-font-weight: bold;");
+        alert.getDialogPane().setContent(content);
+        Optional<ButtonType> result = alert.showAndWait();
+        if (result.isPresent() && result.get() == ButtonType.OK) {
+            try {
+                FXMLLoader loader = new FXMLLoader(PopUpScreen.class.getResource("fxml_files/wordleStartScreen.fxml"));
+                Scene startScene = new Scene(loader.load());
+                stage.setScene(startScene);
+                StartScreenController.user = null;
+                adminToolsButton.setVisible(false);
+                userStats.resetGuess();
+            } catch (IOException e) {
+                System.out.println("Exiting Error");
+            }
+        }
     }
 }

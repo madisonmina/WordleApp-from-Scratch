@@ -89,7 +89,7 @@ public class UserStats {
         }
         try {
             database = wordleDatabase;
-            Parent stat = FXMLLoader.load(Objects.requireNonNull(UserStats.class.getResource("UserStats.fxml")));
+            Parent stat = FXMLLoader.load(Objects.requireNonNull(UserStats.class.getResource("fxml_files/UserStats.fxml")));
             statStage = new Stage();
             statStage.setTitle("Stats");
             statStage.setScene(new Scene(stat));
@@ -152,28 +152,6 @@ public class UserStats {
 			}
         }
     }
-
-//	public void updateMostCommonWords() {
-//		if (mostWords != null) {
-//			mostWords.setText(String.valueOf(database.getTopThreeGuessedWords()));
-//		}
-//
-//	}
-//	public void updateMostCommonLetter() {
-//		if (mostLetters != null) {
-//			mostLetters.setText(String.valueOf(database.getTopThreeGuessedLetters()));
-//		}
-//	}
-//	public void updateLeastCommonWords() {
-//		if (leastWords != null) {
-//			leastWords.setText(String.valueOf(database.getBottomThreeGuessedWords()));
-//		}
-//	}
-//	public void updateLeastCommonLetter() {
-//		if (leastLetters != null) {
-//			leastLetters.setText(String.valueOf(database.getBottomThreeGuessedLetters()));
-//		}
-//	}
 
     public void resetGuess() {
         guess = new ArrayList<>();

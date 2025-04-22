@@ -9,8 +9,6 @@ import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 
 import java.io.IOException;
-import java.util.*;
-import java.util.stream.Collectors;
 
 public class AdminViewController {
     static String[] args = new String[1];
@@ -81,7 +79,7 @@ public class AdminViewController {
             return;
         }
         try {
-            Parent admin = FXMLLoader.load(AdminViewController.class.getResource("AdminViewWindow.fxml"));
+            Parent admin = FXMLLoader.load(AdminViewController.class.getResource("fxml_files/AdminViewWindow.fxml"));
             adminView = new Stage();
             adminView.setTitle("Administrator");
             adminView.setScene(new Scene(admin));

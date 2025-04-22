@@ -8,23 +8,16 @@
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.geometry.Pos;
-import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
-import javafx.scene.text.Text;
-import javafx.stage.Modality;
 import javafx.scene.layout.VBox;
-import javafx.stage.Stage;
+
 import java.io.File;
-import javafx.util.Pair;
 
 import java.io.FileNotFoundException;
-import java.io.IOException;
 import java.io.PrintWriter;
 import java.util.*;
 
@@ -51,41 +44,27 @@ public class WordleApp {
     private final int numRow = 6;
     private boolean hardMode = false;
     private List<Button> buttons;
+    private HashMap<Character, Button> letterMap;
 
     private final TextField[][] textFields = new TextField[numRow][numCol];
-    private final HashMap<Character, Button> letterMap = new HashMap<>();
     private final Database database = new Database();
     private final UserStats userStats = new UserStats(database);
-
-    private List<Pair<Character, Integer>> consonants = new ArrayList<>();
-    private List<Pair<Character, Integer>> vowels = new ArrayList<>();
 
     @FXML
     private Button Q, W, E, R, T, Y, U, I, O, P, A, S, D, F, G, H, J, K, L, Z, X, C, V, B, N, M;
 
-    private User user;
     private File logFile;
-    private Stage statStage;
     private List<String> actionsLog;
 
     @FXML
     private VBox window;
 
+    @FXML
+    private Button hardModeButton;
+
     // Create a 2D array to hold all the TextField references
     @FXML
-    private TextField firstOne, firstTwo, firstThree, firstFour, firstFive;
-    @FXML
-    private TextField secondOne, secondTwo, secondThree, secondFour, secondFive;
-    @FXML
-    private TextField thirdOne, thirdTwo, thirdThree, thirdFour, thirdFive;
-    @FXML
-    private TextField fourthOne, fourthTwo, fourthThree, fourthFour, fourthFive;
-    @FXML
-    private TextField fifthOne, fifthTwo, fifthThree, fifthFour, fifthFive;
-    @FXML
-    private TextField sixthOne, sixthTwo, sixthThree, sixthFour, sixthFive;
-    @FXML
-    private Button enterButton, backButton;
+    private HBox firstWord, secondWord, thirdWord, fourthWord, fifthWord, sixthWord;
 
     @FXML private Label guessDisplay;
 
@@ -101,43 +80,17 @@ public class WordleApp {
         buttons = new ArrayList<>(Arrays.asList(Q, W, E, R, T, Y, U, I, O, P, A,
                 S, D, F, G, H, J, K, L, Z, X, C, V, B, N, M));
 
-        List<Character> letters = new ArrayList<>(Arrays.asList('Q', 'W', 'E', 'R', 'T', 'Y',
-                'U', 'I', 'O', 'P', 'A', 'S', 'D', 'F', 'G', 'H', 'J', 'K', 'L', 'Z', 'X', 'C',
-                'V', 'B', 'N', 'M'));
+        letterMap = Hint.generateLetterMap(buttons);
+        HBox[] rows = new HBox[]{firstWord, secondWord, thirdWord, fourthWord, fifthWord, sixthWord};
 
-        for (int i = 0; i < letters.size(); i++) {
-            letterMap.put(letters.get(i), buttons.get(i));
-        }
-
-        textFields[0] = new TextField[] {firstOne, firstTwo, firstThree, firstFour, firstFive};
-        textFields[1] = new TextField[] {secondOne, secondTwo, secondThree, secondFour, secondFive};
-        textFields[2] = new TextField[] {thirdOne, thirdTwo, thirdThree, thirdFour, thirdFive};
-        textFields[3] = new TextField[] {fourthOne, fourthTwo, fourthThree, fourthFour, fourthFive};
-        textFields[4] = new TextField[] {fifthOne, fifthTwo, fifthThree, fifthFour, fifthFive};
-        textFields[5] = new TextField[] {sixthOne, sixthTwo, sixthThree, sixthFour, sixthFive};
-
-        for (TextField[] row : textFields) {
-            for (TextField field : row) {
-                field.setBackground(Background.fill(Color.LIGHTGRAY));
-            }
-        }
-        for (Button button : buttons) {
-            button.setBackground(Background.fill(Color.LIGHTGRAY));
-        }
-        enterButton.setBackground(Background.fill(Color.LIGHTGRAY));
-        backButton.setBackground(Background.fill(Color.LIGHTGRAY));
+        LetterChanges.initializeTextFields(rows, textFields);
+        LetterChanges.resetFields(textFields, buttons);
         wordGuessCounter = 0;
         guessCounter = 0;
         displayGuesses();
         // System.out.println(vocabFile);
-        //update vocab file if changed. Also set the reference word
         Vocabulary.reloadVocabulary(this, vocabFile);
-        generateLetterLists();
-
-//        userStats.updateMostCommonWords();
-//        userStats.updateMostCommonLetter();
-//        userStats.updateLeastCommonWords();
-//        userStats.updateLeastCommonLetter();
+        Hint.generateLetterLists(this, letterMap);
         userStats.updateTime();
 
         User user = StartScreenController.user;
@@ -166,6 +119,7 @@ public class WordleApp {
     private void hardMode() {
         hardMode = !hardMode;
         reset();
+        hardModeButton.setStyle(hardMode ? "-fx-background-color: red;" : "-fx-background-color: gray;");
     }
 
     @FXML
@@ -186,104 +140,44 @@ public class WordleApp {
 
     @FXML
     private void openWindow() {
-        database.history.updateData();
-        database.history.getData();
+        Database.history.updateData();
+        Database.history.getData();
         UserStats.openWindows(database);
     }
 
     @FXML
     private void exitGame(ActionEvent actionEvent) {
-        Stage stage = (Stage) ((javafx.scene.Node) actionEvent.getSource()).getScene().getWindow();
-        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
-        alert.initModality(Modality.WINDOW_MODAL);
-        alert.initOwner(stage);
-        alert.setTitle("Confirm Exit");
-        alert.setHeaderText(null);
-        String message = """
-                Are you sure you want to exit?\s
-                Confirm to log out and\s
-                return to the start screen.""";
-        Label content = new Label(message);
-        content.setStyle("-fx-font-family: 'Arial'; -fx-font-size: 13px; -fx-font-weight: bold;");
-        alert.getDialogPane().setContent(content);
-        Optional<ButtonType> result = alert.showAndWait();
-        if (result.isPresent() && result.get() == ButtonType.OK) {
-            try {
-                FXMLLoader loader = new FXMLLoader(getClass().getResource("wordleStartScreen.fxml"));
-                Scene startScene = new Scene(loader.load());
-                stage.setScene(startScene);
-                StartScreenController.user = null;
-                adminToolsButton.setVisible(false);
-                userStats.resetGuess();
-            } catch (IOException e) {
-                System.out.println("Exiting Error");
-            }
-        }
+        PopUpScreen.exitPopUp(actionEvent, adminToolsButton, userStats);
         Database.history.updateData();
     }
 
     @FXML
-    private void handleEnterButtonClick() {
+    void handleEnterButtonClick() {
         String guess = getWord().toUpperCase();
         if(validateWord(guess)) {
             String answer = referenceWord;
-            int[] colors = new int[] {0, 0, 0, 0, 0};
-            for (int i = 0; i < wordLength; i++) {
-                if (guess.charAt(i) == referenceWord.charAt(i)) {
-                    colors[i] = 2;
-                    answer = answer.substring(0, i) + " " + answer.substring(i + 1);
-                }
-            }
-            for (int i = 0; i < wordLength; i++) {
-                if (colors[i] == 0) {
-                    char letter = guess.charAt(i);
-                    if (answer.contains(String.valueOf(letter))) {
-                        colors[i] = 1;  // Yellow
-                        answer = answer.replaceFirst(String.valueOf(letter), " ");
-                    }
-                }
-            }
-            for(int i = 0; i < wordLength; i++) {
-                String letter = guess.substring(i, i + 1);
-                if(answer.contains(letter) && colors[i] == 0) {
-                    colors[i] = 1;
-                    answer = answer.replaceFirst(letter, " ");
-                }
-            }
-            for (int i = 0; i < wordLength; i++) {
-                if (colors[i] == 0) {
-                    textFields[currentRow][i].setBackground(Background.fill(Color.GRAY));
-                } else if (colors[i] == 1) {
-                    textFields[currentRow][i].setBackground(Background.fill(Color.YELLOW));
-                } else {
-                    textFields[currentRow][i].setBackground(Background.fill(Color.GREEN));
-                }
-            }
+            int[] colors = LetterChanges.guessedWordColorChanges(this, guess, answer, textFields, currentRow);
             Animations.flipAnimation(textFields[currentRow]);
             setWord(guess);
-            if (hardMode) {
-                resetLine();
-            } else {
-                usedLetters(guess, colors);
-            }
+
+            if (hardMode) resetLine(); else LetterChanges.usedLetters(guess, colors, letterMap);
+
             wordGuessCounter++;
             currentRow++;
             currentPosition = 0;
+
             if (guess.equals(referenceWord)) {
                 PopUpScreen.resultAndReset(this, 1, startTime, bestTime);
             }
             if (currentRow == 6) {
                 PopUpScreen.resultAndReset(this, 0, startTime, bestTime);
             }
+
             database.addWord(guess);
             database.getTopThreeGuessedLetters();
             database.getTopThreeGuessedWords();
             database.getBottomThreeGuessedLetters();
             database.getBottomThreeGuessedWords();
-//            userStats.updateMostCommonWords();
-//            userStats.updateMostCommonLetter();
-//            userStats.updateLeastCommonWords();
-//            userStats.updateLeastCommonLetter();
 
             StartScreenController.ultimaData.addWord(guess);
 
@@ -334,79 +228,10 @@ public class WordleApp {
         writeToLogFile();
     }
 
-    private void generateLetterLists() {
-        vowels = new ArrayList<>();
-        consonants = new ArrayList<>();
-        char[] chars = referenceWord.toCharArray();
-
-        for (int i = 0; i < chars.length; i++) {
-            char character = Character.toUpperCase(chars[i]);
-            Button letter = letterMap.get(character);
-            if ("AEIOU".contains(letter.getText()) && !vowels.contains(new Pair<>(character, i+1))) {
-                vowels.add(new Pair<>(character, i+1));
-            } else if (!consonants.contains(new Pair<>(character, i+1))) {
-                consonants.add(new Pair<>(character, i+1));
-            }
-
-        }
-    }
-
-    private void updateLetterLists() {
-        char[] chars = referenceWord.toCharArray();
-
-        for (int i = 0; i < chars.length; i++) {
-            char character = Character.toUpperCase(chars[i]);
-            Button letter = letterMap.get(character);
-            if (letter.getBackground().equals(Background.fill(Color.GREEN))) {
-                if ("AEIOU".contains(letter.getText())) {
-                    vowels.remove(new Pair<>(character, i+1));
-                } else {
-                    consonants.remove(new Pair<>(character, i+1));
-                }
-            }
-        }
-    }
-
     @FXML
     private void hintButtonClicked() {
-        updateLetterLists();
-        Stage hint = new Stage();
-        hint.setWidth(300.0);
-        hint.setHeight(300.0);
-
-        VBox root = new VBox();
-
-        Text hintsLeft = new Text("You have " + hintCounter + " hints left");
-        hintsLeft.setStyle("-fx-font-family: 'Arial'; -fx-font-weight: bold; -fx-font-size: 13px; ");
-        Button consonant = new Button("Consonant Hint");
-        consonant.setStyle("-fx-font-family: 'Arial'; -fx-font-weight: bold; -fx-font-size: 13px; ");
-        Button vowel = new Button("Vowel Hint");
-        vowel.setStyle("-fx-font-family: 'Arial'; -fx-font-weight: bold; -fx-font-size: 13px; ");
-        root.getChildren().addAll(hintsLeft, consonant, vowel);
-        root.setAlignment(Pos.CENTER);
-        root.setSpacing(30.0);
-
-        Scene hintScene = new Scene(root);
-
-        hint.setTitle("Hint Window");
-        hint.setScene(hintScene);
-        hint.show();
-
-        HBox hintDisplay = new HBox();
-        hintDisplay.setAlignment(Pos.CENTER);
-
-        if (hintCounter > 0) {
-            consonant.setOnAction(_ -> Hint.getHint(this, 0, hint, hintDisplay, consonants));
-            vowel.setOnAction(_ -> Hint.getHint(this, 1, hint, hintDisplay, vowels));
-        } else {
-            String noMoreHints = "You have used up all of your hints for this round";
-            Text noMoreHintsLeft = new Text(noMoreHints);
-            noMoreHintsLeft.setStyle("-fx-font-family: 'Arial'; -fx-font-weight: bold; -fx-font-size: 13px; ");
-            hintDisplay.getChildren().add(noMoreHintsLeft);
-            Scene noHints = new Scene(hintDisplay);
-            hint.setScene(noHints);
-            hint.show();
-        }
+        Hint.updateLetterLists(this, letterMap);
+        Hint.displayHint(this);
     }
 
     /**
@@ -449,18 +274,6 @@ public class WordleApp {
     }
 
     /**
-     * Generates a word for the Wordle round
-     */
-    private void generateReferenceWord() {
-        Random random = new Random();
-        int randomNumber = random.nextInt(wordList.size());
-        referenceWord = wordList.get(randomNumber);
-        startTime = System.currentTimeMillis();
-        AdminViewController.setReferenceWord(referenceWord);
-        System.out.println(referenceWord);
-    }
-
-    /**
      * Gets the letters from the Guess and turns it into a word
      * @return the word from the User's guess
      */
@@ -479,32 +292,6 @@ public class WordleApp {
     public void setWord(String word) {
         for (int i = 0; i < wordLength; i++) {
             textFields[wordGuessCounter][i].setText(word.substring(i, i + 1));
-        }
-    }
-
-    /**
-     * Shows the letters associated to the reference word
-     * @param word word guessed by the User
-     * @param colors colors to change
-     */
-    public void usedLetters(String word, int[] colors) {
-        for (int i = 0; i < wordLength; i++) {
-            char letter = word.charAt(i);
-            Button button = letterMap.get(letter);
-            Background currentBackground = button.getBackground();
-            Color currentColor = null;
-            if (currentBackground != null && !currentBackground.getFills().isEmpty()) {
-                currentColor = (Color) currentBackground.getFills().getFirst().getFill();
-            }
-
-            if (colors[i] == 2) {
-                button.setBackground(Background.fill(Color.GREEN));
-            } else if (colors[i] == 1 && currentColor != Color.GREEN) {
-                button.setBackground(Background.fill(Color.YELLOW));
-            } else if (colors[i] == 0 && currentColor != Color.GREEN &&
-                    currentColor != Color.YELLOW) {
-                button.setBackground(Background.fill(Color.GRAY));
-            }
         }
     }
 
@@ -597,5 +384,9 @@ public class WordleApp {
 
     public void setTime(long time){
         bestTime = time;
+    }
+
+    public int getHintCounter() {
+        return hintCounter;
     }
 }

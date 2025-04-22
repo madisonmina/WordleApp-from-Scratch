@@ -14,7 +14,6 @@ import java.io.File;
 import java.io.IOException;
 
 import javafx.stage.FileChooser;
-import javafx.stage.Stage;
 
 /**
  * Course SWE2410-121
@@ -51,7 +50,7 @@ public class Administrator extends User {
     }
 
     public static void loadTools() throws IOException {
-        Parent stat = FXMLLoader.load(UserStats.class.getResource("AdminViewWindow.fxml"));
+        Parent stat = FXMLLoader.load(UserStats.class.getResource("fxml_files/AdminViewWindow.fxml"));
         final Stage[] statStage = {new Stage()};
         statStage[0].setTitle("Admin Tools");
         statStage[0].setScene(new Scene(stat));

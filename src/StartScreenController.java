@@ -41,7 +41,7 @@ public class StartScreenController {
 
     @FXML
     private void beginWordle(ActionEvent event) throws IOException {
-        Parent mainScreen = FXMLLoader.load(getClass().getResource("wordleUI.fxml"));
+        Parent mainScreen = FXMLLoader.load(getClass().getResource("fxml_files/wordleUI.fxml"));
         Scene scene = new Scene(mainScreen);
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
         stage.setOnCloseRequest(_ -> {
