@@ -653,8 +653,9 @@ public class WordleApp {
         long duration = endTime - startTime;
         if(bestTime == 0 || duration < bestTime){
             bestTime = duration;
+            bestTime = bestTime / 1000;
         }
-        System.out.println("Time taken: " + bestTime + " ms");
+        System.out.println("Time taken: " + bestTime + " s");
         setTime(bestTime);
         reset();
     }
@@ -679,8 +680,9 @@ public class WordleApp {
         long duration = endTime - startTime;
         if(bestTime == 0 || duration > bestTime){
             bestTime = duration;
+            bestTime = bestTime / 1000;
         }
-        System.out.println("Time taken: " + bestTime + " ms");
+        System.out.println("Time taken: " + bestTime + " s");
         setTime(bestTime);
         reset();
     }
