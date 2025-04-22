@@ -11,7 +11,7 @@
 
 <VBox fx:id="window" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="610.0" style="-fx-background-color: white;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="WordleApp">
    <children>
-      <HBox fx:id="SettingsBox" alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0">
+      <HBox fx:id="SettingsBox" alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0" spacing="2.0">
          <children>
             <Button fx:id="homeButton" focusTraversable="false" mnemonicParsing="false" onAction="#exitGame" prefHeight="43.0" prefWidth="51.0" style="-fx-background-color: white;" text="🏠" textFill="#000000c0">
                <font>
@@ -37,10 +37,15 @@
                   <Font size="21.0" />
                </font>
             </Button>
-            <Button fx:id="hardModeButton" focusTraversable="false" mnemonicParsing="false" onAction="#hardMode" prefHeight="26.0" prefWidth="81.0" style="-fx-background-color: black; -fx-alignment: center; -fx-border-color: black; -fx-border-radius: 10;" text="Hard Mode" textFill="WHITE">
+            <Button fx:id="hardModeButton" focusTraversable="false" mnemonicParsing="false" onAction="#hardMode" prefHeight="26.0" prefWidth="79.0" text="Hard Mode">
                <effect>
-                  <Glow level="0.66" />
+                  <Glow level="0.0" />
                </effect>
+               <font>
+                  <Font name="Arial Bold" size="12.0" />
+               </font>
+            </Button>
+            <Button fx:id="evilModeButton" mnemonicParsing="false" onAction="#evilMode" prefHeight="25.0" prefWidth="77.0" text="Evil Mode">
                <font>
                   <Font name="Arial Bold" size="12.0" />
                </font>
@@ -50,7 +55,7 @@
                   <Font name="Arial" size="18.0" />
                </font>
             </Button>
-            <Label fx:id="guessLabel" alignment="CENTER_RIGHT" prefHeight="15.0" prefWidth="303.0" text="Guess Counter:" textFill="#000000d8">
+            <Label fx:id="guessLabel" alignment="CENTER_RIGHT" prefHeight="15.0" prefWidth="219.0" text="Guess Counter:" textFill="#000000d8">
                <font>
                   <Font name="Arial Bold" size="12.0" />
                </font>
