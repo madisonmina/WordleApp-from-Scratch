@@ -42,19 +42,36 @@ public class StartScreenController {
     private Label loggedInAsLabel;
 
     @FXML
-    private void beginWordle(ActionEvent event) throws IOException {
-        Parent mainScreen = FXMLLoader.load(Objects.requireNonNull(getClass().getResource("fxml_files/wordleUI.fxml")));
-        Scene scene = new Scene(mainScreen);
-        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-        stage.setOnCloseRequest(_ -> {
-
-        });
-        stage.setScene(scene);
-        stage.show();
+    private void beginWordle(ActionEvent event) {
+        try {
+            Parent mainScreen = FXMLLoader.load(getClass().getResource("wordleUI.fxml"));
+            Scene scene = new Scene(mainScreen);
+            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            stage.setScene(scene);
+            stage.show();
+        } catch (IOException e) {
+            System.out.println("Error While Transitioning to Wordle Screen");
+        }
     }
+
+    @FXML
+    private void beginNumberle(ActionEvent event)  {
+        try {
+            Parent mainScreen = FXMLLoader.load(getClass().getResource("Numberle.fxml"));
+            Scene scene = new Scene(mainScreen);
+            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            stage.setScene(scene);
+            stage.show();
+        } catch (IOException e) {
+            System.out.println("Error While Transitioning to Numberle Screen");
+        }
+    }
+
     public void setWordleApp(WordleApp wordleApp) {
 //        this.wordleApp = wordleApp;
     }
+
+
 
     /**
      * Create a popup window to enable the user to login.

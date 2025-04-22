@@ -126,7 +126,7 @@
                      <children>
                         <Label alignment="CENTER" graphicTextGap="10.0" style="-fx-font-family: Arial; -fx-font-size: 14; -fx-font-weight: bold;" text="Change Exclusion File:" />
                         <TextField fx:id="exclusionInput" alignment="CENTER" layoutY="25.0" prefHeight="16.0" prefWidth="195.0" promptText="Type Exclusion Word" style="-fx-background-color: ededed;" />
-                        <Button fx:id="exclusionButton" onAction="#adminSubmitButton" alignment="CENTER" contentDisplay="CENTER" layoutX="206.0" layoutY="24.0" mnemonicParsing="false"  prefHeight="17.0" prefWidth="100.0" style="-fx-background-color: cccccc;" text="Exclude Word" />
+                        <Button fx:id="exclusionButton" onAction="#adminExcludeButton" alignment="CENTER" contentDisplay="CENTER" layoutX="206.0" layoutY="24.0" mnemonicParsing="false"  prefHeight="17.0" prefWidth="100.0" style="-fx-background-color: cccccc;" text="Exclude" />
                      </children>
                   </AnchorPane>
                </children>

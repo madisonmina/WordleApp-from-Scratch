@@ -1,0 +1,435 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.effect.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<VBox fx:id="window" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="610.0" style="-fx-background-color: white;" xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="NumberleController">
+   <children>
+      <HBox fx:id="SettingsBox" alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0">
+         <children>
+            <Button fx:id="homeButton" focusTraversable="false" mnemonicParsing="false" onAction="#exitGame" prefHeight="43.0" prefWidth="51.0" style="-fx-background-color: white;" text="🏠" textFill="#000000c0">
+               <font>
+                  <Font size="20.0" />
+               </font>
+               <padding>
+                  <Insets left="10.0" />
+               </padding>
+            </Button>
+            <Button fx:id="infoButton" focusTraversable="false" mnemonicParsing="false" onAction="#infoButtonClick" prefHeight="26.0" prefWidth="37.0" style="-fx-background-color: white;" text="💡" textOverrun="CLIP">
+               <effect>
+                  <Glow />
+               </effect>
+               <font>
+                  <Font size="17.0" />
+               </font>
+               <padding>
+                  <Insets left="10.0" />
+               </padding>
+            </Button>
+            <Label fx:id="guessLabel" alignment="CENTER_RIGHT" prefHeight="15.0" prefWidth="480.0" text="Guess Counter:" textFill="#000000d8">
+               <font>
+                  <Font name="Arial Bold" size="12.0" />
+               </font>
+               <HBox.margin>
+                  <Insets right="0.0" />
+               </HBox.margin>
+            </Label>
+            <Label fx:id="guessDisplay" text=" ">
+               <font>
+                  <Font name="Arial Bold" size="12.0" />
+               </font>
+            </Label>
+         </children>
+      </HBox>
+      <HBox fx:id="TitleBox" alignment="CENTER" prefHeight="100.0" prefWidth="200.0">
+         <children>
+            <Label fx:id="numberleTitle" alignment="CENTER" contentDisplay="CENTER" text="NUMBERLE" textAlignment="CENTER">
+               <font>
+                  <Font name="Arial Bold" size="34.0" />
+               </font>
+            </Label>
+         </children>
+      </HBox>
+      <HBox prefHeight="44.0" prefWidth="395.0" />
+      <HBox fx:id="firstWord" alignment="CENTER" prefHeight="100.0" prefWidth="395.0" spacing="7.0">
+         <children>
+            <TextField fx:id="firstOne" alignment="CENTER" editable="false" prefHeight="44.0" prefWidth="43.0">
+               <HBox.margin>
+                  <Insets />
+               </HBox.margin>
+               <font>
+                  <Font name="Arial Bold" size="14.0" />
+               </font>
+            </TextField>
+            <TextField fx:id="firstTwo" alignment="CENTER" editable="false" prefHeight="44.0" prefWidth="43.0">
+               <font>
+                  <Font name="Arial Bold" size="14.0" />
+               </font>
+            </TextField>
+            <TextField fx:id="firstThree" alignment="CENTER" editable="false" prefHeight="44.0" prefWidth="43.0">
+               <font>
+                  <Font name="Arial Bold" size="14.0" />
+               </font>
+            </TextField>
+            <TextField fx:id="firstFour" alignment="CENTER" editable="false" prefHeight="44.0" prefWidth="43.0">
+               <font>
+                  <Font name="Arial Bold" size="14.0" />
+               </font>
+            </TextField>
+            <TextField fx:id="firstFive" alignment="CENTER" editable="false" prefHeight="44.0" prefWidth="43.0">
+               <font>
+                  <Font name="Arial Bold" size="14.0" />
+               </font>
+            </TextField>
+            <TextField fx:id="firstSix" alignment="CENTER" editable="false" prefHeight="44.0" prefWidth="43.0">
+               <font>
+                  <Font name="Arial Bold" size="14.0" />
+               </font>
+            </TextField>
+            <TextField fx:id="firstSeven" alignment="CENTER" editable="false" prefHeight="44.0" prefWidth="43.0">
+               <font>
+                  <Font name="Arial Bold" size="14.0" />
+               </font>
+            </TextField>
+            <TextField fx:id="firstEight" alignment="CENTER" editable="false" prefHeight="44.0" prefWidth="43.0">
+               <font>
+                  <Font name="Arial Bold" size="14.0" />
+               </font>
+            </TextField>
+         </children>
+      </HBox>
+      <HBox fx:id="secondWord" alignment="CENTER" prefHeight="100.0" prefWidth="395.0" spacing="7.0">
+         <children>
+            <TextField fx:id="secondOne" alignment="CENTER" editable="false" prefHeight="44.0" prefWidth="43.0">
+               <HBox.margin>
+                  <Insets />
+               </HBox.margin>
+               <font>
+                  <Font name="Arial Bold" size="14.0" />
+               </font>
+            </TextField>
+            <TextField fx:id="secondTwo" alignment="CENTER" editable="false" prefHeight="44.0" prefWidth="43.0">
+               <font>
+                  <Font name="Arial Bold" size="14.0" />
+               </font>
+            </TextField>
+            <TextField fx:id="secondThree" alignment="CENTER" editable="false" prefHeight="44.0" prefWidth="43.0">
+               <font>
+                  <Font name="Arial Bold" size="14.0" />
+               </font>
+            </TextField>
+            <TextField fx:id="secondFour" alignment="CENTER" editable="false" prefHeight="44.0" prefWidth="43.0">
+               <font>
+                  <Font name="Arial Bold" size="14.0" />
+               </font>
+            </TextField>
+            <TextField fx:id="secondFive" alignment="CENTER" editable="false" prefHeight="44.0" prefWidth="43.0">
+               <font>
+                  <Font name="Arial Bold" size="14.0" />
+               </font>
+            </TextField>
+            <TextField fx:id="secondSix" alignment="CENTER" editable="false" prefHeight="44.0" prefWidth="43.0">
+               <font>
+                  <Font name="Arial Bold" size="14.0" />
+               </font>
+            </TextField>
+            <TextField fx:id="secondSeven" alignment="CENTER" editable="false" prefHeight="44.0" prefWidth="43.0">
+               <font>
+                  <Font name="Arial Bold" size="14.0" />
+               </font>
+            </TextField>
+            <TextField fx:id="secondEight" alignment="CENTER" editable="false" prefHeight="44.0" prefWidth="43.0">
+               <font>
+                  <Font name="Arial Bold" size="14.0" />
+               </font>
+            </TextField>
+         </children>
+      </HBox>
+      <HBox fx:id="thirdWord" alignment="CENTER" prefHeight="100.0" prefWidth="395.0" spacing="7.0">
+         <children>
+            <TextField fx:id="thirdOne" alignment="CENTER" editable="false" prefHeight="44.0" prefWidth="43.0">
+               <HBox.margin>
+                  <Insets />
+               </HBox.margin>
+               <font>
+                  <Font name="Arial Bold" size="14.0" />
+               </font>
+            </TextField>
+            <TextField fx:id="thirdTwo" alignment="CENTER" editable="false" prefHeight="44.0" prefWidth="43.0">
+               <font>
+                  <Font name="Arial Bold" size="14.0" />
+               </font>
+            </TextField>
+            <TextField fx:id="thirdThree" alignment="CENTER" editable="false" prefHeight="44.0" prefWidth="43.0">
+               <font>
+                  <Font name="Arial Bold" size="14.0" />
+               </font>
+            </TextField>
+            <TextField fx:id="thirdFour" alignment="CENTER" editable="false" prefHeight="44.0" prefWidth="43.0">
+               <font>
+                  <Font name="Arial Bold" size="14.0" />
+               </font>
+            </TextField>
+            <TextField fx:id="thirdFive" alignment="CENTER" editable="false" prefHeight="44.0" prefWidth="43.0">
+               <font>
+                  <Font name="Arial Bold" size="14.0" />
+               </font>
+            </TextField>
+            <TextField fx:id="thirdSix" alignment="CENTER" editable="false" prefHeight="44.0" prefWidth="43.0">
+               <font>
+                  <Font name="Arial Bold" size="14.0" />
+               </font>
+            </TextField>
+            <TextField fx:id="thirdSeven" alignment="CENTER" editable="false" prefHeight="44.0" prefWidth="43.0">
+               <font>
+                  <Font name="Arial Bold" size="14.0" />
+               </font>
+            </TextField>
+            <TextField fx:id="thirdEight" alignment="CENTER" editable="false" prefHeight="44.0" prefWidth="43.0">
+               <font>
+                  <Font name="Arial Bold" size="14.0" />
+               </font>
+            </TextField>
+         </children>
+      </HBox>
+      <HBox fx:id="fourthWord" alignment="CENTER" prefHeight="100.0" prefWidth="395.0" spacing="7.0">
+         <children>
+            <TextField fx:id="fourthOne" alignment="CENTER" editable="false" prefHeight="44.0" prefWidth="43.0">
+               <HBox.margin>
+                  <Insets />
+               </HBox.margin>
+               <font>
+                  <Font name="Arial Bold" size="14.0" />
+               </font>
+            </TextField>
+            <TextField fx:id="fourthTwo" alignment="CENTER" editable="false" prefHeight="44.0" prefWidth="43.0">
+               <font>
+                  <Font name="Arial Bold" size="14.0" />
+               </font>
+            </TextField>
+            <TextField fx:id="fourthThree" alignment="CENTER" editable="false" prefHeight="44.0" prefWidth="43.0">
+               <font>
+                  <Font name="Arial Bold" size="14.0" />
+               </font>
+            </TextField>
+            <TextField fx:id="fourthFour" alignment="CENTER" editable="false" prefHeight="44.0" prefWidth="43.0">
+               <font>
+                  <Font name="Arial Bold" size="14.0" />
+               </font>
+            </TextField>
+            <TextField fx:id="fourthFive" alignment="CENTER" editable="false" prefHeight="44.0" prefWidth="43.0">
+               <font>
+                  <Font name="Arial Bold" size="14.0" />
+               </font>
+            </TextField>
+            <TextField fx:id="fourthSix" alignment="CENTER" editable="false" prefHeight="44.0" prefWidth="43.0">
+               <font>
+                  <Font name="Arial Bold" size="14.0" />
+               </font>
+            </TextField>
+            <TextField fx:id="fourthSeven" alignment="CENTER" editable="false" prefHeight="44.0" prefWidth="43.0">
+               <font>
+                  <Font name="Arial Bold" size="14.0" />
+               </font>
+            </TextField>
+            <TextField fx:id="fourthEight" alignment="CENTER" editable="false" prefHeight="44.0" prefWidth="43.0">
+               <font>
+                  <Font name="Arial Bold" size="14.0" />
+               </font>
+            </TextField>
+         </children>
+      </HBox>
+      <HBox fx:id="fifthWord" alignment="CENTER" prefHeight="100.0" prefWidth="395.0" spacing="7.0">
+         <children>
+            <TextField fx:id="fifthOne" alignment="CENTER" editable="false" prefHeight="44.0" prefWidth="43.0">
+               <HBox.margin>
+                  <Insets />
+               </HBox.margin>
+               <font>
+                  <Font name="Arial Bold" size="14.0" />
+               </font>
+            </TextField>
+            <TextField fx:id="fifthTwo" alignment="CENTER" editable="false" prefHeight="44.0" prefWidth="43.0">
+               <font>
+                  <Font name="Arial Bold" size="14.0" />
+               </font>
+            </TextField>
+            <TextField fx:id="fifthThree" alignment="CENTER" editable="false" prefHeight="44.0" prefWidth="43.0">
+               <font>
+                  <Font name="Arial Bold" size="14.0" />
+               </font>
+            </TextField>
+            <TextField fx:id="fifthFour" alignment="CENTER" editable="false" prefHeight="44.0" prefWidth="43.0">
+               <font>
+                  <Font name="Arial Bold" size="14.0" />
+               </font>
+            </TextField>
+            <TextField fx:id="fifthFive" alignment="CENTER" editable="false" prefHeight="44.0" prefWidth="43.0">
+               <font>
+                  <Font name="Arial Bold" size="14.0" />
+               </font>
+            </TextField>
+            <TextField fx:id="fifthSix" alignment="CENTER" editable="false" prefHeight="44.0" prefWidth="43.0">
+               <font>
+                  <Font name="Arial Bold" size="14.0" />
+               </font>
+            </TextField>
+            <TextField fx:id="fifthSeven" alignment="CENTER" editable="false" prefHeight="44.0" prefWidth="43.0">
+               <font>
+                  <Font name="Arial Bold" size="14.0" />
+               </font>
+            </TextField>
+            <TextField fx:id="fifthEight" alignment="CENTER" editable="false" prefHeight="44.0" prefWidth="43.0">
+               <font>
+                  <Font name="Arial Bold" size="14.0" />
+               </font>
+            </TextField>
+         </children>
+      </HBox>
+      <HBox fx:id="sixthWord" alignment="CENTER" prefHeight="100.0" prefWidth="395.0" spacing="7.0">
+         <children>
+            <TextField fx:id="sixthOne" alignment="CENTER" editable="false" prefHeight="44.0" prefWidth="43.0">
+               <HBox.margin>
+                  <Insets />
+               </HBox.margin>
+               <font>
+                  <Font name="Arial Bold" size="14.0" />
+               </font>
+            </TextField>
+            <TextField fx:id="sixthTwo" alignment="CENTER" editable="false" prefHeight="44.0" prefWidth="43.0">
+               <font>
+                  <Font name="Arial Bold" size="14.0" />
+               </font>
+            </TextField>
+            <TextField fx:id="sixthThree" alignment="CENTER" editable="false" prefHeight="44.0" prefWidth="43.0">
+               <font>
+                  <Font name="Arial Bold" size="14.0" />
+               </font>
+            </TextField>
+            <TextField fx:id="sixthFour" alignment="CENTER" editable="false" prefHeight="44.0" prefWidth="43.0">
+               <font>
+                  <Font name="Arial Bold" size="14.0" />
+               </font>
+            </TextField>
+            <TextField fx:id="sixthFive" alignment="CENTER" editable="false" prefHeight="44.0" prefWidth="43.0">
+               <font>
+                  <Font name="Arial Bold" size="14.0" />
+               </font>
+            </TextField>
+            <TextField fx:id="sixthSix" alignment="CENTER" editable="false" prefHeight="44.0" prefWidth="43.0">
+               <font>
+                  <Font name="Arial Bold" size="14.0" />
+               </font>
+            </TextField>
+            <TextField fx:id="sixthSeven" alignment="CENTER" editable="false" prefHeight="44.0" prefWidth="43.0">
+               <font>
+                  <Font name="Arial Bold" size="14.0" />
+               </font>
+            </TextField>
+            <TextField fx:id="sixthEight" alignment="CENTER" editable="false" prefHeight="44.0" prefWidth="43.0">
+               <font>
+                  <Font name="Arial Bold" size="14.0" />
+               </font>
+            </TextField>
+         </children>
+      </HBox>
+      <HBox fx:id="keyboardMiddle" alignment="CENTER" prefHeight="65.0" prefWidth="610.0" spacing="5.0" />
+      <HBox fx:id="keyboardTop" alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="5.0">
+         <children>
+            <Button fx:id="number_1" focusTraversable="false" mnemonicParsing="false" onAction="#handleButtonClick" prefHeight="43.0" prefWidth="34.0" text="1">
+               <font>
+                  <Font name="Arial Bold" size="14.0" />
+               </font>
+            </Button>
+            <Button fx:id="number_2" focusTraversable="false" mnemonicParsing="false" onAction="#handleButtonClick" prefHeight="43.0" prefWidth="34.0" text="2">
+               <font>
+                  <Font name="Arial Bold" size="14.0" />
+               </font>
+            </Button>
+            <Button fx:id="number_3" focusTraversable="false" mnemonicParsing="false" onAction="#handleButtonClick" prefHeight="43.0" prefWidth="34.0" text="3">
+               <font>
+                  <Font name="Arial Bold" size="14.0" />
+               </font>
+            </Button>
+            <Button fx:id="number_4" focusTraversable="false" mnemonicParsing="false" onAction="#handleButtonClick" prefHeight="43.0" prefWidth="34.0" text="4">
+               <font>
+                  <Font name="Arial Bold" size="14.0" />
+               </font>
+            </Button>
+            <Button fx:id="number_5" focusTraversable="false" mnemonicParsing="false" onAction="#handleButtonClick" prefHeight="43.0" prefWidth="34.0" text="5">
+               <font>
+                  <Font name="Arial Bold" size="14.0" />
+               </font>
+            </Button>
+            <Button fx:id="number_6" focusTraversable="false" mnemonicParsing="false" onAction="#handleButtonClick" prefHeight="43.0" prefWidth="34.0" text="6">
+               <font>
+                  <Font name="Arial Bold" size="14.0" />
+               </font>
+            </Button>
+            <Button fx:id="number_7" focusTraversable="false" mnemonicParsing="false" onAction="#handleButtonClick" prefHeight="43.0" prefWidth="34.0" text="7">
+               <font>
+                  <Font name="Arial Bold" size="14.0" />
+               </font>
+            </Button>
+            <Button fx:id="number_8" focusTraversable="false" mnemonicParsing="false" onAction="#handleButtonClick" prefHeight="43.0" prefWidth="34.0" text="8">
+               <font>
+                  <Font name="Arial Bold" size="14.0" />
+               </font>
+            </Button>
+            <Button fx:id="number_9" focusTraversable="false" mnemonicParsing="false" onAction="#handleButtonClick" prefHeight="43.0" prefWidth="34.0" text="9">
+               <font>
+                  <Font name="Arial Bold" size="14.0" />
+               </font>
+            </Button>
+            <Button fx:id="number_0" focusTraversable="false" mnemonicParsing="false" onAction="#handleButtonClick" prefHeight="43.0" prefWidth="34.0" text="0">
+               <font>
+                  <Font name="Arial Bold" size="14.0" />
+               </font>
+            </Button>
+         </children>
+      </HBox>
+      <HBox fx:id="keyboardBottom" alignment="CENTER" prefHeight="101.0" prefWidth="610.0" spacing="5.0">
+         <children>
+            <Button fx:id="backButton" mnemonicParsing="false" onAction="#handleBackButtonClick" prefHeight="43.0" prefWidth="64.0" text="⌫">
+               <font>
+                  <Font name="Arial Bold" size="14.0" />
+               </font>
+            </Button>
+            <Button fx:id="addition_symbol" focusTraversable="false" mnemonicParsing="false" onAction="#handleButtonClick" prefHeight="43.0" prefWidth="45.0" text="+">
+               <font>
+                  <Font name="Arial Bold" size="14.0" />
+               </font>
+            </Button>
+            <Button fx:id="subtraction_symbol" focusTraversable="false" mnemonicParsing="false" onAction="#handleButtonClick" prefHeight="43.0" prefWidth="45.0" text="-">
+               <font>
+                  <Font name="Arial Bold" size="14.0" />
+               </font>
+            </Button>
+            <Button fx:id="multiplication_symbol" focusTraversable="false" mnemonicParsing="false" onAction="#handleButtonClick" prefHeight="43.0" prefWidth="45.0" text="*">
+               <font>
+                  <Font name="Arial Bold" size="14.0" />
+               </font>
+            </Button>
+            <Button fx:id="division_symbol" focusTraversable="false" mnemonicParsing="false" onAction="#handleButtonClick" prefHeight="43.0" prefWidth="45.0" text="/">
+               <font>
+                  <Font name="Arial Bold" size="14.0" />
+               </font>
+            </Button>
+            <Button fx:id="equals_symbol" focusTraversable="false" mnemonicParsing="false" onAction="#handleButtonClick" prefHeight="43.0" prefWidth="45.0" text="=">
+               <font>
+                  <Font name="Arial Bold" size="14.0" />
+               </font>
+            </Button>
+            <Button fx:id="enterButton" focusTraversable="false" mnemonicParsing="false" onAction="#handleEnterButtonClick" prefHeight="43.0" prefWidth="64.0" text="Enter">
+               <font>
+                  <Font name="Arial Bold" size="14.0" />
+               </font>
+            </Button>
+         </children>
+      </HBox>
+      <HBox prefHeight="100.0" prefWidth="200.0" />
+   </children>
+</VBox>

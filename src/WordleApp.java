@@ -14,12 +14,17 @@ import javafx.scene.paint.Color;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.VBox;
+import javafx.stage.Stage;
 
 import java.io.File;
 
 import java.io.FileNotFoundException;
+import java.io.IOException;
 import java.io.PrintWriter;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 import java.util.*;
+import java.util.stream.Collectors;
 
 /**
  * Wordle App
@@ -52,6 +57,8 @@ public class WordleApp {
 
     @FXML
     private Button Q, W, E, R, T, Y, U, I, O, P, A, S, D, F, G, H, J, K, L, Z, X, C, V, B, N, M;
+
+    private User user;
 
     private File logFile;
     private List<String> actionsLog;
@@ -176,12 +183,14 @@ public class WordleApp {
                 PopUpScreen.resultAndReset(this, 0, startTime, bestTime);
             }
 
+            System.out.println("Current Player Data:");
             database.addWord(guess);
             database.getTopThreeGuessedLetters();
             database.getTopThreeGuessedWords();
             database.getBottomThreeGuessedLetters();
             database.getBottomThreeGuessedWords();
 
+            System.out.println("Global Data:");
             StartScreenController.ultimaData.addWord(guess);
 
             //add to log file for admin use
@@ -271,8 +280,45 @@ public class WordleApp {
                     wordList.add(line);
                 }
             }
+            try{
+                Set<String> exclusions = Files.lines(Paths.get("data/exclusion.txt"))
+                        .map(String::toUpperCase)
+                        .collect(Collectors.toSet());
+                for(int i = 0; i < wordList.size();){
+                    if(exclusions.contains(wordList.get(i))){
+                        wordList.remove(i);
+                    }else{
+                        i++;
+                    }
+                }
+            } catch (IOException e) {
+                System.out.println("Exclusion File Not Found");
+            }
         } catch (FileNotFoundException e) {
             System.out.println("File Not Found");
+        }
+    }
+
+
+    /**
+     * Generates a word for the Wordle round
+     */
+    private void generateReferenceWord() {
+        Random random = new Random();
+        int randomNumber = random.nextInt(wordList.size());
+        referenceWord = wordList.get(randomNumber);
+        try{
+            Set<String> exclusions = Files.lines(Paths.get("data/exclusion.txt"))
+                    .map(String::toUpperCase)
+                    .collect(Collectors.toSet());
+            if(exclusions.contains(referenceWord)){
+                generateReferenceWord();
+            }else{
+                startTime = System.currentTimeMillis();
+                System.out.println(referenceWord);
+            }
+        } catch (IOException e) {
+            System.out.println("Exclusions File Not Found");
         }
     }
 

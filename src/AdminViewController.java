@@ -9,8 +9,14 @@ import javafx.scene.control.ListView;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 
+import java.io.FileWriter;
 import java.io.IOException;
 import java.util.Objects;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+import java.util.Comparator;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 public class AdminViewController {
     static String[] args = new String[1];
@@ -32,16 +38,37 @@ public class AdminViewController {
     private TextField vocabFileInput;
     @FXML
     private Button vocabFileSubmitButton;
+    @FXML
+    private TextField exclusionInput;
+    @FXML
+    private Button exclusionButton;
 
     private History history = new History(StartScreenController.USERNAME);
     private final Database database = new Database();
 
     @FXML
     public void initialize() {
-        updateMostCommonLetter();
-        updateLeastCommonLetters();
-        updateMostCommonWords();
-        updateLeastGuessedWords();
+        //Find and set the most used letters.
+        Map<Character, Integer> mostGuessedLetters =
+                StartScreenController
+                        .ultimaData
+                        .getTopNElements(StartScreenController.ultimaData.getGuessedLetters(), 9);
+        for (Map.Entry<Character, Integer> entry : mostGuessedLetters.entrySet()) {
+            String key = String.valueOf(entry.getKey());
+            Integer value = entry.getValue();
+            adminMostGuessedLetters.getItems().add(key + " : "  + value);
+        }
+
+        //Find and set the least used letters
+        Map<Character, Integer> leastGuessedLetters =
+                StartScreenController
+                        .ultimaData
+                        .getBottomNElements(StartScreenController.ultimaData.getGuessedLetters(), 9);
+        for (Map.Entry<Character, Integer> entry : leastGuessedLetters.entrySet()) {
+            String key = String.valueOf(entry.getKey());
+            Integer value = entry.getValue();
+            adminLeastGuessedLetters.getItems().add(key + " : "  + value);
+        }
 
         adminMostGuessedWords.getItems().addAll(StartScreenController.ultimaData.getTopThreeGuessedWords());
         adminLeastGuessedWords.getItems().addAll(StartScreenController.ultimaData.getBottomThreeGuessedWords());
@@ -49,30 +76,8 @@ public class AdminViewController {
         vocabFileInput.setEditable(false);
         vocabFileInput.setStyle("-fx-font-family: 'Arial'; -fx-font-weight: bold; -fx-font-size: 13px; ");
         vocabFileSubmitButton.setStyle("-fx-font-family: 'Arial'; -fx-font-weight: bold; -fx-font-size: 13px; ");
-    }
-
-    public void updateMostCommonWords() {
-        if (adminMostGuessedWords != null) {
-            adminMostGuessedWords.getItems().add(String.valueOf(database.getTopThreeGuessedWordsADMIN()));
-        }
-
-    }
-    public void updateMostCommonLetter() {
-        if (adminMostGuessedLetters != null) {
-            adminMostGuessedLetters.getItems().add(String.valueOf(database.getTopThreeGuessedLettersADMIN()));
-        }
-    }
-
-    public void updateLeastCommonLetters() {
-        if(adminLeastGuessedLetters != null) {
-            adminLeastGuessedLetters.getItems().add(String.valueOf(database.getBottomThreeGuessedLettersADMIN()));
-        }
-    }
-
-    public void updateLeastGuessedWords() {
-        if (adminLeastGuessedWords != null) {
-            adminLeastGuessedWords.getItems().add(String.valueOf(database.getBottomThreeGuessedWordsADMIN()));
-        }
+        exclusionInput.setStyle("-fx-font-family: 'Arial'; -fx-font-weight: bold; -fx-font-size: 13px; ");
+        exclusionButton.setStyle("-fx-font-family: 'Arial'; -fx-font-weight: bold; -fx-font-size: 13px; ");
     }
 
     public static void openWindows() {
@@ -120,6 +125,19 @@ public class AdminViewController {
             alert.setHeaderText("Failed to Run Algorithm");
             alert.setContentText("An unexpected error occurred while running the algorithm.\n\n" + e.getMessage());
             alert.showAndWait();
+        }
+    }
+        public void adminExcludeButton()throws IOException{
+        String word = exclusionInput.getText().trim();
+        if(Files.lines(Paths.get("data/exclusion.txt"))
+                .noneMatch(line -> line.equals(word))){
+            try {
+                FileWriter writer = new FileWriter("data/exclusion.txt", true);
+                writer.write(word + "\n");
+                writer.close();
+            } catch (IOException e) {
+                System.out.println("Text File not Found");
+            }
         }
     }
 
