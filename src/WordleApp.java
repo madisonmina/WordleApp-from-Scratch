@@ -27,6 +27,7 @@ import javafx.util.Pair;
 
 import java.io.FileNotFoundException;
 import java.io.IOException;
+import java.io.PrintWriter;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.util.*;
@@ -71,6 +72,9 @@ public class WordleApp {
     @FXML
     private Button Q, W, E, R, T, Y, U, I, O, P, A, S, D, F, G, H, J, K, L, Z, X, C, V, B, N, M;
     private User user;
+
+    private File logFile;
+    private Stage statStage;
     private File logFile;
     private Stage statStage;
     private List<String> actionsLog;
@@ -338,6 +342,23 @@ public class WordleApp {
 
     private void showInvalidWordPopup() {
         Label popUpLabel = new Label("NOT IN WORD LIST");
+        popUpLabel.setTextFill(Color.BLACK); // Set text color
+        popUpLabel.setStyle("-fx-font-family: 'Arial'; -fx-font-weight: bold; -fx-font-size: 13px; " +
+                "-fx-background-color: LIGHTGRAY; -fx-padding: 10;");
+        StackPane popUpPane = new StackPane(popUpLabel);
+        Scene popUpScene = new Scene(popUpPane, 150, 50);
+        Stage popUpStage = new Stage();
+        popUpStage.setX(557);
+        popUpStage.setY(100);
+        popUpStage.setScene(popUpScene);
+        popUpStage.show();
+        PauseTransition pause = new PauseTransition(Duration.seconds(1.5));
+        pause.setOnFinished(_ -> popUpStage.close());
+        pause.play();
+    }
+
+    private void showInvalidLengthPopup() {
+        Label popUpLabel = new Label("INVALID LENGTH");
         popUpLabel.setTextFill(Color.BLACK); // Set text color
         popUpLabel.setStyle("-fx-font-family: 'Arial'; -fx-font-weight: bold; -fx-font-size: 13px; " +
                 "-fx-background-color: LIGHTGRAY; -fx-padding: 10;");
