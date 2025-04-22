@@ -321,22 +321,6 @@ public class WordleApp {
         }
         currentPosition = 0;
     }
-    private void showInvalidLengthPopup() {
-        Label popUpLabel = new Label("NOT ENOUGH LETTERS");
-        popUpLabel.setTextFill(Color.BLACK); // Set text color
-        popUpLabel.setStyle("-fx-font-family: 'Arial'; -fx-font-weight: bold; -fx-font-size: 13px; " +
-                "-fx-background-color: LIGHTGRAY; -fx-padding: 10;");
-        StackPane popUpPane = new StackPane(popUpLabel);
-        Scene popUpScene = new Scene(popUpPane, 150, 50);
-        Stage popUpStage = new Stage();
-        popUpStage.setX(557);
-        popUpStage.setY(100);
-        popUpStage.setScene(popUpScene);
-        popUpStage.show();
-        PauseTransition pause = new PauseTransition(Duration.seconds(1.5));
-        pause.setOnFinished(_ -> popUpStage.close());
-        pause.play();
-    }
 
     private void showInvalidWordPopup() {
         Label popUpLabel = new Label("NOT IN WORD LIST");
