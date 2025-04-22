@@ -1,3 +1,3 @@
-6/3
-{DOWEL=1, PAUSE=1, PRICE=2, HELLO=1, TOWEL=7, START=2}
-{A=3, C=2, D=1, E=12, H=1, I=2, L=10, O=9, P=3, R=4, S=3, T=11, U=1, W=8}
+1/1
+{HELLO=1}
+{E=1, H=1, L=2, O=1}
