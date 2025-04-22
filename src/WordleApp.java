@@ -58,8 +58,6 @@ public class WordleApp {
     @FXML
     private Button Q, W, E, R, T, Y, U, I, O, P, A, S, D, F, G, H, J, K, L, Z, X, C, V, B, N, M;
 
-    private User user;
-
     private File logFile;
     private List<String> actionsLog;
 
@@ -301,28 +299,6 @@ public class WordleApp {
 
 
     /**
-     * Generates a word for the Wordle round
-     */
-    private void generateReferenceWord() {
-        Random random = new Random();
-        int randomNumber = random.nextInt(wordList.size());
-        referenceWord = wordList.get(randomNumber);
-        try{
-            Set<String> exclusions = Files.lines(Paths.get("data/exclusion.txt"))
-                    .map(String::toUpperCase)
-                    .collect(Collectors.toSet());
-            if(exclusions.contains(referenceWord)){
-                generateReferenceWord();
-            }else{
-                startTime = System.currentTimeMillis();
-                System.out.println(referenceWord);
-            }
-        } catch (IOException e) {
-            System.out.println("Exclusions File Not Found");
-        }
-    }
-
-    /**
      * Gets the letters from the Guess and turns it into a word
      * @return the word from the User's guess
      */
@@ -375,8 +351,16 @@ public class WordleApp {
         return wordList.contains(guessedWord);
     }
 
+    public void setReferenceWord(String word) {
+        referenceWord = word;
+    }
+
     public String getReferenceWord() {
         return referenceWord;
+    }
+
+    public List<String> getWordList() {
+        return wordList;
     }
 
     /**

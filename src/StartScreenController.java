@@ -44,7 +44,7 @@ public class StartScreenController {
     @FXML
     private void beginWordle(ActionEvent event) {
         try {
-            Parent mainScreen = FXMLLoader.load(getClass().getResource("wordleUI.fxml"));
+            Parent mainScreen = FXMLLoader.load(Objects.requireNonNull(getClass().getResource("fxml_files/wordleUI.fxml")));
             Scene scene = new Scene(mainScreen);
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
             stage.setScene(scene);
@@ -57,12 +57,13 @@ public class StartScreenController {
     @FXML
     private void beginNumberle(ActionEvent event)  {
         try {
-            Parent mainScreen = FXMLLoader.load(getClass().getResource("Numberle.fxml"));
+            Parent mainScreen = FXMLLoader.load(Objects.requireNonNull(getClass().getResource("fxml_files/Numberle.fxml")));
             Scene scene = new Scene(mainScreen);
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
             stage.setScene(scene);
             stage.show();
         } catch (IOException e) {
+            e.printStackTrace();
             System.out.println("Error While Transitioning to Numberle Screen");
         }
     }

@@ -7,8 +7,13 @@
  */
 
 import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.Random;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 /**
  * Course SWE2410-121
@@ -41,18 +46,28 @@ public class Vocabulary {
         WordleApp.wordList = new ArrayList<>();
         app.setVocabFile(newVocabFile);
         WordleApp.generateList(app.getVocabFile());
-        generateReferenceWord();
+        generateReferenceWord(app);
     }
 
     /**
      * Generates a word for the Wordle round
      */
-    static void generateReferenceWord() {
+    static void generateReferenceWord(WordleApp app) {
         Random random = new Random();
-        int randomNumber = random.nextInt(WordleApp.wordList.size());
-        WordleApp.referenceWord = WordleApp.wordList.get(randomNumber);
-        WordleApp.startTime = System.currentTimeMillis();
-        AdminViewController.setReferenceWord(WordleApp.referenceWord);
-        System.out.println(WordleApp.referenceWord);
+        int randomNumber = random.nextInt(app.getWordList().size());
+        app.setReferenceWord(app.getWordList().get(randomNumber));
+        try{
+            Set<String> exclusions = Files.lines(Paths.get("data/exclusion.txt"))
+                    .map(String::toUpperCase)
+                    .collect(Collectors.toSet());
+            if(exclusions.contains(app.getReferenceWord())){
+                generateReferenceWord(app);
+            }else{
+                app.setTime(System.currentTimeMillis());
+                System.out.println(app.getReferenceWord());
+            }
+        } catch (IOException e) {
+            System.out.println("Exclusions File Not Found");
+        }
     }
 }
