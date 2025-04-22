@@ -27,9 +27,10 @@ import javafx.util.Pair;
 
 import java.io.FileNotFoundException;
 import java.io.IOException;
-import java.io.PrintWriter;
-import java.nio.file.Path;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 import java.util.*;
+import java.util.stream.Collectors;
 
 /**
  * Wordle App
@@ -65,6 +66,7 @@ public class WordleApp {
 
     private List<Pair<Character, Integer>> consonants = new ArrayList<>();
     private List<Pair<Character, Integer>> vowels = new ArrayList<>();
+    private WordleApp wordleApp;
 
     @FXML
     private Button Q, W, E, R, T, Y, U, I, O, P, A, S, D, F, G, H, J, K, L, Z, X, C, V, B, N, M;
@@ -106,6 +108,7 @@ public class WordleApp {
 
     @FXML
     private void initialize() {
+
         window.setOnKeyReleased(this::handleKeyBoard);
 
         buttons = new ArrayList<>(Arrays.asList(Q, W, E, R, T, Y, U, I, O, P, A,
@@ -152,17 +155,6 @@ public class WordleApp {
 
         User user = StartScreenController.user;
 
-        //Initialize a log file if it is null, usually when the program is first ran
-        if (logFile == null && actionsLog == null) {
-           logFile = new File("data", "log_file.txt");
-           actionsLog = new LinkedList<>();
-           addActionDone("# START OF NEW WORDLE SESSION #");
-           writeToLogFile();
-        } else {
-            addActionDone("# NEW WORDLE ROUND #");
-            writeToLogFile();
-        }
-
         if(user instanceof Administrator) {
             adminToolsButton.setVisible(true);
             adminToolsButton.setOnAction(_ -> AdminViewController.openWindows());
@@ -183,6 +175,7 @@ public class WordleApp {
         if (currentPosition < numCol) {
             Button clickedButton = (Button) event.getSource();
             String letter = clickedButton.getText();
+
             addLetterToTextField(letter);
         }
     }
@@ -196,8 +189,6 @@ public class WordleApp {
 
     @FXML
     private void openWindow() {
-        database.history.updateData();
-        database.history.getData();
         UserStats.openWindows(database);
     }
 
@@ -229,7 +220,6 @@ public class WordleApp {
                 System.out.println("Exiting Error");
             }
         }
-        Database.history.updateData();
     }
 
     @FXML
@@ -285,6 +275,7 @@ public class WordleApp {
             if (currentRow == 6) {
                 loseAndReset();
             }
+            System.out.println("Current Player Data:");
             database.addWord(guess);
             database.getTopThreeGuessedLetters();
             database.getTopThreeGuessedWords();
@@ -295,11 +286,8 @@ public class WordleApp {
 //            userStats.updateLeastCommonWords();
 //            userStats.updateLeastCommonLetter();
 
+            System.out.println("Global Data:");
             StartScreenController.ultimaData.addWord(guess);
-
-            //add to log file for admin use
-            addActionDone("PRESSED ENTER");
-            writeToLogFile();
         } else if (guess.length() < 5) {
             Animations.wrongAnimation(textFields[currentRow]);
             showInvalidLengthPopup();
@@ -319,8 +307,6 @@ public class WordleApp {
                 String letter = event.getCode().getChar();
                 if (letter.matches("[a-zA-Z]") && currentPosition < 5) {
                     // System.out.println(letter);
-                    addActionDone("PRESSED " + letter);
-                    writeToLogFile();
                     addLetterToTextField(letter);
                 }
             }
@@ -373,8 +359,6 @@ public class WordleApp {
             currentPosition--;
             textFields[currentRow][currentPosition].setText("");
         }
-        addActionDone("PRESSED BACKSPACE");
-        writeToLogFile();
     }
 
     private void generateLetterLists() {
@@ -489,27 +473,6 @@ public class WordleApp {
         hint.show();
     }
 
-    /**
-     * Record an action the user has done on the wordle app to a list
-     * @param action label of what the user has done (e.g. "PRESSED ENTER", "PRESSED BACKSPACE")
-     */
-    private void addActionDone(String action) {
-        actionsLog.add(action);
-    }
-
-    /**
-     * Write every recorded action into a log file
-     */
-    private void writeToLogFile() {
-        try (PrintWriter writer = new PrintWriter(logFile)) {
-            for (String action : actionsLog) {
-                writer.println(action);
-            }
-        }
-        catch (FileNotFoundException e) {
-            System.out.println("Error while writing to log file.");
-        }
-    }
 
     /**
      * Generates the List of possible words in the provided Dictionary
@@ -522,12 +485,28 @@ public class WordleApp {
                 line = line.toUpperCase();
                 if (!line.isEmpty()) {
                     wordList.add(line);
+
                 }
+            }
+            try{
+                Set<String> exclusions = Files.lines(Paths.get("data/exclusion.txt"))
+                        .map(String::toUpperCase)
+                        .collect(Collectors.toSet());
+                for(int i = 0; i < wordList.size();){
+                    if(exclusions.contains(wordList.get(i))){
+                        wordList.remove(i);
+                    }else{
+                        i++;
+                    }
+                }
+            } catch (IOException e) {
+                System.out.println("Exclusion File Not Found");
             }
         } catch (FileNotFoundException e) {
             System.out.println("File Not Found");
         }
     }
+
 
     /**
      * Generates a word for the Wordle round
@@ -536,9 +515,19 @@ public class WordleApp {
         Random random = new Random();
         int randomNumber = random.nextInt(wordList.size());
         referenceWord = wordList.get(randomNumber);
-        startTime = System.currentTimeMillis();
-        AdminViewController.setReferenceWord(referenceWord);
-        System.out.println(referenceWord);
+        try{
+            Set<String> exclusions = Files.lines(Paths.get("data/exclusion.txt"))
+                    .map(String::toUpperCase)
+                    .collect(Collectors.toSet());
+            if(exclusions.contains(referenceWord)){
+                generateReferenceWord();
+            }else{
+                startTime = System.currentTimeMillis();
+                System.out.println(referenceWord);
+            }
+        } catch (IOException e) {
+            System.out.println("Exclusions File Not Found");
+        }
     }
 
     /**
