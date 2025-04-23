@@ -17,6 +17,7 @@ import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
+import javafx.scene.paint.Paint;
 import javafx.scene.text.Text;
 import javafx.stage.Modality;
 import javafx.scene.layout.VBox;
@@ -54,6 +55,7 @@ public class WordleApp {
     private int currentRow = 0;
     private int currentPosition = 0;
     private boolean hardMode = false;
+    private boolean evilMode = false;
     private List<Button> buttons;
 
     private final int wordLength = 5;
@@ -71,6 +73,8 @@ public class WordleApp {
 
     @FXML
     private Button Q, W, E, R, T, Y, U, I, O, P, A, S, D, F, G, H, J, K, L, Z, X, C, V, B, N, M;
+    @FXML
+    private Button hardModeButton, evilModeButton;
     private User user;
 
     private File logFile;
@@ -96,7 +100,6 @@ public class WordleApp {
     @FXML
     private Button enterButton, backButton;
 
-    @FXML private Label avgGuesses, mostLetters, mostWords, leastLetters, leastWords;
     @FXML private Label guessLabel, guessDisplay;
 
     @FXML
@@ -148,11 +151,6 @@ public class WordleApp {
         //update vocab file if changed. Also set the reference word
         Vocabulary.reloadVocabulary(vocabFile);
         generateLetterLists();
-
-//        userStats.updateMostCommonWords();
-//        userStats.updateMostCommonLetter();
-//        userStats.updateLeastCommonWords();
-//        userStats.updateLeastCommonLetter();
         userStats.updateTime();
 
         User user = StartScreenController.user;
@@ -167,9 +165,35 @@ public class WordleApp {
     }
 
     @FXML
-    private void hardMode() {
-        hardMode = !hardMode;
-        reset();
+    private void evilMode(ActionEvent event) {
+        Button clickedEvilModeButton = (Button) event.getSource();
+        if (!evilMode) {
+            clickedEvilModeButton.setBackground(Background.fill(Color.PURPLE));
+            clickedEvilModeButton.setTextFill(Color.WHITE);
+            evilMode = true;
+            reset();
+        } else {
+            clickedEvilModeButton.setBackground(Background.fill(Color.LIGHTGRAY));
+            clickedEvilModeButton.setTextFill(Color.BLACK);
+            evilMode = false;
+            reset();
+        }
+    }
+
+    @FXML
+    private void hardMode(ActionEvent event) {
+        Button clickedHardModeButton = (Button) event.getSource();
+        if (!hardMode) {
+            clickedHardModeButton.setBackground(Background.fill(Color.MAROON));
+            clickedHardModeButton.setTextFill(Color.WHITE);
+            hardMode = true;
+            reset();
+        } else {
+            clickedHardModeButton.setBackground(Background.fill(Color.LIGHTGRAY));
+            clickedHardModeButton.setTextFill(Color.BLACK);
+            hardMode = false;
+            reset();
+        }
     }
 
     @FXML
@@ -406,11 +430,11 @@ public class WordleApp {
         VBox root = new VBox();
 
         Text hintsLeft = new Text("You have " + hintCounter + " hints left");
-        hintsLeft.setStyle("-fx-font-family: 'Arial'; -fx-font-weight: bold; -fx-font-size: 13px; ");
+        hintsLeft.setStyle("-fx-font-family: 'Arial'; -fx-font-weight: bold; -fx-font-size: 12px; ");
         Button consonant = new Button("Consonant Hint");
-        consonant.setStyle("-fx-font-family: 'Arial'; -fx-font-weight: bold; -fx-font-size: 13px; ");
+        consonant.setStyle("-fx-font-family: 'Arial'; -fx-font-weight: bold; -fx-font-size: 12px; ");
         Button vowel = new Button("Vowel Hint");
-        vowel.setStyle("-fx-font-family: 'Arial'; -fx-font-weight: bold; -fx-font-size: 13px; ");
+        vowel.setStyle("-fx-font-family: 'Arial'; -fx-font-weight: bold; -fx-font-size: 12px; ");
         root.getChildren().addAll(hintsLeft, consonant, vowel);
         root.setAlignment(Pos.CENTER);
         root.setSpacing(30.0);
@@ -428,9 +452,10 @@ public class WordleApp {
             consonant.setOnAction(_ -> getConsonant(hint, hintDisplay));
             vowel.setOnAction(_ -> getVowel(hint, hintDisplay));
         } else {
-            String noMoreHints = "You have used up all of your hints for this round";
+            String noMoreHints = "You have used up all of your \n" +
+                    "hints for this round";
             Text noMoreHintsLeft = new Text(noMoreHints);
-            noMoreHintsLeft.setStyle("-fx-font-family: 'Arial'; -fx-font-weight: bold; -fx-font-size: 13px; ");
+            noMoreHintsLeft.setStyle("-fx-font-family: 'Arial'; -fx-font-weight: bold; -fx-font-size: 12px; ");
             hintDisplay.getChildren().add(noMoreHintsLeft);
             Scene noHints = new Scene(hintDisplay);
             hint.setScene(noHints);
