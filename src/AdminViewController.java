@@ -34,34 +34,46 @@ public class AdminViewController {
     @FXML
     private Button vocabFileSubmitButton;
 
+    private History history = new History(StartScreenController.USERNAME);
+    private Database database = new Database();
 
     @FXML
     public void initialize() {
-        //Find and set the most used letters.
-        Map<Character, Integer> mostGuessedLetters =
-                StartScreenController
-                        .ultimaData
-                        .getTopNElements(StartScreenController.ultimaData.getGuessedLetters(), 9);
-        for (Map.Entry<Character, Integer> entry : mostGuessedLetters.entrySet()) {
-            String key = String.valueOf(entry.getKey());
-            Integer value = entry.getValue();
-            adminMostGuessedLetters.getItems().add(key + " : "  + value);
-        }
-
-        //Find and set the least used letters
-        Map<Character, Integer> leastGuessedLetters =
-                StartScreenController
-                        .ultimaData
-                        .getBottomNElements(StartScreenController.ultimaData.getGuessedLetters(), 9);
-        for (Map.Entry<Character, Integer> entry : leastGuessedLetters.entrySet()) {
-            String key = String.valueOf(entry.getKey());
-            Integer value = entry.getValue();
-            adminLeastGuessedLetters.getItems().add(key + " : "  + value);
-        }
+        updateMostCommonLetter();
+        updateLeastCommonLetters();
+        updateMostCommonWords();
+        updateLeastGuessedWords();
 
         adminMostGuessedWords.getItems().addAll(StartScreenController.ultimaData.getTopThreeGuessedWords());
         adminLeastGuessedWords.getItems().addAll(StartScreenController.ultimaData.getBottomThreeGuessedWords());
         vocabFileInput.setText(wordleApp.getVocab());
+        vocabFileInput.setEditable(false);
+        vocabFileInput.setStyle("-fx-font-family: 'Arial'; -fx-font-weight: bold; -fx-font-size: 13px; ");
+        vocabFileSubmitButton.setStyle("-fx-font-family: 'Arial'; -fx-font-weight: bold; -fx-font-size: 13px; ");
+    }
+
+    public void updateMostCommonWords() {
+        if (adminMostGuessedWords != null) {
+            adminMostGuessedWords.getItems().add(String.valueOf(database.getTopThreeGuessedWordsADMIN()));
+        }
+
+    }
+    public void updateMostCommonLetter() {
+        if (adminMostGuessedLetters != null) {
+            adminMostGuessedLetters.getItems().add(String.valueOf(database.getTopThreeGuessedLettersADMIN()));
+        }
+    }
+
+    public void updateLeastCommonLetters() {
+        if(adminLeastGuessedLetters != null) {
+            adminLeastGuessedLetters.getItems().add(String.valueOf(database.getBottomThreeGuessedLettersADMIN()));
+        }
+    }
+
+    public void updateLeastGuessedWords() {
+        if (adminLeastGuessedWords != null) {
+            adminLeastGuessedWords.getItems().add(String.valueOf(database.getBottomThreeGuessedWordsADMIN()));
+        }
     }
 
     public static void openWindows() {
