@@ -13,9 +13,6 @@ import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
-import javafx.scene.paint.Paint;
-import javafx.scene.text.Text;
-import javafx.stage.Modality;
 import javafx.scene.layout.VBox;
 
 import java.io.File;
@@ -56,7 +53,6 @@ public class WordleApp {
     private HashMap<Character, Button> letterMap;
 
     private final TextField[][] textFields = new TextField[numRow][numCol];
-    private final HashMap<Character, Button> letterMap = new HashMap<>();
     private final Database database = Database.getInstance();
     private final UserStats userStats = new UserStats(database);
 
@@ -146,19 +142,11 @@ public class WordleApp {
     }
 
     @FXML
-    private void hardMode(ActionEvent event) {
-        Button clickedHardModeButton = (Button) event.getSource();
-        if (!hardMode) {
-            clickedHardModeButton.setBackground(Background.fill(Color.MAROON));
-            clickedHardModeButton.setTextFill(Color.WHITE);
-            hardMode = true;
-            reset();
-        } else {
-            clickedHardModeButton.setBackground(Background.fill(Color.LIGHTGRAY));
-            clickedHardModeButton.setTextFill(Color.BLACK);
-            hardMode = false;
-            reset();
-        }
+    private void hardMode() {
+        hardMode = !hardMode;
+        hardModeButton.setStyle(hardMode ? "-fx-background-color: maroon;" : "-fx-background-color: gray;");
+        hardModeButton.setTextFill(hardMode ? Color.WHITE : Color.BLACK);
+        reset();
     }
 
     @FXML

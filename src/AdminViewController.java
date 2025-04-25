@@ -44,7 +44,6 @@ public class AdminViewController {
     private Button exclusionButton;
 
     private History history = new History(StartScreenController.USERNAME);
-    private final Database database = new Database();
 
     @FXML
     public void initialize() {
