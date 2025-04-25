@@ -40,17 +40,17 @@
          <children>
             <HBox alignment="CENTER" prefHeight="69.0" prefWidth="610.0" spacing="20.0">
                <children>
-                  <Button fx:id="loginButton" alignment="CENTER" mnemonicParsing="false" onAction="#handleLoginButton" prefHeight="53.0" prefWidth="126.0" style="-fx-background-color: lightgray;" text="LOGIN">
+                  <Button fx:id="loginButton" alignment="CENTER" mnemonicParsing="false" onAction="#handleLoginButton" prefHeight="53.0" prefWidth="126.0" style="-fx-background-color: black;" text="LOGIN" textFill="WHITE">
                      <font>
                         <Font name="Arial Bold" size="16.0" />
                      </font>
                   </Button>
-                  <Button fx:id="playButton" alignment="CENTER" mnemonicParsing="false" onAction="#beginWordle" prefHeight="53.0" prefWidth="126.0" style="-fx-background-color: black;" text="PLAY" textFill="WHITE">
+                  <Button fx:id="playButton" alignment="CENTER" mnemonicParsing="false" onAction="#beginWordle" prefHeight="53.0" prefWidth="126.0" style="-fx-background-color: green;" text="PLAY" textFill="WHITE">
                      <font>
                         <Font name="Arial Bold" size="16.0" />
                      </font>
                   </Button>
-                  <Button fx:id="numberleButton" alignment="CENTER" mnemonicParsing="false" onAction="#beginNumberle" prefHeight="53.0" prefWidth="126.0" style="-fx-background-color: black;" text="NUMBERLE" textFill="WHITE">
+                  <Button fx:id="numberleButton" alignment="CENTER" mnemonicParsing="false" onAction="#beginNumberle" prefHeight="53.0" prefWidth="126.0" style="-fx-background-color: darkblue;" text="NUMBERLE" textFill="WHITE">
                      <font>
                         <Font name="Arial Bold" size="16.0" />
                      </font>

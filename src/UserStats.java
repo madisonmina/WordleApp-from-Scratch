@@ -46,13 +46,9 @@ public class UserStats {
 	@FXML
 	public void initialize() {
 		if (database == null) {
-			database = new Database(); // Initialize database if not set
+			database = new Database();
 		}
 		updateAverageLabel();
-//		updateMostCommonWords();
-//		updateMostCommonLetter();
-//		updateLeastCommonWords();
-//		updateLeastCommonLetter();
 		updateTime();
 		Map<Character, Integer> mostGuessedLetters =
 				StartScreenController
@@ -152,28 +148,6 @@ public class UserStats {
 			}
         }
     }
-
-//	public void updateMostCommonWords() {
-//		if (mostWords != null) {
-//			mostWords.setText(String.valueOf(database.getTopThreeGuessedWords()));
-//		}
-//
-//	}
-//	public void updateMostCommonLetter() {
-//		if (mostLetters != null) {
-//			mostLetters.setText(String.valueOf(database.getTopThreeGuessedLetters()));
-//		}
-//	}
-//	public void updateLeastCommonWords() {
-//		if (leastWords != null) {
-//			leastWords.setText(String.valueOf(database.getBottomThreeGuessedWords()));
-//		}
-//	}
-//	public void updateLeastCommonLetter() {
-//		if (leastLetters != null) {
-//			leastLetters.setText(String.valueOf(database.getBottomThreeGuessedLetters()));
-//		}
-//	}
 
     public void resetGuess() {
         guess = new ArrayList<>();

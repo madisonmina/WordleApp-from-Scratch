@@ -102,14 +102,14 @@ public class NumberleController {
 
         for (TextField[] row : textFields) {
             for (TextField field : row) {
-                field.setBackground(Background.fill(Color.LIGHTGRAY));
+                field.setBackground(Background.fill(Color.WHITE));
             }
         }
         for (Button button : buttons) {
-            button.setBackground(Background.fill(Color.LIGHTGRAY));
+            button.setBackground(Background.fill(Color.WHITE));
         }
-        enterButton.setBackground(Background.fill(Color.LIGHTGRAY));
-        backButton.setBackground(Background.fill(Color.LIGHTGRAY));
+        enterButton.setBackground(Background.fill(Color.WHITE));
+        backButton.setBackground(Background.fill(Color.WHITE));
         mathGuessCounter = 0;
         guessCounter = 0;
 

@@ -69,7 +69,6 @@ public class WordleApp {
 
     private List<Pair<Character, Integer>> consonants = new ArrayList<>();
     private List<Pair<Character, Integer>> vowels = new ArrayList<>();
-    private WordleApp wordleApp;
 
     @FXML
     private Button Q, W, E, R, T, Y, U, I, O, P, A, S, D, F, G, H, J, K, L, Z, X, C, V, B, N, M;
@@ -160,6 +159,7 @@ public class WordleApp {
             adminToolsButton.setOnAction(_ -> AdminViewController.openWindows());
             AIButton.setVisible(true);
             AIButton.setOnAction(_ -> AdminViewController.runAlgorithm(this));
+            evilModeButton.setVisible(true);
         }
         startTime = System.currentTimeMillis();
     }
