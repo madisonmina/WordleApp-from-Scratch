@@ -14,6 +14,12 @@ public class Database {
 	private final HashMap<Character, Integer> guessedLetters = new HashMap<>();
 	public static History history = new History(StartScreenController.USERNAME);
 
+	public static Database instance = new Database();
+	private Database() { }
+
+	public static Database getInstance() {
+		return instance;
+	}
 
 	public HashMap<String, Integer> getGuessedWords() {
 		return guessedWords;

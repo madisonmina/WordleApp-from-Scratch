@@ -50,6 +50,7 @@
                   <Font name="Arial Bold" size="12.0" />
                </font>
             </Button>
+            <Button fx:id="AIButton" text="Solve with AI"> </Button>
             <Button fx:id="adminToolsButton" focusTraversable="false" prefHeight="35.0" prefWidth="44.0" style="-fx-background-color: white;" text="🚹" textFill="#000000c2" visible="false">
                <font>
                   <Font name="Arial" size="18.0" />
