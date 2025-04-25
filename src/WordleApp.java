@@ -64,7 +64,7 @@ public class WordleApp {
     private final Random random = new Random();
     private final TextField[][] textFields = new TextField[numRow][numCol];
     private final HashMap<Character, Button> letterMap = new HashMap<>();
-    private final Database database = new Database();
+    private final Database database = Database.getInstance();
     private final UserStats userStats = new UserStats(database);
 
     private List<Pair<Character, Integer>> consonants = new ArrayList<>();
