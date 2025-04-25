@@ -36,7 +36,7 @@ public class UserStats {
 	@FXML
 	public void initialize() {
 		if (database == null) {
-			database = new Database(); // Initialize database if not set
+			database = Database.getInstance(); // Initialize database if not set
 		}
 		updateAverageLabel();
         updateTime();

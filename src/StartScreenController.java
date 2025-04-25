@@ -35,7 +35,7 @@ public class StartScreenController {
 //    private WordleApp wordleApp;
 
     public static User user;
-    public static Database ultimaData = new Database();
+    public static Database ultimaData = Database.getInstance();
     public static String USERNAME;
 
     @FXML

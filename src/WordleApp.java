@@ -56,7 +56,8 @@ public class WordleApp {
     private HashMap<Character, Button> letterMap;
 
     private final TextField[][] textFields = new TextField[numRow][numCol];
-    private final Database database = new Database();
+    private final HashMap<Character, Button> letterMap = new HashMap<>();
+    private final Database database = Database.getInstance();
     private final UserStats userStats = new UserStats(database);
 
     @FXML
