@@ -13,6 +13,9 @@ import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
+import javafx.scene.paint.Paint;
+import javafx.scene.text.Text;
+import javafx.stage.Modality;
 import javafx.scene.layout.VBox;
 
 import java.io.File;
@@ -43,11 +46,13 @@ public class WordleApp {
     private int wordGuessCounter;
     private int currentRow = 0;
     private int currentPosition = 0;
+    private boolean hardMode = false;
+    private boolean evilMode = false;
+    private List<Button> buttons;
+
     private final int wordLength = 5;
     private final int numCol = 5;
     private final int numRow = 6;
-    private boolean hardMode = false;
-    private List<Button> buttons;
     private HashMap<Character, Button> letterMap;
 
     private final TextField[][] textFields = new TextField[numRow][numCol];
@@ -56,15 +61,15 @@ public class WordleApp {
 
     @FXML
     private Button Q, W, E, R, T, Y, U, I, O, P, A, S, D, F, G, H, J, K, L, Z, X, C, V, B, N, M;
+    @FXML
+    private Button hardModeButton, evilModeButton;
+    private User user;
 
     private File logFile;
     private List<String> actionsLog;
 
     @FXML
     private VBox window;
-
-    @FXML
-    private Button hardModeButton;
 
     // Create a 2D array to hold all the TextField references
     @FXML
@@ -124,10 +129,35 @@ public class WordleApp {
     }
 
     @FXML
-    private void hardMode() {
-        hardMode = !hardMode;
-        reset();
-        hardModeButton.setStyle(hardMode ? "-fx-background-color: red;" : "-fx-background-color: gray;");
+    private void evilMode(ActionEvent event) {
+        Button clickedEvilModeButton = (Button) event.getSource();
+        if (!evilMode) {
+            clickedEvilModeButton.setBackground(Background.fill(Color.PURPLE));
+            clickedEvilModeButton.setTextFill(Color.WHITE);
+            evilMode = true;
+            reset();
+        } else {
+            clickedEvilModeButton.setBackground(Background.fill(Color.LIGHTGRAY));
+            clickedEvilModeButton.setTextFill(Color.BLACK);
+            evilMode = false;
+            reset();
+        }
+    }
+
+    @FXML
+    private void hardMode(ActionEvent event) {
+        Button clickedHardModeButton = (Button) event.getSource();
+        if (!hardMode) {
+            clickedHardModeButton.setBackground(Background.fill(Color.MAROON));
+            clickedHardModeButton.setTextFill(Color.WHITE);
+            hardMode = true;
+            reset();
+        } else {
+            clickedHardModeButton.setBackground(Background.fill(Color.LIGHTGRAY));
+            clickedHardModeButton.setTextFill(Color.BLACK);
+            hardMode = false;
+            reset();
+        }
     }
 
     @FXML
