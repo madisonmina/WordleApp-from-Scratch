@@ -153,13 +153,14 @@ public class WordleApp {
         userStats.updateTime();
 
         User user = StartScreenController.user;
+        evilModeButton.setVisible(true);
 
         if(user instanceof Administrator) {
             adminToolsButton.setVisible(true);
             adminToolsButton.setOnAction(_ -> AdminViewController.openWindows());
             AIButton.setVisible(true);
             AIButton.setOnAction(_ -> AdminViewController.runAlgorithm(this));
-            evilModeButton.setVisible(true);
+//            evilModeButton.setVisible(true);
         }
         startTime = System.currentTimeMillis();
     }
@@ -167,7 +168,7 @@ public class WordleApp {
     @FXML
     private void evilMode(ActionEvent event) {
         Button clickedEvilModeButton = (Button) event.getSource();
-        if (!evilMode) {
+        if (!evilMode && !hardMode) {
             clickedEvilModeButton.setBackground(Background.fill(Color.PURPLE));
             clickedEvilModeButton.setTextFill(Color.WHITE);
             evilMode = true;
@@ -183,7 +184,7 @@ public class WordleApp {
     @FXML
     private void hardMode(ActionEvent event) {
         Button clickedHardModeButton = (Button) event.getSource();
-        if (!hardMode) {
+        if (!hardMode && !evilMode) {
             clickedHardModeButton.setBackground(Background.fill(Color.MAROON));
             clickedHardModeButton.setTextFill(Color.WHITE);
             hardMode = true;
