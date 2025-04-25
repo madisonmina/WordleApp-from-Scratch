@@ -1,0 +1,175 @@
+import java.io.*;
+import java.util.*;
+
+public class PythonInvoker {
+    private static WordleApp wordleApp;
+
+    public static void setWordleApp(WordleApp app) {
+        wordleApp = app;
+    }
+
+    public static void sendResults(Map<String, Object> results) {
+        try {
+            boolean successful = (boolean) results.get("success");
+            int guesses = (int) results.get("attempts");
+            List<String> guessOrder = (List<String>) results.get("guesses");
+
+            if (wordleApp != null) {
+                for(int i = 0; i < guesses && i < guessOrder.size(); i++) {
+                    String word = guessOrder.get(i).toUpperCase();
+                    wordleApp.fillWord(word);
+
+                    try {
+                        Thread.sleep(500);
+                    } catch (InterruptedException e) {
+                        e.printStackTrace();
+                    }
+
+                    wordleApp.handleEnterButtonClick();
+                }
+            } else {
+                System.out.println("ERROR: Cannot fill word because wordleApp is null");
+            }
+        } catch (Exception e) {
+            System.out.println("Exception in sendResults: " + e.getMessage());
+            e.printStackTrace();
+        }
+    }
+    /**
+     * Solve Wordle with a target word
+     */
+    public static Map<String, Object> solveWithTarget(String targetWord) throws Exception {
+        List<String> command = new ArrayList<>();
+        command.add("python");
+        command.add("src/main.py");
+        command.add("--target");
+        command.add(targetWord);
+
+        return runPythonScript(command);
+    }
+
+    /**
+     * Solve Wordle with predefined feedbacks
+     */
+    public static Map<String, Object> solveWithFeedbacks(List<String> feedbacks) throws Exception {
+        List<String> command = new ArrayList<>();
+        command.add("python");
+        command.add("src/main.py");
+        command.add("--feedbacks");
+        command.addAll(feedbacks);
+
+        return runPythonScript(command);
+    }
+
+    /**
+     * Run Wordle solver in interactive mode
+     */
+    public static Map<String, Object> solveInteractive() throws Exception {
+        List<String> command = new ArrayList<>();
+        command.add("python");
+        command.add("src/main.py");
+        command.add("--interactive");
+
+        return runPythonScript(command);
+    }
+
+    /**
+     * Run the Python script with the specified command and parameters
+     */
+    private static Map<String, Object> runPythonScript(List<String> command) throws Exception {
+        ProcessBuilder processBuilder = new ProcessBuilder(command);
+        processBuilder.redirectErrorStream(true);
+        Process process = processBuilder.start();
+
+        // Use single output thread to collect results
+        Map<String, Object> result = new HashMap<>();
+        Thread outputThread = new Thread(() -> {
+            try (BufferedReader reader = new BufferedReader(new InputStreamReader(process.getInputStream()))) {
+                String line;
+                while ((line = reader.readLine()) != null) {
+                    System.out.println(line);
+
+                    // Parse result line if present
+                    if (line.startsWith("RESULT: ")) {
+                        String resultStr = line.substring(8);
+                        // Simple parsing of the result string
+                        boolean success = resultStr.contains("'success': True");
+                        int attempts = 0;
+                        if (resultStr.contains("'attempts': ")) {
+                            String attemptsStr = resultStr.split("'attempts': ")[1];
+                            attemptsStr = attemptsStr.split(",")[0];
+                            attempts = Integer.parseInt(attemptsStr);
+                        }
+
+                        // Extract guesses
+                        List<String> guesses = new ArrayList<>();
+                        if (resultStr.contains("'guesses': [")) {
+                            String guessesStr = resultStr.split("'guesses': \\[")[1];
+                            guessesStr = guessesStr.split("\\]")[0];
+                            String[] guessesParts = guessesStr.split(", ");
+                            for (String part : guessesParts) {
+                                guesses.add(part.replace("'", ""));
+                            }
+                        }
+
+                        result.put("success", success);
+                        result.put("attempts", attempts);
+                        result.put("guesses", guesses);
+                    }
+                }
+            } catch (IOException e) {
+                if (!Thread.currentThread().isInterrupted()) {
+                    e.printStackTrace();
+                }
+            }
+        });
+        outputThread.start();
+
+        // If interactive mode, we'll need a thread to handle user input
+        if (command.contains("--interactive")) {
+            Thread inputThread = startInputThread(process.getOutputStream());
+            inputThread.join();
+        }
+
+        // Wait for process to complete
+        int exitCode = process.waitFor();
+        System.out.println("Python process exited with code: " + exitCode);
+
+        // Clean up threads
+        outputThread.join();
+
+        return result;
+    }
+
+    private static Thread startInputThread(OutputStream outputStream) {
+        Thread thread = new Thread(() -> {
+            try (BufferedWriter writer = new BufferedWriter(new OutputStreamWriter(outputStream));
+                 Scanner scanner = new Scanner(System.in)) {
+
+                while (!Thread.currentThread().isInterrupted() && scanner.hasNextLine()) {
+                    String input = scanner.nextLine();
+                    writer.write(input);
+                    writer.newLine();
+                    writer.flush();
+                }
+            } catch (IOException e) {
+                if (!Thread.currentThread().isInterrupted()) {
+                    e.printStackTrace();
+                }
+            }
+        });
+        thread.start();
+        return thread;
+    }
+
+    public static void main(String[] args) throws Exception {
+        // Example usage:
+
+        String targetWord = args[0].toLowerCase();
+        // 1. Solve with target word
+        Map<String, Object> result1 = solveWithTarget(targetWord);
+        System.out.println("Target word result: " + result1);
+
+        sendResults(result1);
+    }
+}
