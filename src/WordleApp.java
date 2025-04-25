@@ -143,6 +143,7 @@ public class WordleApp {
         }
         enterButton.setBackground(Background.fill(Color.LIGHTGRAY));
         backButton.setBackground(Background.fill(Color.LIGHTGRAY));
+        AIButton.setBackground(Background.fill(Color.LIGHTGRAY));
         wordGuessCounter = 0;
         guessCounter = 0;
         displayGuesses();
@@ -254,6 +255,10 @@ public class WordleApp {
         String guess = getWord().toUpperCase();
         if(validateWord(guess)) {
             String answer = referenceWord;
+            String realGuess = guess;
+            if (evilMode && currentRow == 0) {
+                guess = "xxxxx";
+            }
             int[] colors = new int[] {0, 0, 0, 0, 0};
             for (int i = 0; i < wordLength; i++) {
                 if (guess.charAt(i) == referenceWord.charAt(i)) {
@@ -287,6 +292,7 @@ public class WordleApp {
                 }
             }
             Animations.flipAnimation(textFields[currentRow]);
+            guess = realGuess;
             setWord(guess);
             if (hardMode) {
                 resetLine();
@@ -308,11 +314,6 @@ public class WordleApp {
             database.getTopThreeGuessedWords();
             database.getBottomThreeGuessedLetters();
             database.getBottomThreeGuessedWords();
-//            userStats.updateMostCommonWords();
-//            userStats.updateMostCommonLetter();
-//            userStats.updateLeastCommonWords();
-//            userStats.updateLeastCommonLetter();
-
             System.out.println("Global Data:");
             StartScreenController.ultimaData.addWord(guess);
         } else if (guess.length() < 5) {
