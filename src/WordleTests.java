@@ -29,7 +29,7 @@ public class WordleTests {
      */
     @Test
     public void databaseClassTests() {
-        Database database = new Database();
+        Database database = Database.getInstance();
         LinkedHashMap<String, Integer> leastUsedWordsTest = new LinkedHashMap<>();
         LinkedHashMap<Character, Integer> leastUsedLettersTest = new LinkedHashMap<>();
 
