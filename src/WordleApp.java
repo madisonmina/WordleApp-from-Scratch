@@ -14,7 +14,6 @@ import javafx.scene.paint.Color;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.VBox;
-import javafx.stage.Stage;
 
 import java.io.File;
 
@@ -59,7 +58,6 @@ public class WordleApp {
     private Button Q, W, E, R, T, Y, U, I, O, P, A, S, D, F, G, H, J, K, L, Z, X, C, V, B, N, M;
 
     private File logFile;
-    private Stage statStage;
     private List<String> actionsLog;
 
     @FXML
@@ -83,6 +81,7 @@ public class WordleApp {
     private void initialize() {
         Administrator.setWordleApp(this);
         AdminViewController.setWordleApp(this);
+        UserStats.setWordleApp(this);
 
         window.setOnKeyReleased(this::handleKeyBoard);
 
@@ -412,7 +411,7 @@ public class WordleApp {
         this.vocab = vocab;
     }
 
-    public static Long getTime(){
+    public Long getTime(){
         return bestTime;
     }
 
@@ -422,5 +421,9 @@ public class WordleApp {
 
     public int getHintCounter() {
         return hintCounter;
+    }
+
+    public Database getDataBase() {
+        return database;
     }
 }

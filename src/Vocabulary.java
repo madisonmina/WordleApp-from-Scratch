@@ -55,7 +55,9 @@ public class Vocabulary {
     static void generateReferenceWord(WordleApp app) {
         Random random = new Random();
         int randomNumber = random.nextInt(app.getWordList().size());
-        app.setReferenceWord(app.getWordList().get(randomNumber));
+        String referenceWord = app.getWordList().get(randomNumber);
+        app.setReferenceWord(referenceWord);
+        AdminViewController.setReferenceWord(referenceWord);
         try{
             Set<String> exclusions = Files.lines(Paths.get("data/exclusion.txt"))
                     .map(String::toUpperCase)
@@ -63,7 +65,7 @@ public class Vocabulary {
             if(exclusions.contains(app.getReferenceWord())){
                 generateReferenceWord(app);
             }else{
-                app.setTime(System.currentTimeMillis());
+//                app.setTime(System.currentTimeMillis());
                 System.out.println(app.getReferenceWord());
             }
         } catch (IOException e) {

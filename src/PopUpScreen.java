@@ -35,7 +35,7 @@ public class PopUpScreen {
     /**
      * Resets the Game and displays end status of game
      */
-    public static void resultAndReset(WordleApp app, int result, long startTime, long bestTime) {
+    public static void resultAndReset(WordleApp app,int result, long startTime, long bestTime) {
         Alert alert = new Alert(result == 0 ? Alert.AlertType.WARNING : Alert.AlertType.CONFIRMATION);
         alert.setTitle("You " + (result == 0 ? "Lost" : "Won!"));
         String message = "The word was " + app.getReferenceWord() + ". \n" +
@@ -44,13 +44,14 @@ public class PopUpScreen {
         content.setStyle("-fx-font-family: 'Arial'; -fx-font-size: 14px; -fx-font-weight: bold;");
         alert.getDialogPane().setContent(content);
         alert.showAndWait();
+        UserStats stats = UserStats.getInstance(app.getDataBase());
+        stats.calculateAverage(app.getHintCounter());
         long endTime = System.currentTimeMillis();
-        long duration = endTime - startTime;
-        if(bestTime == 0 || duration > bestTime){
-            bestTime = duration;
+        long duration = (endTime - startTime) / 1000;
+        if(bestTime == 0 || duration < bestTime){
+            app.setTime(duration);
         }
         System.out.println("Time taken: " + bestTime + " ms");
-        app.setTime(bestTime);
         app.reset();
     }
 

@@ -127,7 +127,9 @@ public class AdminViewController {
             alert.showAndWait();
         }
     }
-        public void adminExcludeButton()throws IOException{
+
+
+    public void adminExcludeButton() throws IOException {
         String word = exclusionInput.getText().trim();
         if(Files.lines(Paths.get("data/exclusion.txt"))
                 .noneMatch(line -> line.equals(word))){
@@ -139,6 +141,7 @@ public class AdminViewController {
                 System.out.println("Text File not Found");
             }
         }
+        wordleApp.reset();
     }
 
     public static void setReferenceWord(String word) {

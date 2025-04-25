@@ -400,7 +400,7 @@ public class NumberleController {
         Optional<ButtonType> result = alert.showAndWait();
         if (result.isPresent() && result.get() == ButtonType.OK) {
             try {
-                FXMLLoader loader = new FXMLLoader(getClass().getResource("wordleStartScreen.fxml"));
+                FXMLLoader loader = new FXMLLoader(getClass().getResource("fxml_files/wordleStartScreen.fxml"));
                 Scene startScene = new Scene(loader.load());
                 stage.setScene(startScene);
                 StartScreenController.user = null;
