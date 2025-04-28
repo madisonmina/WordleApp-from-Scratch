@@ -181,16 +181,17 @@ public class NumberleController {
                             answer = answer.replaceFirst(Pattern.quote(letter), " ");
                         }
                     }
-
+                    ArrayList colorsList = new ArrayList<>();
                     for (int i = 0; i < mathLength; i++) {
                         if (colors[i] == 0) {
-                            textFields[currentRow][i].setBackground(Background.fill(Color.GRAY));
+                            colorsList.add("GRAY");
                         } else if (colors[i] == 1) {
-                            textFields[currentRow][i].setBackground(Background.fill(Color.YELLOW));
+                            colorsList.add("YELLOW");
                         } else {
-                            textFields[currentRow][i].setBackground(Background.fill(Color.GREEN));
+                            colorsList.add("GREEN");
                         }
                     }
+                    Animations.colorAnimation(textFields[currentRow], colorsList);
                     Animations.flipAnimation(textFields[currentRow]);
                     setEquation(guess);
                     usedElements(guess, colors);
@@ -198,6 +199,7 @@ public class NumberleController {
                     guessCounter++;
                     currentRow++;
                     currentPosition = 0;
+                    colorsList.clear();
                     displayGuesses();
                     if (guess.equals(mathRefEquation)) {
                         winAndReset();
