@@ -257,7 +257,7 @@ public class WordleApp {
             String answer = referenceWord;
             String realGuess = guess;
             if (evilMode && currentRow == 0) {
-                guess = "xxxxx";
+                guess = "00000";
             }
             int[] colors = new int[] {0, 0, 0, 0, 0};
             for (int i = 0; i < wordLength; i++) {
@@ -282,15 +282,18 @@ public class WordleApp {
                     answer = answer.replaceFirst(letter, " ");
                 }
             }
+            ArrayList colorsList = new ArrayList<>();
             for (int i = 0; i < wordLength; i++) {
                 if (colors[i] == 0) {
-                    textFields[currentRow][i].setBackground(Background.fill(Color.GRAY));
+                    colorsList.add("GRAY");
                 } else if (colors[i] == 1) {
-                    textFields[currentRow][i].setBackground(Background.fill(Color.YELLOW));
+                    colorsList.add("YELLOW");
                 } else {
-                    textFields[currentRow][i].setBackground(Background.fill(Color.GREEN));
+                    colorsList.add("GREEN");;
                 }
+
             }
+            Animations.colorAnimation(textFields[currentRow], colorsList);
             Animations.flipAnimation(textFields[currentRow]);
             guess = realGuess;
             setWord(guess);
@@ -302,6 +305,7 @@ public class WordleApp {
             wordGuessCounter++;
             currentRow++;
             currentPosition = 0;
+            colorsList.clear();
             if (guess.equals(referenceWord)) {
                 winAndReset();
             }
