@@ -104,6 +104,7 @@ public class WordleApp {
         userStats.updateTime();
 
         User user = StartScreenController.user;
+        evilModeButton.setVisible(true);
 
         //Initialize a log file if it is null, usually when the program is first ran
         if (logFile == null && actionsLog == null) {
@@ -128,7 +129,7 @@ public class WordleApp {
     @FXML
     private void evilMode(ActionEvent event) {
         Button clickedEvilModeButton = (Button) event.getSource();
-        if (!evilMode) {
+        if (!evilMode && !hardMode) {
             clickedEvilModeButton.setBackground(Background.fill(Color.PURPLE));
             clickedEvilModeButton.setTextFill(Color.WHITE);
             evilMode = true;
@@ -185,6 +186,7 @@ public class WordleApp {
             String answer = referenceWord;
             int[] colors = LetterChanges.guessedWordColorChanges(this, guess, answer, textFields, currentRow);
             Animations.flipAnimation(textFields[currentRow]);
+            guess = realGuess;
             setWord(guess);
 
             if (hardMode) resetLine(); else LetterChanges.usedLetters(guess, colors, letterMap);
@@ -193,6 +195,7 @@ public class WordleApp {
             currentRow++;
             currentPosition = 0;
 
+            colorsList.clear();
             if (guess.equals(referenceWord)) {
                 PopUpScreen.resultAndReset(this, 1, startTime, bestTime);
             }
