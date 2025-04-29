@@ -17,7 +17,6 @@ import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
-import javafx.scene.paint.Paint;
 import javafx.scene.text.Text;
 import javafx.stage.Modality;
 import javafx.scene.layout.VBox;
@@ -28,7 +27,6 @@ import javafx.util.Pair;
 
 import java.io.FileNotFoundException;
 import java.io.IOException;
-import java.io.PrintWriter;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.util.*;
@@ -721,20 +719,8 @@ public class WordleApp {
         }
     }
 
-    public File getVocabFile() {
-        return vocabFile;
-    }
-
-    public void setVocabFile(File vocabFile) {
-        WordleApp.vocabFile = vocabFile;
-    }
-
     public String getVocab() {
         return vocab;
-    }
-
-    public void setVocab(String vocab) {
-        WordleApp.vocab = vocab;
     }
 
     public static Long getTime(){
