@@ -1,9 +1,9 @@
 /*
- * Course: SWE2410-121
- * Fall 2024-2025
- * File header contains class Administrator
- * Name: vanget
- * Created 2/14/2025
+ * Course: SWE2710 - 121
+ * Spring 2025
+ * Wordle Project
+ * Name: Group 5
+ * Created: 2/5/2025
  */
 
 import javafx.fxml.FXMLLoader;
