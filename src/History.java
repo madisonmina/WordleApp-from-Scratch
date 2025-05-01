@@ -1,5 +1,12 @@
-import javafx.scene.control.Alert;
+/*
+ * Course: SWE2710 - 121
+ * Spring 2025
+ * Wordle Project
+ * Name: Group 5
+ * Created: 2/5/2025
+ */
 
+import javafx.scene.control.Alert;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.IOException;

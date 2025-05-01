@@ -3,7 +3,7 @@
  * Spring 2025
  * Wordle Project
  * Name: Group 5
- * Created: 2/23/2025
+ * Created: 2/5/2025
  */
 
 import javafx.event.ActionEvent;
@@ -23,8 +23,10 @@ import javafx.scene.paint.Color;
 import javafx.stage.Stage;
 
 import java.io.File;
+import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.util.Objects;
+import java.net.URL;
 
 /**
  * Start Screen Controller Class
@@ -41,6 +43,11 @@ public class StartScreenController {
     @FXML
     private Label loggedInAsLabel;
 
+    /**
+     * Method calls the wordleUI.fxml and catches any IOExceptions. Happens when the
+     * Wordle button is pressed.
+     * @param event the action event when begin wordle button is pressed.
+     */
     @FXML
     private void beginWordle(ActionEvent event) {
         try {
@@ -51,9 +58,15 @@ public class StartScreenController {
             stage.show();
         } catch (IOException e) {
             System.out.println("Error While Transitioning to Wordle Screen");
+            e.printStackTrace();
         }
     }
 
+    /**
+     * Method calls the Numberle.fxml and catches any IOExceptions. Happens when the
+     * Numberle button is pressed.
+     * @param event the action event when begin numberle button is pressed.
+     */
     @FXML
     private void beginNumberle(ActionEvent event)  {
         try {

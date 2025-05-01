@@ -13,13 +13,14 @@ import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
+import javafx.scene.text.Text;
+import javafx.stage.Modality;
 import javafx.scene.layout.VBox;
 
 import java.io.File;
 
 import java.io.FileNotFoundException;
 import java.io.IOException;
-import java.io.PrintWriter;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.util.*;
@@ -127,19 +128,10 @@ public class WordleApp {
     }
 
     @FXML
-    private void evilMode(ActionEvent event) {
-        Button clickedEvilModeButton = (Button) event.getSource();
-        if (!evilMode && !hardMode) {
-            clickedEvilModeButton.setBackground(Background.fill(Color.PURPLE));
-            clickedEvilModeButton.setTextFill(Color.WHITE);
-            evilMode = true;
-            reset();
-        } else {
-            clickedEvilModeButton.setBackground(Background.fill(Color.LIGHTGRAY));
-            clickedEvilModeButton.setTextFill(Color.BLACK);
-            evilMode = false;
-            reset();
-        }
+    private void evilMode() {
+        evilMode = !evilMode;
+        evilModeButton.setStyle(evilMode ? "-fx-background-color: purple;" : "-fx-background-color: gray;");
+        evilModeButton.setTextFill(evilMode ? Color.WHITE : Color.BLACK);
     }
 
     @FXML
@@ -184,9 +176,8 @@ public class WordleApp {
         String guess = getWord().toUpperCase();
         if(validateWord(guess)) {
             String answer = referenceWord;
-            int[] colors = LetterChanges.guessedWordColorChanges(this, guess, answer, textFields, currentRow);
+            int[] colors = LetterChanges.guessedWordColorChanges(this, guess, answer, textFields, currentRow, evilMode);
             Animations.flipAnimation(textFields[currentRow]);
-            guess = realGuess;
             setWord(guess);
 
             if (hardMode) resetLine(); else LetterChanges.usedLetters(guess, colors, letterMap);
@@ -195,7 +186,6 @@ public class WordleApp {
             currentRow++;
             currentPosition = 0;
 
-            colorsList.clear();
             if (guess.equals(referenceWord)) {
                 PopUpScreen.resultAndReset(this, 1, startTime, bestTime);
             }

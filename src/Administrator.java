@@ -43,11 +43,6 @@ public class Administrator extends User {
         this.stage = stage;
     }
 
-//    public Administrator(Stage stage, WordleApp wordleApp) {
-//        this.stage = stage; // Store the stage reference
-//        this.wordleApp = wordleApp; //store the wordleApp reference
-//    }
-
     static void setWordleApp(WordleApp app) {
         wordleApp = app;
     }
