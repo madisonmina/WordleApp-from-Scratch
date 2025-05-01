@@ -57,6 +57,7 @@ public class StartScreenController {
             stage.setScene(scene);
             stage.show();
         } catch (IOException e) {
+            e.printStackTrace();
             System.out.println("Error While Transitioning to Wordle Screen");
             e.printStackTrace();
         }

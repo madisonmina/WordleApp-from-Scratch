@@ -41,7 +41,11 @@ public class LetterChanges {
     }
 
     static int[] guessedWordColorChanges(WordleApp app, String guess, String answer,
-                                        TextField[][] textFields, int currentRow) {
+                                        TextField[][] textFields, int currentRow, boolean evilMode) {
+        if (evilMode && currentRow == 0) {
+            guess = "00000";
+        }
+
         int[] colors = new int[] {0, 0, 0, 0, 0};
         for (int i = 0; i < wordLength; i++) {
             if (guess.charAt(i) == app.getReferenceWord().charAt(i)) {
@@ -58,6 +62,7 @@ public class LetterChanges {
                 }
             }
         }
+
         for(int i = 0; i < wordLength; i++) {
             String letter = guess.substring(i, i + 1);
             if(answer.contains(letter) && colors[i] == 0) {
@@ -65,6 +70,7 @@ public class LetterChanges {
                 answer = answer.replaceFirst(letter, " ");
             }
         }
+
         for (int i = 0; i < wordLength; i++) {
             if (colors[i] == 0) {
                 textFields[currentRow][i].setBackground(Background.fill(Color.GRAY));

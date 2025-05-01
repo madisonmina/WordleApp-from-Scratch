@@ -21,6 +21,7 @@ import java.io.File;
 
 import java.io.FileNotFoundException;
 import java.io.IOException;
+import java.io.PrintWriter;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.util.*;
@@ -47,12 +48,13 @@ public class WordleApp {
     private boolean hardMode = false;
     private boolean evilMode = false;
     private List<Button> buttons;
+    private File logFile;
+    private List<String> actionsLog;
+    private HashMap<Character, Button> letterMap;
 
     private final int wordLength = 5;
     private final int numCol = 5;
     private final int numRow = 6;
-    private HashMap<Character, Button> letterMap;
-
     private final TextField[][] textFields = new TextField[numRow][numCol];
     private final Database database = Database.getInstance();
     private final UserStats userStats = new UserStats(database);
@@ -61,10 +63,6 @@ public class WordleApp {
     private Button Q, W, E, R, T, Y, U, I, O, P, A, S, D, F, G, H, J, K, L, Z, X, C, V, B, N, M;
     @FXML
     private Button hardModeButton, evilModeButton;
-    private User user;
-
-    private File logFile;
-    private List<String> actionsLog;
 
     @FXML
     private VBox window;
@@ -73,9 +71,11 @@ public class WordleApp {
     @FXML
     private HBox firstWord, secondWord, thirdWord, fourthWord, fifthWord, sixthWord;
 
-    @FXML private Label guessDisplay;
+    @FXML
+    private Label guessDisplay;
 
-    @FXML private Button adminToolsButton;
+    @FXML
+    private Button adminToolsButton;
 
     @FXML
     private Button AIButton;
@@ -130,14 +130,15 @@ public class WordleApp {
     @FXML
     private void evilMode() {
         evilMode = !evilMode;
-        evilModeButton.setStyle(evilMode ? "-fx-background-color: purple;" : "-fx-background-color: gray;");
+        evilModeButton.setStyle(evilMode ? "-fx-background-color: purple;" : "-fx-background-color: lightgray;");
         evilModeButton.setTextFill(evilMode ? Color.WHITE : Color.BLACK);
+        reset();
     }
 
     @FXML
     private void hardMode() {
         hardMode = !hardMode;
-        hardModeButton.setStyle(hardMode ? "-fx-background-color: maroon;" : "-fx-background-color: gray;");
+        hardModeButton.setStyle(hardMode ? "-fx-background-color: maroon;" : "-fx-background-color: lightgray;");
         hardModeButton.setTextFill(hardMode ? Color.WHITE : Color.BLACK);
         reset();
     }
@@ -355,6 +356,26 @@ public class WordleApp {
     }
 
     /**
+     * Resets the Wordle Game
+     */
+    public void reset() {
+        for (TextField[] row : textFields) {
+            for (TextField field : row) {
+                field.setText("");
+            }
+        }
+        for (Button button : buttons) {
+            button.setBackground(Background.fill(Color.LIGHTGRAY));
+        }
+        currentPosition = 0;
+        currentRow = 0;
+        guessCounter = 0;
+        hintCounter = 2;
+        displayGuesses();
+        initialize();
+    }
+
+    /**
      * Verifies that the word exists
      * @param guessedWord word guessed by user
      * @return true if word exists in the list
@@ -373,26 +394,6 @@ public class WordleApp {
 
     public List<String> getWordList() {
         return wordList;
-    }
-
-    /**
-     * Resets the Wordle Game
-     */
-    public void reset() {
-        for (TextField[] row : textFields) {
-            for (TextField field : row) {
-                field.setText("");
-            }
-        }
-        for (Button button : buttons) {
-            button.setBackground(Background.fill(Color.LIGHTGRAY));
-        }
-        currentPosition = 0;
-        currentRow = 0;
-        guessCounter = 0;
-        hintCounter = 2;
-        displayGuesses();
-        initialize();
     }
 
     public void useHint() {
@@ -431,11 +432,11 @@ public class WordleApp {
         bestTime = time;
     }
 
-    public int getHintCounter() {
-        return hintCounter;
+    public Database getDatabase() {
+        return database;
     }
 
-    public Database getDataBase() {
-        return database;
+    public int getHintCounter() {
+        return hintCounter;
     }
 }

@@ -44,7 +44,7 @@ public class PopUpScreen {
         content.setStyle("-fx-font-family: 'Arial'; -fx-font-size: 14px; -fx-font-weight: bold;");
         alert.getDialogPane().setContent(content);
         alert.showAndWait();
-        UserStats stats = UserStats.getInstance(app.getDataBase());
+        UserStats stats = UserStats.getInstance(app.getDatabase());
         stats.calculateAverage(app.getHintCounter());
         long endTime = System.currentTimeMillis();
         long duration = (endTime - startTime) / 1000;
