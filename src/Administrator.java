@@ -11,7 +11,9 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 import java.io.File;
+import java.io.FileInputStream;
 import java.io.IOException;
+import java.io.InputStream;
 import java.util.Objects;
 
 import javafx.stage.FileChooser;
@@ -30,12 +32,16 @@ public class Administrator extends User {
 
     public void changeVocab() {
         FileChooser fileChooser = new FileChooser();
-        fileChooser.setTitle("Select a File");
+        fileChooser.setTitle("Select a Vocabulary File");
         fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Text Files", "*.txt"));
 
         File selectedFile = fileChooser.showOpenDialog(stage);
         if (selectedFile != null) {
-            Vocabulary.changeVocab(wordleApp, selectedFile);
+            try (InputStream inputStream = new FileInputStream(selectedFile)) {
+                Vocabulary.changeVocab(wordleApp, inputStream);
+            } catch (IOException e) {
+                System.out.println("Failed to load selected file: " + e.getMessage());
+            }
         }
     }
 

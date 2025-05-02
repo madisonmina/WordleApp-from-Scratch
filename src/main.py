@@ -7,7 +7,7 @@ import argparse
 # Load word list
 def load_word_list():
     script_dir = os.path.dirname(os.path.abspath(__file__))
-    file_path = os.path.join(script_dir, '..', 'data', 'wordle-official-1.txt')
+    file_path = os.path.join(script_dir, '..', 'resources', 'wordle-official-1.txt')
     with open(file_path, 'r') as f:
         return [line.strip().lower() for line in f if len(line.strip()) == 5]
 

@@ -16,9 +16,9 @@ import java.util.stream.Collectors;
  */
 public class Database {
 
-    private File vocabFile = new File("data/wordle-official-1.txt");
-    private final HashMap<String, Integer> guessedWords = new HashMap<>();
-    private final HashMap<Character, Integer> guessedLetters = new HashMap<>();
+    private File vocabFile = new File("resources/wordle-official-1.txt");
+    private static final HashMap<String, Integer> guessedWords = new HashMap<>();
+    private static final HashMap<Character, Integer> guessedLetters = new HashMap<>();
     public static History history = new History(StartScreenController.USERNAME);
 
 	public static Database instance = new Database();
@@ -102,7 +102,7 @@ public class Database {
         return Arrays.stream(history.getLeastCommonLettersAdmin()).toList();
     }
 
-    public void resetMaps() {
+    public static void resetMaps() {
         guessedWords.clear();
         guessedLetters.clear();
         history.clearMaps();

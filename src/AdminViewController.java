@@ -6,7 +6,6 @@
  * Created: 2/5/2025
  */
 
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -22,9 +21,7 @@ import java.io.IOException;
 import java.util.Objects;
 import java.nio.file.Files;
 import java.nio.file.Paths;
-import java.util.Comparator;
 import java.util.Map;
-import java.util.stream.Collectors;
 
 public class AdminViewController {
     static String[] args = new String[1];
@@ -138,10 +135,10 @@ public class AdminViewController {
 
     public void adminExcludeButton() throws IOException {
         String word = exclusionInput.getText().trim();
-        if(Files.lines(Paths.get("data/exclusion.txt"))
+        if(Files.lines(Paths.get("resources/exclusion.txt"))
                 .noneMatch(line -> line.equals(word))){
             try {
-                FileWriter writer = new FileWriter("data/exclusion.txt", true);
+                FileWriter writer = new FileWriter("resources/exclusion.txt", true);
                 writer.write(word + "\n");
                 writer.close();
             } catch (IOException e) {

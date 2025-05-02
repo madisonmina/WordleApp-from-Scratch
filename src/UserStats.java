@@ -11,19 +11,16 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
 import javafx.stage.Stage;
 
-import java.io.File;
 import java.io.IOException;
 import java.util.*;
 
 /**
  * @author vanget
  * @version 1.0
- * @created 13-Feb-2025 11:14:05 AM
  */
 public class UserStats {
 
@@ -68,14 +65,18 @@ public class UserStats {
 			leastLetters.getItems().add(key + " : "  + value);
 		}
 		if(mostWords != null) {
-			mostWords.getItems().addAll(StartScreenController.ultimaData.getTopThreeGuessedWords());
+			mostWords.getItems().addAll(database.getTopThreeGuessedWords());
 		}
 		if(leastWords != null) {
-			leastWords.getItems().addAll(StartScreenController.ultimaData.getBottomThreeGuessedWords());
+			leastWords.getItems().addAll(database.getBottomThreeGuessedWords());
 		}
 	}
 
-    public static void openWindows(Database wordleDatabase) {
+    public UserStats() {
+        letterUsage = new HashMap<>();
+    }
+
+    public void openWindows(Database wordleDatabase) {
         if (statStage != null) {
             statStage.toFront(); // Bring it to front if already open
             database = wordleDatabase;
@@ -83,7 +84,8 @@ public class UserStats {
         }
         try {
             database = wordleDatabase;
-            Parent stat = FXMLLoader.load(Objects.requireNonNull(UserStats.class.getResource("fxml_files/UserStats.fxml")));
+            Parent stat = FXMLLoader.load(Objects.requireNonNull(getClass().getResource("/fxml_files/UserStats.fxml")));
+
             statStage = new Stage();
             statStage.setTitle("Stats");
             statStage.setScene(new Scene(stat));
@@ -105,10 +107,6 @@ public class UserStats {
     public UserStats(Database database) {
         letterUsage = new HashMap<>();
         UserStats.database = database;
-    }
-
-    public UserStats() {
-        letterUsage = new HashMap<>();
     }
 
     public void updateTime() {

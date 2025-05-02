@@ -8,6 +8,7 @@
 
 import java.io.File;
 import java.io.IOException;
+import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.util.ArrayList;
@@ -28,10 +29,10 @@ public class Vocabulary {
      * Changes the current Vocabulary File
      * @param newVocab New Vocabulary File to Use
      */
-    public static void changeVocab(WordleApp app, File newVocab) {
-        if (newVocab.exists() && newVocab.isFile()) {
+    public static void changeVocab(WordleApp app, InputStream newVocab) {
+        if (newVocab != null) {
             app.setVocabFile(newVocab);
-            app.setVocab(newVocab.getName());
+            app.setVocab(newVocab.toString());
             app.reset();
         } else {
             System.out.println("Error: New vocabulary file not found.");
@@ -42,7 +43,7 @@ public class Vocabulary {
      * Reloads the Vocabulary File
      * @param newVocabFile the new vocabulary file to use
      */
-    public static void reloadVocabulary(WordleApp app, File newVocabFile) {
+    public static void reloadVocabulary(WordleApp app, InputStream newVocabFile) {
         WordleApp.wordList = new ArrayList<>();
         app.setVocabFile(newVocabFile);
         WordleApp.generateList(app.getVocabFile());
@@ -59,7 +60,7 @@ public class Vocabulary {
         app.setReferenceWord(referenceWord);
         AdminViewController.setReferenceWord(referenceWord);
         try{
-            Set<String> exclusions = Files.lines(Paths.get("data/exclusion.txt"))
+            Set<String> exclusions = Files.lines(Paths.get("resources/exclusion.txt"))
                     .map(String::toUpperCase)
                     .collect(Collectors.toSet());
             if(exclusions.contains(app.getReferenceWord())){

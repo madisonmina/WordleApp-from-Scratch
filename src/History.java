@@ -7,10 +7,11 @@
  */
 
 import javafx.scene.control.Alert;
-import java.io.File;
-import java.io.FileNotFoundException;
-import java.io.IOException;
-import java.io.PrintWriter;
+import javafx.scene.control.TextArea;
+import javafx.scene.layout.GridPane;
+import javafx.scene.layout.Priority;
+
+import java.io.*;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Scanner;
@@ -20,7 +21,7 @@ import java.util.Scanner;
  * @version 1.0
  */
 public class History {
-    private String username;
+    private static String username;
     private File datafile;
     private double avgGuesses;
     private double avgGuessesADMIN;
@@ -49,7 +50,7 @@ public class History {
 
     public History(String username) {
         this.username = username;
-        datafile = new File("data", username + ".txt");
+        datafile = new File("resources", username + ".txt");
         guessMap = new HashMap<>();
         letterMap = new HashMap<>();
 
@@ -58,10 +59,16 @@ public class History {
         getData();
     }
 
+    public static String getUsername() {
+        return username;
+    }
+
     public void getData() {
         updateDataFile();
+        System.out.println(datafile.getPath());
         int counter = 0;
-        try(Scanner reader = new Scanner(datafile)){
+        InputStream inputStream = getClass().getResourceAsStream(username + ".txt");
+        try(Scanner reader = new Scanner(new InputStreamReader(inputStream))){
             while(reader.hasNext()){
                 if(counter == 0){
                     String[] guessCalculation = reader.nextLine().split("/");
@@ -97,13 +104,15 @@ public class History {
                 }
                 counter++;
             }
-        } catch (IOException e){
-            showErrorAlert("File Not Found", "The data file could not be found or opened.");
+        }
+        catch (Exception e){
+            showErrorAlert("File Not Found", e.getStackTrace().toString());// "The data file could not be found or opened.");
         }
 
         // ADMIN
         int adminCounter = 0;
-        try (Scanner reader = new Scanner(new File("data", "admin.txt"))) {
+        InputStream adminStream = getClass().getResourceAsStream("admin.txt");
+        try (Scanner reader = new Scanner(new InputStreamReader(adminStream))) {
             while (reader.hasNext()) {
                 String line = reader.nextLine();
 
@@ -134,12 +143,18 @@ public class History {
                     }
                 } else {
                     System.out.println("INVALID FILE FORMAT");
-                    showErrorAlert("Invalid Admin File Format", "The format of the admin data file is incorrect.");
+//                    showErrorAlert("Invalid Admin File Format", "The format of the admin data file is incorrect.");
                 }
                 adminCounter++;
             }
-        } catch (FileNotFoundException e) {
-            showErrorAlert("Admin File Not Found", "The admin data file could not be found or opened.");
+        }
+        catch (Exception e) {
+            StringBuilder sb = new StringBuilder();
+            sb.append(e.toString()).append("\n");
+            for (StackTraceElement element : e.getStackTrace()) {
+                sb.append("    at ").append(element.toString()).append("\n");
+            }
+            showErrorAlert("Admin File Not Found", sb.toString());
         }
     }
 
@@ -147,13 +162,27 @@ public class History {
         Alert alert = new Alert(Alert.AlertType.ERROR);
         alert.setTitle(title);
         alert.setHeaderText("An error occurred");
-        alert.setContentText(content);
+
+        TextArea textArea = new TextArea(content);
+        textArea.setEditable(false);
+        textArea.setWrapText(true);
+        textArea.setMaxWidth(Double.MAX_VALUE);
+        textArea.setMaxHeight(Double.MAX_VALUE);
+
+        GridPane.setVgrow(textArea, Priority.ALWAYS);
+        GridPane.setHgrow(textArea, Priority.ALWAYS);
+
+        GridPane contentPane = new GridPane();
+        contentPane.setMaxWidth(Double.MAX_VALUE);
+        contentPane.add(textArea, 0, 0);
+
+        alert.getDialogPane().setContent(contentPane);
         alert.showAndWait();
     }
 
     public void updateData() {
         updateDataFile();
-        try(PrintWriter writer = new PrintWriter(datafile)) {
+        try(PrintWriter writer = new PrintWriter(username + ".txt")) {
             writer.write(guesses+"/"+games+"\n");
             writer.write(guessMap.toString() + "\n");
             writer.write(letterMap.toString() + "\n");
@@ -162,7 +191,7 @@ public class History {
             System.out.println("file not found");
         }
 
-        try (PrintWriter writer = new PrintWriter(new File("data", "admin.txt"))) {
+        try (PrintWriter writer = new PrintWriter("admin.txt")) {
             writer.write(guessesADMIN+"/"+gamesADMIN+"\n");
             writer.write(guessMapADMIN.toString() + "\n");
             writer.write(letterMapADMIN.toString() + "\n");
@@ -300,6 +329,6 @@ public class History {
     }
 
     private void updateDataFile() {
-        datafile = new File("data", StartScreenController.USERNAME + ".txt");
+        datafile = new File("resources", StartScreenController.USERNAME + ".txt");
     }
 }
