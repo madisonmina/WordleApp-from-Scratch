@@ -1,7 +1,3 @@
-/*
- * Class for All JUnit Testing
- */
-
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -25,7 +21,7 @@ public class WordleTests {
     }
 
     /**
-     * Database Testing
+     * WordleApp.WordleApp.Database Testing
      */
     @Test
     public void databaseClassTests() {

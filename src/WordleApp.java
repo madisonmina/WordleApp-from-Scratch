@@ -1,11 +1,3 @@
-/*
- * Course: SWE2710 - 121
- * Spring 2025
- * Wordle Project
- * Name: Group 5
- * Created: 2/5/2025
- */
-
 import javafx.animation.*;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -564,7 +556,7 @@ public class WordleApp {
 
     /**
      * Gets the letters from the Guess and turns it into a word
-     * @return the word from the User's guess
+     * @return the word from the WordleApp.User's guess
      */
     public String getWord() {
         String guess = "";
@@ -586,7 +578,7 @@ public class WordleApp {
 
     /**
      * Shows the letters associated to the reference word
-     * @param word word guessed by the User
+     * @param word word guessed by the WordleApp.User
      * @param colors colors to change
      */
     public void usedLetters(String word, int[] colors) {
@@ -613,7 +605,7 @@ public class WordleApp {
     /**
      * Validates that the word exists
      *
-     * @param word Word guessed by User
+     * @param word Word guessed by WordleApp.User
      * @return true if the word exists
      */
     public boolean validateWord(String word) {

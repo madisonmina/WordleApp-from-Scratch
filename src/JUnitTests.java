@@ -1,11 +1,3 @@
-/*
- * Course: SWE2710 - 121
- * Spring 2025
- * Wordle Project
- * Name: Group 5
- * Created: 2/5/2025
- */
-
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.ArrayList;
@@ -14,7 +6,7 @@ import java.util.Scanner;
 /**
  * Course SWE2410-121
  * Fall 2024-2025
- * Class JUnitTests Purpose: Class for all JUnit Tests
+ * Class WordleApp.WordleApp.JUnitTests Purpose: Class for all JUnit Tests
  *
  * @author vanget
  * @version created on 4/9/2025 6:27 PM
@@ -65,7 +57,7 @@ public class JUnitTests {
      * JUnit Test method for validating whether a word exists in the dictionary or not.
      * Removed of JavaFX elements
      *
-     * @param word Word guessed by User
+     * @param word Word guessed by WordleApp.User
      */
     public static void validateWordTestVer(String word) {
         if (WordleApp.isInList(word)) {

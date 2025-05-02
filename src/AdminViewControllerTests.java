@@ -5,14 +5,22 @@
  * Name: Group 5
  * Created: 2/5/2025
  */
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * Tests for the AdminViewController class
+ */
 public class AdminViewControllerTests {
     private WordleApp wordleApp;
     private AdminViewController controller;
 
+    /**
+     * initializes the WordleApp and AdminViewController before each test is run
+     */
     @BeforeEach
     public void initialize(){
         wordleApp = new WordleApp();
@@ -39,7 +47,7 @@ public class AdminViewControllerTests {
         controller.adminSubmitButton(null);
         String updatedVocab = wordleApp.getVocab();
 
-        // Check if the vocab file was changed (assuming WordleApp updates it)
+        // Check if the vocab file was changed (assuming WordleApp.WordleApp updates it)
         assertNotEquals(initialVocab, updatedVocab);
     }
 }

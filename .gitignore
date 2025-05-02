@@ -108,7 +108,7 @@ fabric.properties
 !.vscode/extensions.json
 *.code-workspace
 
-# Local History for Visual Studio Code
+# Local wordle.History for Visual Studio Code
 .history/
 
 ## Eclipse

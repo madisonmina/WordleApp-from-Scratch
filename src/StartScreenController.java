@@ -1,11 +1,3 @@
-/*
- * Course: SWE2710 - 121
- * Spring 2025
- * Wordle Project
- * Name: Group 5
- * Created: 2/5/2025
- */
-
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -65,8 +57,8 @@ public class StartScreenController {
     }
 
     /**
-     * Method calls the Numberle.fxml and catches any IOExceptions. Happens when the
-     * Numberle button is pressed.
+     * Method calls the WordleApp.Numberle.fxml and catches any IOExceptions. Happens when the
+     * WordleApp.Numberle button is pressed.
      * @param event the action event when begin numberle button is pressed.
      */
     @FXML
@@ -78,7 +70,7 @@ public class StartScreenController {
             stage.setScene(scene);
             stage.show();
         } catch (IOException e) {
-            System.out.println("Error While Transitioning to Numberle Screen");
+            System.out.println("Error While Transitioning to WordleApp.Numberle Screen");
         }
     }
 
@@ -128,13 +120,13 @@ public class StartScreenController {
                     loggedInAsLabel.setText("Logged in as '" + username + "'");
                     login.close();
                 } else {
-                    errorLabel.setText("User does not exist.");
+                    errorLabel.setText("WordleApp.User does not exist.");
                     errorLabel.setStyle("-fx-font-family: 'Arial'; -fx-font-weight: bold; -fx-font-size: 13px; ");
                     try {
                         ultimaData.resetMaps();
                         File newFile = new File("data", userInput[0] + ".txt");
                         newFile.createNewFile();
-                        System.out.println("New User: " + userInput[0]);
+                        System.out.println("New WordleApp.User: " + userInput[0]);
                         loggedInAsLabel.setText("Logged in as '" + userInput[0] + "'");
                         login.close();
                     } catch (IOException e) {

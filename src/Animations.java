@@ -18,7 +18,7 @@ import java.util.ArrayList;
 /**
  * Course SWE2410-121
  * Fall 2024-2025
- * Class Animations Purpose: Animations class
+ * Class WordleApp.WordleApp.Animations Purpose: WordleApp.WordleApp.Animations class
  *
  * @author vanget
  * @version created on 4/9/2025 5:20 PM
