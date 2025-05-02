@@ -14,19 +14,16 @@ import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.control.Alert;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
+import javafx.scene.layout.GridPane;
+import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.stage.Stage;
 
 import java.io.File;
-import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.util.Objects;
-import java.net.URL;
 
 /**
  * Start Screen Controller Class
@@ -51,15 +48,36 @@ public class StartScreenController {
     @FXML
     private void beginWordle(ActionEvent event) {
         try {
-            Parent mainScreen = FXMLLoader.load(Objects.requireNonNull(getClass().getResource("fxml_files/wordleUI.fxml")));
+            Parent mainScreen = FXMLLoader.load(Objects.requireNonNull(getClass().getResource("/fxml_files/wordleUI.fxml")));
             Scene scene = new Scene(mainScreen);
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
             stage.setScene(scene);
             stage.show();
         } catch (IOException e) {
-            e.printStackTrace();
-            System.out.println("Error While Transitioning to Wordle Screen");
-            e.printStackTrace();
+
+            StringBuilder sb = new StringBuilder();
+            sb.append(e).append("\n");
+            for (StackTraceElement element : e.getStackTrace()) {
+                sb.append("    at ").append(element.toString()).append("\n");
+            }
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setHeaderText("An error occurred");
+
+            TextArea textArea = new TextArea(sb.toString());
+            textArea.setEditable(false);
+            textArea.setWrapText(true);
+            textArea.setMaxWidth(Double.MAX_VALUE);
+            textArea.setMaxHeight(Double.MAX_VALUE);
+
+            GridPane.setVgrow(textArea, Priority.ALWAYS);
+            GridPane.setHgrow(textArea, Priority.ALWAYS);
+
+            GridPane contentPane = new GridPane();
+            contentPane.setMaxWidth(Double.MAX_VALUE);
+            contentPane.add(textArea, 0, 0);
+
+            alert.getDialogPane().setContent(contentPane);
+            alert.showAndWait();
         }
     }
 
@@ -71,7 +89,7 @@ public class StartScreenController {
     @FXML
     private void beginNumberle(ActionEvent event)  {
         try {
-            Parent mainScreen = FXMLLoader.load(Objects.requireNonNull(getClass().getResource("fxml_files/Numberle.fxml")));
+            Parent mainScreen = FXMLLoader.load(Objects.requireNonNull(getClass().getResource("/fxml_files/Numberle.fxml")));
             Scene scene = new Scene(mainScreen);
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
             stage.setScene(scene);
@@ -132,16 +150,35 @@ public class StartScreenController {
                     errorLabel.setStyle("-fx-font-family: 'Arial'; -fx-font-weight: bold; -fx-font-size: 13px; ");
                     try {
                         ultimaData.resetMaps();
-                        File newFile = new File("data", userInput[0] + ".txt");
-                        newFile.createNewFile();
+                        File newFile = new File("resources", userInput[0] + ".txt");
+//                        newFile.createNewFile();
                         System.out.println("New User: " + userInput[0]);
                         loggedInAsLabel.setText("Logged in as '" + userInput[0] + "'");
                         login.close();
-                    } catch (IOException e) {
+                    } catch (Exception e) {
+                        StringBuilder sb = new StringBuilder();
+                        sb.append(e.toString()).append("\n");
+                        for (StackTraceElement element : e.getStackTrace()) {
+                            sb.append("    at ").append(element.toString()).append("\n");
+                        }
+
                         Alert alert = new Alert(Alert.AlertType.ERROR);
-                        alert.setTitle("File Error");
-                        alert.setHeaderText("Unable to create user file");
-                        alert.setContentText("An error occurred while creating the user file. Please try again.\n\n" + e.getMessage());
+                        alert.setHeaderText("An error occurred");
+
+                        TextArea textArea = new TextArea(sb.toString());
+                        textArea.setEditable(false);
+                        textArea.setWrapText(true);
+                        textArea.setMaxWidth(Double.MAX_VALUE);
+                        textArea.setMaxHeight(Double.MAX_VALUE);
+
+                        GridPane.setVgrow(textArea, Priority.ALWAYS);
+                        GridPane.setHgrow(textArea, Priority.ALWAYS);
+
+                        GridPane contentPane = new GridPane();
+                        contentPane.setMaxWidth(Double.MAX_VALUE);
+                        contentPane.add(textArea, 0, 0);
+
+                        alert.getDialogPane().setContent(contentPane);
                         alert.showAndWait();
                     }
                 }

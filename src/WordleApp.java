@@ -13,17 +13,13 @@ import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
-import javafx.scene.text.Text;
-import javafx.stage.Modality;
 import javafx.scene.layout.VBox;
 
-import java.io.File;
+import java.io.*;
 
-import java.io.FileNotFoundException;
-import java.io.IOException;
-import java.io.PrintWriter;
 import java.nio.file.Files;
 import java.nio.file.Paths;
+import java.nio.file.StandardOpenOption;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -32,7 +28,9 @@ import java.util.stream.Collectors;
  */
 public class WordleApp {
     //Default file attributes
-    private File vocabFile = new File("data", "wordle-official-1.txt");
+    private File vocabFile = new File("resources", "wordle-official-1.txt");
+    private final String vocabResourcePath = "/wordle-official-1.txt";
+    private InputStream vocabInput = getClass().getResourceAsStream(vocabResourcePath);
     private String vocab = "wordle-official-1.txt";
 
     static long startTime;
@@ -88,8 +86,8 @@ public class WordleApp {
 
         window.setOnKeyReleased(this::handleKeyBoard);
 
-        buttons = new ArrayList<>(Arrays.asList(Q, W, E, R, T, Y, U, I, O, P, A,
-                S, D, F, G, H, J, K, L, Z, X, C, V, B, N, M));
+        buttons = new ArrayList<>(Arrays.asList(Q, W, E, R, T, Y, U, I,
+                O, P, A, S, D, F, G, H, J, K, L, Z, X, C, V, B, N, M));
 
         letterMap = Hint.generateLetterMap(buttons);
         HBox[] rows = new HBox[]{firstWord, secondWord, thirdWord, fourthWord, fifthWord, sixthWord};
@@ -99,8 +97,8 @@ public class WordleApp {
         wordGuessCounter = 0;
         guessCounter = 0;
         displayGuesses();
-        // System.out.println(vocabFile);
-        Vocabulary.reloadVocabulary(this, vocabFile);
+        InputStream vocabStream = getClass().getResourceAsStream(vocabResourcePath);
+        Vocabulary.reloadVocabulary(this, vocabStream);
         Hint.generateLetterLists(this, letterMap);
         userStats.updateTime();
 
@@ -109,7 +107,8 @@ public class WordleApp {
 
         //Initialize a log file if it is null, usually when the program is first ran
         if (logFile == null && actionsLog == null) {
-            logFile = new File("data", "log_file.txt");
+            logFile = new File("resources", "log_file.txt");
+
             actionsLog = new LinkedList<>();
             addActionDone("# START OF NEW WORDLE SESSION #");
             writeToLogFile();
@@ -163,7 +162,7 @@ public class WordleApp {
     private void openWindow() {
         Database.history.updateData();
         Database.history.getData();
-        UserStats.openWindows(database);
+        userStats.openWindows(database);
     }
 
     @FXML
@@ -282,7 +281,7 @@ public class WordleApp {
      * Generates the List of possible words in the provided Dictionary
      * @param vocabList File path of the Dictionary
      */
-    static void generateList(File vocabList) {
+    static void generateList(InputStream vocabList) {
         try (Scanner reader = new Scanner(vocabList)) {
             while (reader.hasNextLine()) {
                 String line = reader.nextLine();
@@ -292,7 +291,7 @@ public class WordleApp {
                 }
             }
             try{
-                Set<String> exclusions = Files.lines(Paths.get("data/exclusion.txt"))
+                Set<String> exclusions = Files.lines(Paths.get("resources/exclusion.txt"))
                         .map(String::toUpperCase)
                         .collect(Collectors.toSet());
                 for(int i = 0; i < wordList.size();){
@@ -305,8 +304,6 @@ public class WordleApp {
             } catch (IOException e) {
                 System.out.println("Exclusion File Not Found");
             }
-        } catch (FileNotFoundException e) {
-            System.out.println("File Not Found");
         }
     }
 
@@ -408,12 +405,13 @@ public class WordleApp {
         }
     }
 
-    public File getVocabFile() {
+    public InputStream getVocabFile() {
+        InputStream vocabFile = getClass().getResourceAsStream(vocabResourcePath);;
         return vocabFile;
     }
 
-    public void setVocabFile(File vocabFile) {
-        this.vocabFile = vocabFile;
+    public void setVocabFile(InputStream vocabResourcePath) {
+        this.vocabInput = vocabResourcePath;
     }
 
     public String getVocab() {

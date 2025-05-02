@@ -21,6 +21,9 @@ import javafx.stage.Stage;
 import javafx.util.Duration;
 
 import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+import java.nio.file.StandardOpenOption;
 import java.util.Optional;
 
 /**
@@ -95,6 +98,10 @@ public class PopUpScreen {
                 StartScreenController.user = null;
                 adminToolsButton.setVisible(false);
                 userStats.resetGuess();
+
+                if (History.getUsername() == null) {
+                    Database.resetMaps();
+                }
             } catch (IOException e) {
                 System.out.println("Exiting Error");
             }
