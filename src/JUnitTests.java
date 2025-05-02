@@ -12,7 +12,7 @@ import java.util.Scanner;
  * @version created on 4/9/2025 6:27 PM
  */
 public class JUnitTests {
-    /// JUNIT TEST METHODS ///
+    // JUNIT TEST METHODS //
 
     /**
      * JUnit Test Method Created Solely for Generating a Vocab List.

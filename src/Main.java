@@ -4,12 +4,13 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 
+import java.util.Objects;
 
 
 public class Main extends Application {
     @Override
     public void start(Stage stage) throws Exception {
-        Parent root = FXMLLoader.load(this.getClass().getResource("wordleStartScreen.fxml"));
+        Parent root = FXMLLoader.load(Objects.requireNonNull(this.getClass().getResource("/fxml_files/wordleStartScreen.fxml")));
         Scene scene = new Scene(root);
         stage.setTitle("Wordle Game");
         stage.setScene(scene);

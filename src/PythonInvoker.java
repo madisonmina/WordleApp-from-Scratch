@@ -1,3 +1,16 @@
+/*
+ * Course: SWE2710 - 121
+ * Spring 2025
+ * Wordle Project
+ * Name: Group 5
+ * Created: 2/5/2025
+ */
+
+import javafx.scene.control.Alert;
+import javafx.scene.control.TextArea;
+import javafx.scene.layout.GridPane;
+import javafx.scene.layout.Priority;
+
 import java.io.*;
 import java.util.*;
 
@@ -32,7 +45,29 @@ public class PythonInvoker {
             }
         } catch (Exception e) {
             System.out.println("Exception in sendResults: " + e.getMessage());
-            e.printStackTrace();
+            StringBuilder sb = new StringBuilder();
+            sb.append(e).append("\n");
+            for (StackTraceElement element : e.getStackTrace()) {
+                sb.append("    at ").append(element.toString()).append("\n");
+            }
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setHeaderText("An error occurred");
+
+            TextArea textArea = new TextArea(sb.toString());
+            textArea.setEditable(false);
+            textArea.setWrapText(true);
+            textArea.setMaxWidth(Double.MAX_VALUE);
+            textArea.setMaxHeight(Double.MAX_VALUE);
+
+            GridPane.setVgrow(textArea, Priority.ALWAYS);
+            GridPane.setHgrow(textArea, Priority.ALWAYS);
+
+            GridPane contentPane = new GridPane();
+            contentPane.setMaxWidth(Double.MAX_VALUE);
+            contentPane.add(textArea, 0, 0);
+
+            alert.getDialogPane().setContent(contentPane);
+            alert.showAndWait();
         }
     }
     /**

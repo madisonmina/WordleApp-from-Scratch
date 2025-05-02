@@ -1,9 +1,9 @@
 /*
- * Course: SWE2710 - 121
- * Spring 2025
- * Wordle Project
+ * Course: SWE2410-121
+ * Fall 2024-2025
+ * File header contains class Administrator
  * Name: Group 5
- * Created: 2/5/2025
+ * Created 2/14/2025
  */
 
 import javafx.fxml.FXMLLoader;
@@ -11,7 +11,10 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 import java.io.File;
+import java.io.FileInputStream;
 import java.io.IOException;
+import java.io.InputStream;
+import java.util.Objects;
 
 import javafx.stage.FileChooser;
 
@@ -20,7 +23,7 @@ import javafx.stage.FileChooser;
  * Fall 2024-2025
  * Class Administrator Purpose: Administrator class extending WordleApp.User
  *
- * @author vanget
+ * @author Josiah R.
  * @version created on 2/14/2025 10:10 AM
  */
 public class Administrator extends User {
@@ -49,8 +52,20 @@ public class Administrator extends User {
 
         File selectedFile = fileChooser.showOpenDialog(stage);
         if (selectedFile != null) {
-            Vocabulary.changeVocab(selectedFile);
+            try (InputStream inputStream = new FileInputStream(selectedFile)) {
+                Vocabulary.changeVocab(wordleApp, inputStream);
+            } catch (IOException e) {
+                System.out.println("Failed to load selected file: " + e.getMessage());
+            }
         }
+    }
+
+    public Administrator(Stage stage) {
+        this.stage = stage;
+    }
+
+    static void setWordleApp(WordleApp app) {
+        wordleApp = app;
     }
 
     /**
@@ -59,7 +74,7 @@ public class Administrator extends User {
      * @throws IOException
      */
     public static void loadTools() throws IOException {
-        Parent stat = FXMLLoader.load(UserStats.class.getResource("AdminViewWindow.fxml"));
+        Parent stat = FXMLLoader.load(Objects.requireNonNull(UserStats.class.getResource("fxml_files/AdminViewWindow.fxml")));
         final Stage[] statStage = {new Stage()};
         statStage[0].setTitle("Admin Tools");
         statStage[0].setScene(new Scene(stat));

@@ -46,7 +46,7 @@ public class Animations {
             rotateTransition.setDuration(Duration.seconds(0.7));
             rotateTransition.setAutoReverse(false);
 
-            KeyFrame keyFrame = new KeyFrame(Duration.seconds(delay), e -> rotateTransition.play());
+            KeyFrame keyFrame = new KeyFrame(Duration.seconds(delay), _ -> rotateTransition.play());
             timeline.getKeyFrames().add(keyFrame);
             delay += 0.2;
         }

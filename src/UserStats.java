@@ -3,12 +3,10 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
 import javafx.stage.Stage;
 
-import java.io.File;
 import java.io.IOException;
 import java.util.List;
 import java.util.HashMap;
@@ -54,7 +52,7 @@ public class UserStats {
             database = Database.getInstance();
 		}
 		updateAverageLabel();
-		updateTime();
+        updateTime();
 		Map<Character, Integer> mostGuessedLetters =
 				StartScreenController
 						.ultimaData
@@ -75,14 +73,18 @@ public class UserStats {
 			leastLetters.getItems().add(key + " : "  + value);
 		}
 		if(mostWords != null) {
-			mostWords.getItems().addAll(StartScreenController.ultimaData.getTopThreeGuessedWords());
+			mostWords.getItems().addAll(database.getTopThreeGuessedWords());
 		}
 		if(leastWords != null) {
-			leastWords.getItems().addAll(StartScreenController.ultimaData.getBottomThreeGuessedWords());
+			leastWords.getItems().addAll(database.getBottomThreeGuessedWords());
 		}
 	}
 
-    public static void openWindows(Database wordleDatabase) {
+    public UserStats() {
+        letterUsage = new HashMap<>();
+    }
+
+    public void openWindows(Database wordleDatabase) {
         if (statStage != null) {
             statStage.toFront(); // Bring it to front if already open
             database = wordleDatabase;
@@ -90,7 +92,8 @@ public class UserStats {
         }
         try {
             database = wordleDatabase;
-            Parent stat = FXMLLoader.load(UserStats.class.getResource("UserStats.fxml"));
+            Parent stat = FXMLLoader.load(Objects.requireNonNull(getClass().getResource("/fxml_files/UserStats.fxml")));
+
             statStage = new Stage();
             statStage.setTitle("Stats");
             statStage.setScene(new Scene(stat));
@@ -111,16 +114,13 @@ public class UserStats {
 
     public UserStats(Database database) {
         letterUsage = new HashMap<>();
-        this.database = database;
-    }
-
-    public UserStats() {
-        letterUsage = new HashMap<>();
+        UserStats.database = database;
     }
 
     public void updateTime() {
         if (time != null) {
-            time.setText(String.valueOf(WordleApp.getTime()) + " seconds");
+            System.out.println(wordleApp.getTime());
+            time.setText(wordleApp.getTime() + " seconds");
         }
     }
 
@@ -158,44 +158,12 @@ public class UserStats {
         guess = new ArrayList<>();
     }
 
-    /**
-     * Reads in the user statistics such as their win streak, successful games, total games count,
-     * and the amount of times each letter was used from their dedicated .txt file.
-     * The files will for now be in the following format (as of 2/27 @ 5:00 pm)
-     * It is also entirely possible this format of data storing will be scrapped in favor of a more
-     * easy, convenient solution. Such as having user information start from zero everytime the
-     * application is started up. - Juan
-     * #
-     * STREAK NUMBER
-     * SUCCESSFUL GAMES
-     * TOTAL GAMES
-     * LETTER COUNT (e.g. 0 0 0 0 1 0 0 1 0 0 0 2 0 0 1 0 0 0 0 0 0 0 0 0 0 1. This represents a user having
-     * only typed in 1 (E), 1 (H), 2 (L)s, and 1 (O) [hello]).
-     *
-     * @param file the txt file to read from.
-     */
-    public void readPlayerStats(File file) {
-        try {
-            Scanner reader = new Scanner(file);
-            streakCounter = Integer.parseInt(reader.next());
-            successGames = Integer.parseInt(reader.next());
-            totalGames = Integer.parseInt(reader.next());
-            for (int i = 0; i < 26; i++) {
-                int amount = Integer.parseInt(reader.next());
-                letterUsage.put(Character.toUpperCase(alphabet[i]), amount);
-                System.out.println(letterUsage.entrySet());
-                letterUsage.put(alphabet[i], amount);
-            }
-            reader.close();
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-    }
-
-
     public static UserStats getInstance(Database database) {
         instance = new UserStats(database);
         return instance;
     }
 
+    static void setWordleApp(WordleApp app) {
+        wordleApp = app;
+    }
 }

@@ -6,11 +6,11 @@
  * Created: 2/5/2025
  */
 
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ListView;
 import javafx.scene.control.TextField;
@@ -18,13 +18,14 @@ import javafx.stage.Stage;
 
 import java.io.FileWriter;
 import java.io.IOException;
+import java.util.Objects;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.util.Map;
 
 public class AdminViewController {
     static String[] args = new String[1];
-    WordleApp wordleApp = new WordleApp();
+    static WordleApp wordleApp;
     Stage stage = new Stage();
 
     static Stage adminView;
@@ -47,6 +48,7 @@ public class AdminViewController {
     @FXML
     private Button exclusionButton;
 
+    private History history = new History(StartScreenController.USERNAME);
 
     @FXML
     public void initialize() {
@@ -88,7 +90,7 @@ public class AdminViewController {
             return;
         }
         try {
-            Parent admin = FXMLLoader.load(AdminViewController.class.getResource("AdminViewWindow.fxml"));
+            Parent admin = FXMLLoader.load(Objects.requireNonNull(AdminViewController.class.getResource("fxml_files/AdminViewWindow.fxml")));
             adminView = new Stage();
             adminView.setTitle("Administrator");
             adminView.setScene(new Scene(admin));
@@ -96,7 +98,11 @@ public class AdminViewController {
             adminView.show();
             adminView.toFront();
         } catch (IOException e) {
-            e.printStackTrace();
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("Window Load Error");
+            alert.setHeaderText("Failed to Open Admin View");
+            alert.setContentText("An error occurred while trying to open the Administrator window.\n\n" + e.getMessage());
+            alert.showAndWait();
         }
     }
 
@@ -107,8 +113,8 @@ public class AdminViewController {
         }
     }
 
-    public void adminSubmitButton(ActionEvent actionEvent) {
-        Administrator vocabController = new Administrator(stage, wordleApp);
+    public void adminSubmitButton() {
+        Administrator vocabController = new Administrator(stage);
         vocabController.changeVocab();
         vocabFileInput.setText(wordleApp.getVocab());
     }
@@ -118,25 +124,35 @@ public class AdminViewController {
             PythonInvoker.setWordleApp(app);
             PythonInvoker.main(args);
         } catch (Exception e) {
-            System.out.println("Error running algorithm");
-            e.printStackTrace();
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("Algorithm Error");
+            alert.setHeaderText("Failed to Run Algorithm");
+            alert.setContentText("An unexpected error occurred while running the algorithm.\n\n" + e.getMessage());
+            alert.showAndWait();
         }
     }
-        public void adminExcludeButton()throws IOException{
+
+
+    public void adminExcludeButton() throws IOException {
         String word = exclusionInput.getText().trim();
-        if(Files.lines(Paths.get("data/exclusion.txt"))
+        if(Files.lines(Paths.get("resources/exclusion.txt"))
                 .noneMatch(line -> line.equals(word))){
             try {
-                FileWriter writer = new FileWriter("data/exclusion.txt", true);
+                FileWriter writer = new FileWriter("resources/exclusion.txt", true);
                 writer.write(word + "\n");
                 writer.close();
             } catch (IOException e) {
                 System.out.println("Text File not Found");
             }
         }
+        wordleApp.reset();
     }
 
     public static void setReferenceWord(String word) {
         args[0] = word;
+    }
+
+    static void setWordleApp(WordleApp app) {
+        wordleApp = app;
     }
 }
