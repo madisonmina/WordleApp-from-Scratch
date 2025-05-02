@@ -1,11 +1,3 @@
-/*
- * Course: SWE2710 - 121
- * Spring 2025
- * Wordle Project
- * Name: Madison Mina
- * Created: 2/5/2025
- */
-
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;

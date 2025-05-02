@@ -1,11 +1,3 @@
-/*
- * Course: SWE2710 - 121
- * Spring 2025
- * Wordle Project
- * Name: Group 5
- * Created: 2/5/2025
- */
-
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -16,32 +8,48 @@ import javafx.scene.control.ListView;
 import javafx.stage.Stage;
 
 import java.io.IOException;
-import java.util.*;
+import java.util.List;
+import java.util.HashMap;
+import java.util.ArrayList;
+import java.util.Map;
+import java.util.Scanner;
 
 /**
+ * Controller for user stats window
  * @author vanget
  * @version 1.0
+ * 13-Feb-2025 11:14:05 AM
  */
 public class UserStats {
-
-    private static WordleApp wordleApp;
     private static UserStats instance;
     private static Stage statStage;
-    private HashMap<Character, Integer> letterUsage;
-    static ArrayList<Integer> guess = new ArrayList<>();
+    private static ArrayList<Integer> guess = new ArrayList<>();
     private static Database database;
+    private List<Integer> guessesPerGame;
+    private int streakCounter;
+    private int successGames;
+    private int totalGames;
+    private final char[] alphabet = "abcdefghijklmnopqrstuvwxyz".toCharArray();
+    private HashMap<Character, Integer> letterUsage;
+    private History history = new History(StartScreenController.USERNAME);
 
-	@FXML private Label avgGuesses;
-	@FXML private ListView<String> mostLetters;
-	@FXML private ListView<String> mostWords;
-	@FXML private ListView<String> leastLetters;
-	@FXML private ListView<String> leastWords;
-	@FXML private Label time;
+    @FXML
+    private Label avgGuesses;
+    private Label mostLettersLabel;
+    private Label leastLettersLabel;
+    private Label mostWordsLabel;
+    private Label leastWordsLabel;
+    private ListView<String> mostLetters;
+    private ListView<String> mostWords;
+    private ListView<String> leastLetters;
+    private ListView<String> leastWords;
+    private Label time;
+    private Button returns;
 
 	@FXML
-	public void initialize() {
-		if (database == null) {
-			database = Database.getInstance();
+    public void initialize() {
+        if (database == null) {
+            database = Database.getInstance();
 		}
 		updateAverageLabel();
         updateTime();

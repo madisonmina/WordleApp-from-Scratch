@@ -21,19 +21,34 @@ import javafx.stage.FileChooser;
 /**
  * Course SWE2410-121
  * Fall 2024-2025
- * Class Administrator Purpose: Administrator class extending User
+ * Class Administrator Purpose: Administrator class extending WordleApp.User
  *
  * @author Josiah R.
  * @version created on 2/14/2025 10:10 AM
  */
 public class Administrator extends User {
-    private final Stage stage;
-    private static WordleApp wordleApp;
+    private File vocabFile;
+    private Stage stage;
+    private WordleApp wordleApp;
 
+    /**
+     * Constructor for Administrator class
+     * @param stage
+     * @param wordleApp
+     */
+    public Administrator(Stage stage, WordleApp wordleApp) {
+        this.stage = stage; // Store the stage reference
+        this.wordleApp = wordleApp; //store the wordleApp reference
+    }
+    /**
+     * Method to change the vocab file used with fileChooser
+     * @author reinholzj
+     */
     public void changeVocab() {
         FileChooser fileChooser = new FileChooser();
-        fileChooser.setTitle("Select a Vocabulary File");
-        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Text Files", "*.txt"));
+        fileChooser.setTitle("Select a File");
+        fileChooser.getExtensionFilters().add(
+                new FileChooser.ExtensionFilter("Text Files", "*.txt"));
 
         File selectedFile = fileChooser.showOpenDialog(stage);
         if (selectedFile != null) {
@@ -53,6 +68,11 @@ public class Administrator extends User {
         wordleApp = app;
     }
 
+    /**
+     * Loads admintools window with the AdimViewWindwow.fxml. Set up the scene
+     * and the close request
+     * @throws IOException
+     */
     public static void loadTools() throws IOException {
         Parent stat = FXMLLoader.load(Objects.requireNonNull(UserStats.class.getResource("fxml_files/AdminViewWindow.fxml")));
         final Stage[] statStage = {new Stage()};
