@@ -9,9 +9,10 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<VBox fx:id="window" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="610.0" style="-fx-background-color: lightskyblue;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="NumberleController">
+<?import javafx.scene.layout.Region?>
+<VBox fx:id="window" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="700.0" style="-fx-background-color: lightskyblue;" xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="NumberleController">
    <children>
-      <HBox fx:id="SettingsBox" alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0">
+      <HBox fx:id="SettingsBox" alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0" spacing="2.0">
          <children>
             <Button fx:id="homeButton" focusTraversable="false" mnemonicParsing="false" onAction="#exitGame" prefHeight="43.0" prefWidth="51.0" style="-fx-background-color: lightskyblue;" text="🏠" textFill="#000000c0">
                <font>
@@ -32,17 +33,21 @@
                   <Insets left="10.0" />
                </padding>
             </Button>
-            <Label fx:id="guessLabel" alignment="CENTER_RIGHT" prefHeight="15.0" prefWidth="480.0" text="Guess Counter:" textFill="#000000d8">
-               <font>
-                  <Font name="Arial Bold" size="12.0" />
-               </font>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="guessLabel" alignment="BASELINE_RIGHT" text="Guess Counter:" textFill="#000000d8">
                <HBox.margin>
-                  <Insets right="0.0" />
+                  <Insets right="10"/>
                </HBox.margin>
+               <font>
+                  <Font name="Arial Bold" size="12.0"/>
+               </font>
             </Label>
             <Label fx:id="guessDisplay" text=" ">
+               <HBox.margin>
+                  <Insets right="100"/>
+               </HBox.margin>
                <font>
-                  <Font name="Arial Bold" size="12.0" />
+                  <Font name="Arial Bold" size="12.0"/>
                </font>
             </Label>
          </children>

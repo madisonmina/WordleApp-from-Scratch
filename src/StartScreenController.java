@@ -14,6 +14,7 @@ import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
@@ -24,6 +25,7 @@ import javafx.stage.Stage;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.IOException;
+import java.util.Objects;
 import java.net.URL;
 
 /**
@@ -32,7 +34,7 @@ import java.net.URL;
 public class StartScreenController {
 
     private File userFile;
-    private WordleApp wordleApp;
+//    private WordleApp wordleApp;
 
     public static User user;
     public static Database ultimaData = Database.getInstance();
@@ -49,16 +51,13 @@ public class StartScreenController {
     @FXML
     private void beginWordle(ActionEvent event) {
         try {
-            URL resource = getClass().getResource("wordleUI.fxml");
-            if (resource == null) {
-                throw new FileNotFoundException("wordleUI.fxml not found");
-            }
-            Parent mainScreen = FXMLLoader.load(resource);
+            Parent mainScreen = FXMLLoader.load(Objects.requireNonNull(getClass().getResource("fxml_files/wordleUI.fxml")));
             Scene scene = new Scene(mainScreen);
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
             stage.setScene(scene);
             stage.show();
         } catch (IOException e) {
+            e.printStackTrace();
             System.out.println("Error While Transitioning to Wordle Screen");
             e.printStackTrace();
         }
@@ -72,18 +71,19 @@ public class StartScreenController {
     @FXML
     private void beginNumberle(ActionEvent event)  {
         try {
-            Parent mainScreen = FXMLLoader.load(getClass().getResource("Numberle.fxml"));
+            Parent mainScreen = FXMLLoader.load(Objects.requireNonNull(getClass().getResource("fxml_files/Numberle.fxml")));
             Scene scene = new Scene(mainScreen);
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
             stage.setScene(scene);
             stage.show();
         } catch (IOException e) {
+            e.printStackTrace();
             System.out.println("Error While Transitioning to Numberle Screen");
         }
     }
 
     public void setWordleApp(WordleApp wordleApp) {
-        this.wordleApp = wordleApp;
+//        this.wordleApp = wordleApp;
     }
 
 
@@ -138,16 +138,20 @@ public class StartScreenController {
                         loggedInAsLabel.setText("Logged in as '" + userInput[0] + "'");
                         login.close();
                     } catch (IOException e) {
-                        e.printStackTrace();
+                        Alert alert = new Alert(Alert.AlertType.ERROR);
+                        alert.setTitle("File Error");
+                        alert.setHeaderText("Unable to create user file");
+                        alert.setContentText("An error occurred while creating the user file. Please try again.\n\n" + e.getMessage());
+                        alert.showAndWait();
                     }
                 }
                 if ("admin".equals(username)) {
                     Stage currentStage = (Stage) loggedInAsLabel.getScene().getWindow();
-                    user = new Administrator(currentStage, wordleApp);
+                    user = new Administrator(currentStage);
                 }
 
                 USERNAME = userInput[0];
-                ultimaData.history.getData();
+                Database.history.getData();
             });
 
             Scene scene = new Scene(vbox, 300, 300);

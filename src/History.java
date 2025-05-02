@@ -6,20 +6,18 @@
  * Created: 2/5/2025
  */
 
+import javafx.scene.control.Alert;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.PrintWriter;
-import java.security.KeyStore;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Scanner;
-import java.util.stream.Collectors;
 
 /**
  * @author vanget
  * @version 1.0
- * @created 13-Feb-2025 11:14:02 AM
  */
 public class History {
     private String username;
@@ -95,18 +93,15 @@ public class History {
                         }
                     }
                 } else {
-                    System.out.println("INVALID FILE FORMAT");
-                    return;
+                    showErrorAlert("Invalid File Format", "The format of the data file is incorrect.");
                 }
                 counter++;
             }
         } catch (IOException e){
-            System.out.println("file not found");
+            showErrorAlert("File Not Found", "The data file could not be found or opened.");
         }
 
-        /**
-         * ADMIN
-         */
+        // ADMIN
         int adminCounter = 0;
         try (Scanner reader = new Scanner(new File("data", "admin.txt"))) {
             while (reader.hasNext()) {
@@ -139,13 +134,21 @@ public class History {
                     }
                 } else {
                     System.out.println("INVALID FILE FORMAT");
-                    return;
+                    showErrorAlert("Invalid Admin File Format", "The format of the admin data file is incorrect.");
                 }
                 adminCounter++;
             }
         } catch (FileNotFoundException e) {
-            e.printStackTrace();
+            showErrorAlert("Admin File Not Found", "The admin data file could not be found or opened.");
         }
+    }
+
+    private void showErrorAlert(String title, String content) {
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.setTitle(title);
+        alert.setHeaderText("An error occurred");
+        alert.setContentText(content);
+        alert.showAndWait();
     }
 
     public void updateData() {
@@ -170,7 +173,7 @@ public class History {
     }
 
     public void addWord(String word) {
-        if(guessMap.containsKey(word)){
+        if(guessMap.containsKey(word)) {
             guessMap.compute(word, (k, value) -> value + 1);
         } else {
             guessMap.put(word, 1);

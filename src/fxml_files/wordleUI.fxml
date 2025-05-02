@@ -50,12 +50,12 @@
                   <Font name="Arial Bold" size="12.0" />
                </font>
             </Button>
-            <Button fx:id="evilModeButton" mnemonicParsing="false" onAction="#evilMode" prefHeight="25.0" prefWidth="77.0" text="Evil Mode" visible="false">
+            <Button fx:id="evilModeButton" focusTraversable="false" mnemonicParsing="false" onAction="#evilMode" prefHeight="26.0" prefWidth="79.0" text="Evil Mode" visible="false">
                <font>
                   <Font name="Arial Bold" size="12.0" />
                </font>
             </Button>
-            <Button fx:id="AIButton" text="Solve with AI" visible="false">
+            <Button fx:id="AIButton" focusTraversable="false" prefHeight="26.0" text="Solve with AI" visible="false">
                <font>
                   <Font name="Arial Bold" size="12.0" />
                </font></Button>
