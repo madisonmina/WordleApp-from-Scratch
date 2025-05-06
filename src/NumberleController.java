@@ -100,6 +100,7 @@ public class NumberleController {
         for (Button button : buttons) {
             button.setBackground(Background.fill(Color.WHITE));
         }
+
         enterButton.setBackground(Background.fill(Color.WHITE));
         backButton.setBackground(Background.fill(Color.WHITE));
         mathGuessCounter = 0;
@@ -360,11 +361,15 @@ public class NumberleController {
      * Resets the Wordle Game
      */
     private void reset() {
+
         for (TextField[] row : textFields) {
             for (TextField field : row) {
                 field.setText("");
+                field.setStyle("");
+                field.setBackground(Background.fill(Color.WHITE));
             }
         }
+
         for (Button button : buttons) {
             button.setBackground(Background.fill(Color.LIGHTGRAY));
         }

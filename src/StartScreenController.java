@@ -132,7 +132,7 @@ public class StartScreenController {
                     errorLabel.setText("Username cannot be empty.");
                     return;
                 }
-                userFile = new File("data", username + ".txt");
+                userFile = new File(username + ".txt");
                 if (userFile.exists()) {
                     loggedInAsLabel.setStyle("-fx-font-family: 'Arial'; -fx-font-weight: bold; -fx-font-size: 13px; ");
                     loggedInAsLabel.setText("Logged in as '" + username + "'");
@@ -142,10 +142,10 @@ public class StartScreenController {
                     errorLabel.setStyle("-fx-font-family: 'Arial'; -fx-font-weight: bold; -fx-font-size: 13px; ");
                     try {
                         ultimaData.resetMaps();
-                        File newFile = new File("resources", userInput[0] + ".txt");
-//                        newFile.createNewFile();
+                        File newFile = new File(userInput[0] + ".txt");
+                        newFile.createNewFile();
                         System.out.println("New User: " + userInput[0]);
-                        loggedInAsLabel.setText("Logged in as '" + userInput[0] + "'");
+                        loggedInAsLabel.setText("New User! Logged in as '" + userInput[0] + "'");
                         login.close();
                     } catch (Exception e) {
                         StringBuilder sb = new StringBuilder();
@@ -180,7 +180,7 @@ public class StartScreenController {
                 }
 
                 USERNAME = userInput[0];
-                Database.history.getData();
+                Database.getHistory().getData();
             });
 
             Scene scene = new Scene(vbox, 300, 300);

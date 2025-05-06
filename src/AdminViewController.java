@@ -132,17 +132,21 @@ public class AdminViewController {
         }
     }
 
-
+    @FXML
     public void adminExcludeButton() throws IOException {
         String word = exclusionInput.getText().trim();
-        if(Files.lines(Paths.get("resources/exclusion.txt"))
+        if(Files.lines(Paths.get("exclusion.txt"))
                 .noneMatch(line -> line.equals(word))){
             try {
-                FileWriter writer = new FileWriter("resources/exclusion.txt", true);
+                FileWriter writer = new FileWriter("exclusion.txt", true);
                 writer.write(word + "\n");
                 writer.close();
             } catch (IOException e) {
                 System.out.println("Text File not Found");
+                Alert alert = new Alert(Alert.AlertType.ERROR);
+                alert.setTitle("Error");
+                alert.setHeaderText("Failed to exclude word");
+                alert.show();
             }
         }
         wordleApp.reset();

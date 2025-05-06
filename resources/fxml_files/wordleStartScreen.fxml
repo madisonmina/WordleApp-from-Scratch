@@ -14,7 +14,7 @@
          <children>
             <ImageView fx:id="wordleIcon" fitHeight="110.0" fitWidth="86.0" nodeOrientation="INHERIT" pickOnBounds="true" preserveRatio="true">
                <image>
-                  <Image url="@../../src/wordleIcon.png" />
+                  <Image url="@../wordleIcon.png" />
                </image>
             </ImageView>
          </children>

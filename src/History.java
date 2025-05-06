@@ -50,7 +50,7 @@ public class History {
 
     public History(String username) {
         this.username = username;
-        datafile = new File("resources", username + ".txt");
+        datafile = new File(username + ".txt");
         guessMap = new HashMap<>();
         letterMap = new HashMap<>();
 
@@ -64,11 +64,9 @@ public class History {
     }
 
     public void getData() {
-        updateDataFile();
         System.out.println(datafile.getPath());
         int counter = 0;
-        InputStream inputStream = getClass().getResourceAsStream(username + ".txt");
-        try(Scanner reader = new Scanner(new InputStreamReader(inputStream))){
+        try(Scanner reader = new Scanner(new FileInputStream(datafile))){
             while(reader.hasNext()){
                 if(counter == 0){
                     String[] guessCalculation = reader.nextLine().split("/");
@@ -181,23 +179,30 @@ public class History {
     }
 
     public void updateData() {
-        updateDataFile();
-        try(PrintWriter writer = new PrintWriter(username + ".txt")) {
+        try(FileWriter writer = new FileWriter(datafile)) {
             writer.write(guesses+"/"+games+"\n");
             writer.write(guessMap.toString() + "\n");
             writer.write(letterMap.toString() + "\n");
             System.out.println("successfully wrote to user");
-        } catch (FileNotFoundException e) {
+        } catch (IOException e) {
             System.out.println("file not found");
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("Error");
+            alert.setHeaderText("An error occurred");
+            alert.show();
         }
 
-        try (PrintWriter writer = new PrintWriter("admin.txt")) {
+        try (FileWriter writer = new FileWriter("admin.txt")) {
             writer.write(guessesADMIN+"/"+gamesADMIN+"\n");
             writer.write(guessMapADMIN.toString() + "\n");
             writer.write(letterMapADMIN.toString() + "\n");
             System.out.println("successfully wrote to admin");
-        } catch (FileNotFoundException e) {
+        } catch (IOException e) {
             System.out.println("file not found");
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("Admin File Not Found");
+            alert.setHeaderText("An error occurred");
+            alert.show();
         }
     }
 
@@ -329,6 +334,6 @@ public class History {
     }
 
     private void updateDataFile() {
-        datafile = new File("resources", StartScreenController.USERNAME + ".txt");
+        datafile = new File(StartScreenController.USERNAME + ".txt");
     }
 }

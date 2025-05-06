@@ -12,7 +12,6 @@ import java.io.*;
 
 import java.nio.file.Files;
 import java.nio.file.Paths;
-import java.nio.file.StandardOpenOption;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -21,9 +20,8 @@ import java.util.stream.Collectors;
  */
 public class WordleApp {
     //Default file attributes
-    private File vocabFile = new File("resources", "wordle-official-1.txt");
-    private final String vocabResourcePath = "/wordle-official-1.txt";
-    private InputStream vocabInput = getClass().getResourceAsStream(vocabResourcePath);
+//    private File vocabFile = new File("resources", "wordle-official-1.txt");
+    private InputStream vocabResourcePath = getClass().getResourceAsStream("/wordle-official-1.txt");
     private String vocab = "wordle-official-1.txt";
 
     static long startTime;
@@ -90,8 +88,7 @@ public class WordleApp {
         wordGuessCounter = 0;
         guessCounter = 0;
         displayGuesses();
-        InputStream vocabStream = getClass().getResourceAsStream(vocabResourcePath);
-        Vocabulary.reloadVocabulary(this, vocabStream);
+        Vocabulary.reloadVocabulary(this, getVocabFile());
         Hint.generateLetterLists(this, letterMap);
         userStats.updateTime();
 
@@ -153,15 +150,15 @@ public class WordleApp {
 
     @FXML
     private void openWindow() {
-        Database.history.updateData();
-        Database.history.getData();
+        Database.getHistory().updateData();
+        Database.getHistory().getData();
         userStats.openWindows(database);
     }
 
     @FXML
     private void exitGame(ActionEvent actionEvent) {
         PopUpScreen.exitPopUp(actionEvent, adminToolsButton, userStats);
-        Database.history.updateData();
+        Database.getHistory().updateData();
     }
 
     @FXML
@@ -180,9 +177,11 @@ public class WordleApp {
             currentPosition = 0;
 
             if (guess.equals(referenceWord)) {
+                Database.getHistory().updateData();
                 PopUpScreen.resultAndReset(this, 1, startTime, bestTime);
             }
             if (currentRow == 6) {
+                Database.getHistory().updateData();
                 PopUpScreen.resultAndReset(this, 0, startTime, bestTime);
             }
 
@@ -284,7 +283,7 @@ public class WordleApp {
                 }
             }
             try{
-                Set<String> exclusions = Files.lines(Paths.get("resources/exclusion.txt"))
+                Set<String> exclusions = Files.lines(Paths.get("exclusion.txt"))
                         .map(String::toUpperCase)
                         .collect(Collectors.toSet());
                 for(int i = 0; i < wordList.size();){
@@ -425,12 +424,11 @@ public class WordleApp {
     }
 
     public InputStream getVocabFile() {
-        InputStream vocabFile = getClass().getResourceAsStream(vocabResourcePath);;
-        return vocabFile;
+        return getClass().getResourceAsStream(vocab);
     }
 
     public void setVocabFile(InputStream vocabResourcePath) {
-        this.vocabInput = vocabResourcePath;
+        this.vocabResourcePath = vocabResourcePath;
     }
 
     public String getVocab() {

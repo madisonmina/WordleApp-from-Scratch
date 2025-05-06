@@ -53,7 +53,7 @@ public class Administrator extends User {
         File selectedFile = fileChooser.showOpenDialog(stage);
         if (selectedFile != null) {
             try (InputStream inputStream = new FileInputStream(selectedFile)) {
-                Vocabulary.changeVocab(wordleApp, inputStream);
+                Vocabulary.changeVocab(wordleApp, inputStream, selectedFile.getName());
             } catch (IOException e) {
                 System.out.println("Failed to load selected file: " + e.getMessage());
             }

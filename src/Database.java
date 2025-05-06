@@ -19,7 +19,7 @@ public class Database {
     private File vocabFile = new File("resources/wordle-official-1.txt");
     private static final HashMap<String, Integer> guessedWords = new HashMap<>();
     private static final HashMap<Character, Integer> guessedLetters = new HashMap<>();
-    public static History history = new History(StartScreenController.USERNAME);
+    public static History history;
 
 	public static Database instance = new Database();
 	private Database() { }
@@ -27,6 +27,13 @@ public class Database {
 	public static Database getInstance() {
 		return instance;
 	}
+
+    public static History getHistory() {
+        if (history == null) {
+            history = new History(StartScreenController.USERNAME);
+        }
+        return history;
+    }
 
     public HashMap<String, Integer> getGuessedWords() {
         return guessedWords;
@@ -105,7 +112,7 @@ public class Database {
     public static void resetMaps() {
         guessedWords.clear();
         guessedLetters.clear();
-        history.clearMaps();
+        getHistory().clearMaps();
     }
 
     /**
