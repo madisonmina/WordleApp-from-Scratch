@@ -14,6 +14,9 @@ import javafx.scene.control.TextField;
 import javafx.util.Duration;
 
 import java.util.ArrayList;
+import javafx.animation.*;
+import javafx.geometry.Point3D;
+import java.util.List;
 
 /**
  * Course SWE2410-121
@@ -24,6 +27,7 @@ import java.util.ArrayList;
  * @version created on 4/9/2025 5:20 PM
  */
 public class Animations {
+
     static void wrongAnimation(TextField[] row) {
         for (TextField textField : row) {
             TranslateTransition shake = new TranslateTransition(Duration.millis(50), textField);
@@ -37,11 +41,12 @@ public class Animations {
     static void flipAnimation(TextField[] row) {
         Timeline timeline = new Timeline();
         double delay = 0;
+
         for (TextField textField : row) {
             RotateTransition rotateTransition = new RotateTransition();
             rotateTransition.setNode(textField);
             rotateTransition.setByAngle(360);
-            rotateTransition.setAxis(javafx.geometry.Point3D.ZERO.add(1, 0, 0));
+            rotateTransition.setAxis(Point3D.ZERO.add(1, 0, 0));
             rotateTransition.setCycleCount(1);
             rotateTransition.setDuration(Duration.seconds(0.7));
             rotateTransition.setAutoReverse(false);
@@ -50,24 +55,17 @@ public class Animations {
             timeline.getKeyFrames().add(keyFrame);
             delay += 0.2;
         }
+
         timeline.play();
     }
 
     static void colorAnimation(TextField[] row, ArrayList<String> colors) {
-        Timeline timeline = new Timeline();
-        double delay = 0;
-
         for (int i = 0; i < row.length; i++) {
             TextField textField = row[i];
             String color = colors.get(i);
 
-            KeyFrame keyFrame = new KeyFrame(Duration.seconds(delay), event -> {
-                textField.setStyle("-fx-background-color: " + color + ";");
-            });
-            timeline.getKeyFrames().add(keyFrame);
-            delay += 0.25; // Increment delay for each TextField
+            textField.setStyle("-fx-background-color: " + color + ";");
         }
-
-        timeline.play();
     }
 }
+
