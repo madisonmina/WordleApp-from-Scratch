@@ -22,15 +22,15 @@ import java.util.stream.Collectors;
 /**
  * Course SWE2410-121
  * Fall 2024-2025
- * Class Vocabulary Purpose: Store all methods for Vocabulary
+ * Class WordleApp.Vocabulary Purpose: Store all methods for WordleApp.Vocabulary
  *
  * @author Group 5
  * @version created on 4/9/2025 6:38 PM
  */
 public class Vocabulary {
     /**
-     * Changes the current Vocabulary File
-     * @param newVocab New Vocabulary File to Use
+     * Changes the current WordleApp.Vocabulary File
+     * @param newVocab New WordleApp.Vocabulary File to Use
      */
     public static void changeVocab(WordleApp app, InputStream newVocab, String  newVocabPath) throws IOException {
         try {
@@ -51,7 +51,7 @@ public class Vocabulary {
     }
 
     /**
-     * Reloads the Vocabulary File
+     * Reloads the WordleApp.Vocabulary File
      * @param newVocabFile the new vocabulary file to use
      */
     public static void reloadVocabulary(WordleApp app, InputStream newVocabFile) {

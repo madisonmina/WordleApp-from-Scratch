@@ -6,8 +6,6 @@
  * Created: 3/12/2025
  */
 
-import javafx.scene.input.KeyCode;
-import javafx.stage.Stage;
 //import org.junit.jupiter.api.Test;
 //import org.testfx.api.FxRobot;
 //import org.testfx.framework.junit5.ApplicationTest;
@@ -16,11 +14,11 @@ import javafx.stage.Stage;
 //
 //public class WordleAppTest extends ApplicationTest {
 //
-//    private WordleApp wordleApp;
+//    private WordleApp.WordleApp wordleApp;
 //
 //    @Override
 //    public void start(Stage stage) throws Exception {
-//        wordleApp = new WordleApp();
+//        wordleApp = new WordleApp.WordleApp();
 //        wordleApp.start(stage);
 //    }
 //

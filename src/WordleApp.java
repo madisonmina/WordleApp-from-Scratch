@@ -1,11 +1,4 @@
-/*
- * Course: SWE2710 - 121
- * Spring 2025
- * Wordle Project
- * Name: Group 5
- * Created: 2/5/2025
- */
-
+import javafx.animation.*;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
@@ -309,7 +302,7 @@ public class WordleApp {
 
     /**
      * Gets the letters from the Guess and turns it into a word
-     * @return the word from the User's guess
+     * @return the word from the WordleApp.User's guess
      */
     public String getWord() {
         String guess = "";
@@ -330,9 +323,35 @@ public class WordleApp {
     }
 
     /**
+     * Shows the letters associated to the reference word
+     * @param word word guessed by the WordleApp.User
+     * @param colors colors to change
+     */
+    public void usedLetters(String word, int[] colors) {
+        for (int i = 0; i < wordLength; i++) {
+            char letter = word.charAt(i);
+            Button button = letterMap.get(letter);
+            Background currentBackground = button.getBackground();
+            Color currentColor = null;
+            if (currentBackground != null && !currentBackground.getFills().isEmpty()) {
+                currentColor = (Color) currentBackground.getFills().getFirst().getFill();
+            }
+
+            if (colors[i] == 2) {
+                button.setBackground(Background.fill(Color.GREEN));
+            } else if (colors[i] == 1 && currentColor != Color.GREEN) {
+                button.setBackground(Background.fill(Color.YELLOW));
+            } else if (colors[i] == 0 && currentColor != Color.GREEN &&
+                    currentColor != Color.YELLOW) {
+                button.setBackground(Background.fill(Color.GRAY));
+            }
+        }
+    }
+
+    /**
      * Validates that the word exists
      *
-     * @param word Word guessed by User
+     * @param word Word guessed by WordleApp.User
      * @return true if the word exists
      */
     public boolean validateWord(String word) {

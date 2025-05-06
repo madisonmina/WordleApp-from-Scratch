@@ -1,11 +1,3 @@
-/*
- * Course: SWE2710 - 121
- * Spring 2025
- * Wordle Project
- * Name: Group 5
- * Created: 2/5/2025
- */
-
 import javafx.animation.PauseTransition;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -232,7 +224,7 @@ public class NumberleController {
 
     /**
      * Gets the elements from the Guess and turns it into an equation
-     * @return the equation from the User's guess
+     * @return the equation from the WordleApp.User's guess
      */
     private String getEquationGuessed() {
         String equation = "";
@@ -255,7 +247,7 @@ public class NumberleController {
     /**
      * Shows the math operations and symbols associated with the reference
      * equation
-     * @param input equation guessed by the User
+     * @param input equation guessed by the WordleApp.User
      * @param colors colors to change
      */
     private void usedElements(String input, int[] colors) {
