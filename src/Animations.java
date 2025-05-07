@@ -1,9 +1,9 @@
 /*
- * Course: SWE2410-121
- * Fall 2024-2025
- * File header contains class Animations
- * Name: vanget
- * Created 4/9/2025
+ * Course: SWE2710 - 121
+ * Spring 2025
+ * Wordle Project
+ * Name: Group 5
+ * Created: 2/5/2025
  */
 
 import javafx.animation.KeyFrame;
@@ -13,15 +13,21 @@ import javafx.animation.TranslateTransition;
 import javafx.scene.control.TextField;
 import javafx.util.Duration;
 
+import java.util.ArrayList;
+import javafx.animation.*;
+import javafx.geometry.Point3D;
+import java.util.List;
+
 /**
  * Course SWE2410-121
  * Fall 2024-2025
- * Class Animations Purpose: Animations class
+ * Class WordleApp.WordleApp.Animations Purpose: WordleApp.WordleApp.Animations class
  *
  * @author vanget
  * @version created on 4/9/2025 5:20 PM
  */
 public class Animations {
+
     static void wrongAnimation(TextField[] row) {
         for (TextField textField : row) {
             TranslateTransition shake = new TranslateTransition(Duration.millis(50), textField);
@@ -35,19 +41,31 @@ public class Animations {
     static void flipAnimation(TextField[] row) {
         Timeline timeline = new Timeline();
         double delay = 0;
+
         for (TextField textField : row) {
             RotateTransition rotateTransition = new RotateTransition();
             rotateTransition.setNode(textField);
             rotateTransition.setByAngle(360);
-            rotateTransition.setAxis(javafx.geometry.Point3D.ZERO.add(1, 0, 0));
+            rotateTransition.setAxis(Point3D.ZERO.add(1, 0, 0));
             rotateTransition.setCycleCount(1);
             rotateTransition.setDuration(Duration.seconds(0.7));
             rotateTransition.setAutoReverse(false);
 
-            KeyFrame keyFrame = new KeyFrame(Duration.seconds(delay), e -> rotateTransition.play());
+            KeyFrame keyFrame = new KeyFrame(Duration.seconds(delay), _ -> rotateTransition.play());
             timeline.getKeyFrames().add(keyFrame);
             delay += 0.2;
         }
+
         timeline.play();
     }
+
+    static void colorAnimation(TextField[] row, ArrayList<String> colors) {
+        for (int i = 0; i < row.length; i++) {
+            TextField textField = row[i];
+            String color = colors.get(i);
+
+            textField.setStyle("-fx-background-color: " + color + ";");
+        }
+    }
 }
+

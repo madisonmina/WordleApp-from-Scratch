@@ -1,11 +1,3 @@
-/*
- * Course: SWE2710 - 121
- * Spring 2025
- * Wordle Project
- * Name: Juan Otapa-Melgar
- * Created: 4/2/2025
- */
-
 import javafx.animation.PauseTransition;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -102,14 +94,15 @@ public class NumberleController {
 
         for (TextField[] row : textFields) {
             for (TextField field : row) {
-                field.setBackground(Background.fill(Color.LIGHTGRAY));
+                field.setBackground(Background.fill(Color.WHITE));
             }
         }
         for (Button button : buttons) {
-            button.setBackground(Background.fill(Color.LIGHTGRAY));
+            button.setBackground(Background.fill(Color.WHITE));
         }
-        enterButton.setBackground(Background.fill(Color.LIGHTGRAY));
-        backButton.setBackground(Background.fill(Color.LIGHTGRAY));
+
+        enterButton.setBackground(Background.fill(Color.WHITE));
+        backButton.setBackground(Background.fill(Color.WHITE));
         mathGuessCounter = 0;
         guessCounter = 0;
 
@@ -181,16 +174,17 @@ public class NumberleController {
                             answer = answer.replaceFirst(Pattern.quote(letter), " ");
                         }
                     }
-
+                    ArrayList colorsList = new ArrayList<>();
                     for (int i = 0; i < mathLength; i++) {
                         if (colors[i] == 0) {
-                            textFields[currentRow][i].setBackground(Background.fill(Color.GRAY));
+                            colorsList.add("GRAY");
                         } else if (colors[i] == 1) {
-                            textFields[currentRow][i].setBackground(Background.fill(Color.YELLOW));
+                            colorsList.add("YELLOW");
                         } else {
-                            textFields[currentRow][i].setBackground(Background.fill(Color.GREEN));
+                            colorsList.add("GREEN");
                         }
                     }
+                    Animations.colorAnimation(textFields[currentRow], colorsList);
                     Animations.flipAnimation(textFields[currentRow]);
                     setEquation(guess);
                     usedElements(guess, colors);
@@ -198,6 +192,7 @@ public class NumberleController {
                     guessCounter++;
                     currentRow++;
                     currentPosition = 0;
+                    colorsList.clear();
                     displayGuesses();
                     if (guess.equals(mathRefEquation)) {
                         winAndReset();
@@ -229,7 +224,7 @@ public class NumberleController {
 
     /**
      * Gets the elements from the Guess and turns it into an equation
-     * @return the equation from the User's guess
+     * @return the equation from the WordleApp.User's guess
      */
     private String getEquationGuessed() {
         String equation = "";
@@ -252,7 +247,7 @@ public class NumberleController {
     /**
      * Shows the math operations and symbols associated with the reference
      * equation
-     * @param input equation guessed by the User
+     * @param input equation guessed by the WordleApp.User
      * @param colors colors to change
      */
     private void usedElements(String input, int[] colors) {
@@ -366,11 +361,15 @@ public class NumberleController {
      * Resets the Wordle Game
      */
     private void reset() {
+
         for (TextField[] row : textFields) {
             for (TextField field : row) {
                 field.setText("");
+                field.setStyle("");
+                field.setBackground(Background.fill(Color.WHITE));
             }
         }
+
         for (Button button : buttons) {
             button.setBackground(Background.fill(Color.LIGHTGRAY));
         }
@@ -400,7 +399,7 @@ public class NumberleController {
         Optional<ButtonType> result = alert.showAndWait();
         if (result.isPresent() && result.get() == ButtonType.OK) {
             try {
-                FXMLLoader loader = new FXMLLoader(getClass().getResource("wordleStartScreen.fxml"));
+                FXMLLoader loader = new FXMLLoader(getClass().getResource("fxml_files/wordleStartScreen.fxml"));
                 Scene startScene = new Scene(loader.load());
                 stage.setScene(startScene);
                 StartScreenController.user = null;

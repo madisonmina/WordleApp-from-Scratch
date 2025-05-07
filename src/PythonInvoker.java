@@ -1,3 +1,16 @@
+/*
+ * Course: SWE2710 - 121
+ * Spring 2025
+ * Wordle Project
+ * Name: Group 5
+ * Created: 2/5/2025
+ */
+
+import javafx.scene.control.Alert;
+import javafx.scene.control.TextArea;
+import javafx.scene.layout.GridPane;
+import javafx.scene.layout.Priority;
+
 import java.io.*;
 import java.util.*;
 
@@ -10,7 +23,7 @@ public class PythonInvoker {
 
     public static void sendResults(Map<String, Object> results) {
         try {
-            boolean successful = (boolean) results.get("success");
+//            boolean successful = (boolean) results.get("success");
             int guesses = (int) results.get("attempts");
             List<String> guessOrder = (List<String>) results.get("guesses");
 
@@ -32,18 +45,62 @@ public class PythonInvoker {
             }
         } catch (Exception e) {
             System.out.println("Exception in sendResults: " + e.getMessage());
-            e.printStackTrace();
+            StringBuilder sb = new StringBuilder();
+            sb.append(e).append("\n");
+            for (StackTraceElement element : e.getStackTrace()) {
+                sb.append("    at ").append(element.toString()).append("\n");
+            }
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setHeaderText("An error occurred");
+
+            TextArea textArea = new TextArea(sb.toString());
+            textArea.setEditable(false);
+            textArea.setWrapText(true);
+            textArea.setMaxWidth(Double.MAX_VALUE);
+            textArea.setMaxHeight(Double.MAX_VALUE);
+
+            GridPane.setVgrow(textArea, Priority.ALWAYS);
+            GridPane.setHgrow(textArea, Priority.ALWAYS);
+
+            GridPane contentPane = new GridPane();
+            contentPane.setMaxWidth(Double.MAX_VALUE);
+            contentPane.add(textArea, 0, 0);
+
+            alert.getDialogPane().setContent(contentPane);
+            alert.showAndWait();
         }
     }
+
+    public static String convertListToString(List<String> list) {
+        return String.join(",", list);
+    }
+
     /**
      * Solve Wordle with a target word
      */
-    public static Map<String, Object> solveWithTarget(String targetWord) throws Exception {
+    public static Map<String, Object> solveWithTarget(String targetWord, List<String> wordListPath) throws Exception {
         List<String> command = new ArrayList<>();
+        String wordListStr = convertListToString(wordListPath);
+        System.out.println("wordListStr: " + wordListStr);
         command.add("python");
         command.add("src/main.py");
         command.add("--target");
         command.add(targetWord);
+        command.add("--wordlist");
+        command.add(wordListStr);
+
+        return runPythonScript(command);
+    }
+
+    /**
+     * Solve Wordle with a word list file.
+     */
+    public static Map<String, Object> solveWithWordList(String wordListPath) throws Exception {
+        List<String> command = new ArrayList<>();
+        command.add("python");
+        command.add("src/main.py");
+        command.add("--wordlist");
+        command.add(wordListPath); // Path to the word list file
 
         return runPythonScript(command);
     }
@@ -167,9 +224,30 @@ public class PythonInvoker {
 
         String targetWord = args[0].toLowerCase();
         // 1. Solve with target word
-        Map<String, Object> result1 = solveWithTarget(targetWord);
+
+        Map<String, Object> result1 = solveWithTarget(targetWord, wordleApp.getWordList());
         System.out.println("Target word result: " + result1);
 
+        if (result1 != null) {
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setHeaderText("An error occurred");
+
+            TextArea textArea = new TextArea(result1.toString());
+            textArea.setEditable(false);
+            textArea.setWrapText(true);
+            textArea.setMaxWidth(Double.MAX_VALUE);
+            textArea.setMaxHeight(Double.MAX_VALUE);
+
+            GridPane.setVgrow(textArea, Priority.ALWAYS);
+            GridPane.setHgrow(textArea, Priority.ALWAYS);
+
+            GridPane contentPane = new GridPane();
+            contentPane.setMaxWidth(Double.MAX_VALUE);
+            contentPane.add(textArea, 0, 0);
+
+            alert.getDialogPane().setContent(contentPane);
+            alert.showAndWait();
+        }
         sendResults(result1);
     }
 }

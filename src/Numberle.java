@@ -1,11 +1,3 @@
-/*
- * Course: SWE2710 - 121
- * Spring 2025
- * Wordle Project
- * Name: Juan Otapa-Melgar
- * Created: 4/2/2025
- */
-
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.ArrayList;
@@ -15,12 +7,12 @@ import java.util.Scanner;
 
 public class Numberle {
 
-    private final File equationsFile;
+    private final String equationsFile;
     private List<String> equationOptions;
     private String referenceEquation;
 
     public Numberle() {
-        equationsFile = new File("data", "math-official.txt");
+        equationsFile = "/math-official.txt";
         readData();
     }
 
@@ -80,15 +72,14 @@ public class Numberle {
      */
     private void readData() {
         equationOptions = new ArrayList<>();
-        try (Scanner reader = new Scanner(equationsFile)) {
+        InputStream inputStream = getClass().getResourceAsStream(equationsFile);
+        try (Scanner reader = new Scanner(new InputStreamReader(inputStream))) {
             while (reader.hasNextLine()) {
                 String line = reader.nextLine();
                 if (!line.isEmpty()) {
                     equationOptions.add(line);
                 }
             }
-        } catch (FileNotFoundException e) {
-            System.out.println("File Not Found");
         }
     }
 

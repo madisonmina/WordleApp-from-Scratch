@@ -5,11 +5,17 @@ import sys
 import argparse
 
 # Load word list
-def load_word_list():
-    script_dir = os.path.dirname(os.path.abspath(__file__))
-    file_path = os.path.join(script_dir, '..', 'data', 'wordle-official-1.txt')
-    with open(file_path, 'r') as f:
-        return [line.strip().lower() for line in f if len(line.strip()) == 5]
+def load_word_list(word_list_str=None):
+    # script_dir = os.path.dirname(os.path.abspath(__file__))
+    # file_path = os.path.join(script_dir, '..', 'resources', 'wordle-official-1.txt')
+    # with open(file_path, 'r') as f:
+    #     wordlist = [line.strip().lower() for line in f if len(line.strip()) == 5]
+    #     print(wordlist)
+    #     return wordlist
+    wordlist = word_list_str.split(',')
+    wordlist = [word.lower() for word in wordlist]
+    print(wordlist)
+    return wordlist
 
 # Calculate letter frequencies
 def get_letter_frequencies(words):
@@ -170,9 +176,11 @@ def main():
     parser.add_argument('--target', type=str, help='Target word to solve for')
     parser.add_argument('--feedbacks', type=str, nargs='+', help='Pre-defined feedbacks to use')
     parser.add_argument('--interactive', action='store_true', help='Interactive mode')
+    parser.add_argument('--wordlist', type=str, help='Path to a word list file')
     args = parser.parse_args()
 
-    words = load_word_list()
+
+    words = load_word_list(args.wordlist)
 
     if args.target:
         # Auto mode with target word
