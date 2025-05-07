@@ -26,6 +26,9 @@ Wordle App
 If you want to learn the actual game and want to play an unlimited version to understand more:
 https://www.wordle.name/
 
+- **NOTE**
+The AI Solver when logging in as an ADMIN does not work when launching from the JAR file, but it works when it is launched from IntelliJ.
+
 ## Installation
 Java Development Kit (JDK) Version : Java23
 
