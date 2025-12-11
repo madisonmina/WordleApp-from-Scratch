@@ -1,6 +1,6 @@
-# S25-Flynn-Group5
+## Wordle App from Scratch
 
-# License
+### License
 Copyright <2025> <Group 5>
 
 Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the “Software”), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
@@ -11,65 +11,54 @@ THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR I
 
 The reason for the MIT License is due to the nature of the Wordle project. The project is structured based on the game by the New York Times, and is a publicly used and coded project from MSOE. From these reasons, we chose the MIT License to best describe the limitations of this project. 
 
-## Group 5 Wordle Project
-This is Group 5's Wordle Project in Software Tools and Processes with Dr. Jonathon Flynn.
+### About the Project  
+This repository contains Group 5's Wordle implementation for Software Tools and Processes with Dr. Jonathon Flynn.  
+We expanded the classic Wordle gameplay with additional features and challenge modes.
 
-## Description
-Wordle App 
-- Can take in 5 letter words
-- Changes letter colors based on reference word
-- Can display winner/loser windows 
-- Resets after win/loss
-- Can use keyboard to enter words
-- Can validate if a word exists
+### Features
+#### Core Gameplay  
+- Accepts valid 5-letter word guesses  
+- Colors update based on the reference word  
+- Win/loss pop-ups with automatic reset  
+- Supports keyboard and on-screen entry  
+- Dictionary validation for valid guesses  
+#### Bonus Modes  
+- **Hard Mode:** Must use revealed hints in subsequent guesses  
+- **Evil Mode:** The reference word shifts dynamically to maximize difficulty  
 
-If you want to learn the actual game and want to play an unlimited version to understand more:
-https://www.wordle.name/
-
-- **NOTE**
+**NOTE**
 The AI Solver when logging in as an ADMIN does not work when launching from the JAR file, but it works when it is launched from IntelliJ.
 
-## Installation
-Java Development Kit (JDK) Version : Java23
+### Installation
+#### Requirements  
+- Java Development Kit (JDK) 23  
+- JavaFX 23.0.2  
 
-JavaFX Version: 23.0.2
+#### Setup Steps  
+1. Download and install JDK 23  
+2. Install JavaFX 23.0.2  
+3. In IntelliJ:  
+   - Go to **Project Structure → Libraries** and add the JavaFX `lib` folder  
+   - Ensure the Project SDK and Module SDK are set to JDK 23  
+4. Run the project using IntelliJ or your configured run configuration
 
-VM Option: "--module-path "C:\Program Files\Java\javafx-sdk-23.0.2\lib" --add-modules=javafx.controls,javafx.fxml"
+### How to Play
 
-These Versions must be downloaded and set up in the project structure for this project to run. 
-Within the project structure, in the "Libraries" section, add the 'lib' of the specified JavaFX version 
-and in the 'Modules' section, ensure the correct JDK is set up for this program to work. 
+1. Launch the app — a random reference word is generated.  
+2. Use your keyboard or click letters on screen to enter a guess.  
+3. Press Enter on the UI once; then your physical Enter key will work.  
+4. Colors update to reflect correctness.  
+5. Keep guessing until you solve the word or run out of attempts.  
+6. A win/lose window appears; closing it resets the game.  
+7. Try **Hard Mode** and **Evil Mode** for more challenging gameplay.
 
-## How to Use?
-After running the app, a reference word will automatically be selected and the round will begin. 
-You can either type on your keyboard or click the letters on the screen below to choose what you want to spell. 
-After you have decided the word you want to enter, you can click the enter button on the bottom left of the screen.
-After clicking the enter on the screen once with your mouse, the enter key on your personal keyboard should work as
-a working Enter key. Keep guessing the same way you would playing Wordle, until you can get the right word. 
-Once you have guessed the correct word, a window will display saying you have won, otherwise it will say you
-lost. Simply closing the pop-up window will reset the game and a new word will be chosen for the next round.
+### Team
+**Group 5 Members**  
+- Madison Mina — minam@msoe.edu  
+- Miles Trompeter — trompeterm@msoe.edu  
+- Josiah Reinholz — reinholzj@msoe.edu  
+- Juan Otapa-Melgar — otapa-melgarj@msoe.edu  
+- Eli Vang — vanget@msoe.edu  
 
-## Team
-Madison Mina: minam@msoe.edu
-
-Miles Trompeter: trompeterm@msoe.edu
-
-Josiah Reinholz: reinholzj@msoe.edu
-
-Juan Otapa-Melgar: otapa-melgarj@msoe.edu
-
-Eli Vang: vanget@msoe.edu
-
-## Authors and acknowledgment
-Project Guide:
+**Project Guide**  
 - Dr. Jonathon Flynn
-
-Project Members:
-- Madison Mina
-- Miles Trompeter
-- Josiah Reinholz
-- Juan Otapa-Melgar
-- Eli Vang
-
-## Project status
-Currently in Development
